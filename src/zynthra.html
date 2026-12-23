@@ -1096,7 +1096,7 @@ body.set-on .shell{opacity:0;pointer-events:none}
   .sb-nav{flex-direction:row;justify-content:space-around;padding:0}
   .nv-sep{display:none}
   .shell{padding-bottom:calc(var(--sbb) + env(safe-area-inset-bottom,0px))}
-  .ai,.dr,.mu,.modal{bottom:calc(var(--sbb) + env(safe-area-inset-bottom,0px))}
+  .ai,.dr,.mu,.hv,.modal{bottom:calc(var(--sbb) + env(safe-area-inset-bottom,0px))}
   .np{top:auto;bottom:calc(var(--sbb) + env(safe-area-inset-bottom,0px) + 8px)}
   .sheet,.modal .sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   .snav{padding:18px 12px 0}.s-tabs{flex-direction:row;overflow-x:auto}.s-brand{padding-bottom:10px}
@@ -1112,6 +1112,64 @@ body.set-on .shell{opacity:0;pointer-events:none}
 .sb-logo .z1{color:var(--logo,#fff)!important}
 .wm .halo{filter:var(--hat-ol,none)}
 .card .sub a{color:var(--ink);text-decoration:underline}
+/* ---- Zynthra Haven (chat) ---- */
+.hv{position:fixed;inset:0;left:var(--sbw);z-index:15;display:grid;grid-template-columns:232px minmax(0,1fr) 200px;grid-template-rows:minmax(0,1fr);
+  background:rgba(var(--bg-rgb),.95);padding-top:env(safe-area-inset-top,0px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.hv.open{opacity:1;visibility:visible}
+.hv-side,.hv-online{display:flex;flex-direction:column;min-height:0;background:rgba(var(--bg-rgb),.5)}
+.hv-side{border-right:1px solid var(--line)}
+.hv-online{border-left:1px solid var(--line);overflow-y:auto;padding:12px 8px}
+.hv-title{padding:16px 14px 14px;font-weight:800;border-bottom:1px solid var(--line)}
+.hv-nav{flex:1;min-height:0;overflow-y:auto;padding:8px}
+.hv h4{margin:12px 8px 4px;font-size:.78rem;font-weight:700;color:var(--ink-3)}
+.hv-row{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:6px;text-align:left;color:var(--ink-2);font-size:.92rem}
+.hv-row:hover{background:var(--glass)}
+.hv-row[aria-current="true"]{background:rgba(var(--fg-rgb),.13);color:var(--ink)}
+.hv-row>span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hv-n{font-style:normal;min-width:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:.72rem;font-weight:800;text-align:center}
+.hv-av{position:relative;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:.8rem;font-style:normal;color:#101014}
+.hv-av.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#3ecf6e;border:2px solid #101014}
+.hv-me{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.hv-me>span{flex:1;min-width:0;line-height:1.25;font-size:.86rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hv-me small{display:block;color:var(--ink-3);font-size:.72rem}
+.hv-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.hv-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.hv-top b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hv-top span{flex:1;font-size:.8rem;color:var(--ink-3)}
+.hv-ic{width:32px;height:32px;border-radius:8px;font-size:1.15rem}
+.hv-ic:hover{background:var(--glass)}
+.hv-menu{display:none}
+.hv-body{flex:1;min-height:0;overflow-y:auto;padding:14px}
+.hv-msg{display:flex;gap:10px;padding:3px 0}
+.hv-msg.more{padding-left:38px}
+.hv-msg>div{min-width:0;flex:1}
+.hv-msg header{display:flex;align-items:baseline;gap:8px}
+.hv-msg header button{font-weight:800;padding:0}
+.hv-msg time{font-size:.72rem;color:var(--ink-3)}
+.hv-msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.hv-msg .wait{opacity:.5}
+.hv-comp{display:flex;gap:8px;padding:10px 14px 14px}
+.hv-comp[hidden]{display:none}
+.hv input,.hv-card input{min-width:0;padding:10px 12px;border-radius:var(--rb);border:1px solid var(--line);background:rgba(var(--fg-rgb),.07);color:var(--ink);font:inherit}
+.hv-comp input,.hv-line input{flex:1}
+.hv-empty{color:var(--ink-3);font-size:.9rem;padding:8px 2px}
+.hv-pane{max-width:520px;display:flex;flex-direction:column;gap:8px}
+.hv-pane p{margin:0;color:var(--ink-2);font-size:.9rem;line-height:1.5}
+.hv-pane label{font-weight:700;font-size:.86rem;margin-top:8px}
+.hv-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hv-line>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hv-code{font-family:'JetBrains Mono',monospace;font-size:1rem;user-select:all}
+.hv-sw{display:flex;gap:8px;flex-wrap:wrap}
+.hv-sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent}
+.hv-sw button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px #000 inset}
+.hv-card{position:absolute;z-index:3;width:220px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#141418;color:#eee;display:flex;flex-direction:column;gap:6px}
+.hv-card[hidden]{display:none}
+.sb-i .hv-n{position:absolute;top:0;right:0}
+html.frost body:not(.wp-none) .hv{background:rgba(8,8,10,.25)}
+html.frost body:not(.wp-none) :is(.hv-side,.hv-main,.hv-online){background:rgba(8,8,10,.46);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
+@media (max-width:900px){.hv{grid-template-columns:200px minmax(0,1fr)}.hv-online{display:none}}
+@media (max-width:760px){.hv{left:0;bottom:calc(var(--sbb) + env(safe-area-inset-bottom,0px));grid-template-columns:minmax(0,1fr)}.hv-menu{display:block}
+  .hv-side{display:none;position:absolute;z-index:4;top:0;bottom:0;left:0;width:240px;background:#0c0c10}.hv.nav .hv-side{display:flex}}
 .tile-w[hidden]{display:none}
 .tabprev{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .tabprev p{margin:0 0 8px;font-weight:700;font-size:.86rem}
@@ -1150,7 +1208,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
 
 <div id="wall" aria-hidden="true"></div><video id="wallv" muted loop playsinline aria-hidden="true" hidden></video><div id="wallo" aria-hidden="true"></div><canvas id="fx" aria-hidden="true" hidden></canvas>
 
-<header class="side" id="side" aria-label="Main"><span class="sb-logo" id="miniLogo"></span><nav class="sb-nav" id="sbNav"><button title="Home" class="sb-i on" type="button" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><button title="Games" class="sb-i" type="button" data-nav="games"><svg viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-3a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg><span>Games</span></button><button title="Apps" class="sb-i" type="button" data-nav="apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>Apps</span></button><button title="Music" class="sb-i" type="button" id="tileMu" data-nav="mu"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></button><button title="AI" class="sb-i" type="button" id="tileAI" data-nav="ai"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.3h5"/></svg><span>AI</span></button><i class="nv-sep"></i><button title="Settings" class="sb-i" type="button" id="tileSettings" data-nav="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button><button title="Full screen" class="sb-i" type="button" id="fsBtn" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></nav></header><button class="rail-t" id="railT" type="button" aria-label="Hide sidebar" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<header class="side" id="side" aria-label="Main"><span class="sb-logo" id="miniLogo"></span><nav class="sb-nav" id="sbNav"><button title="Home" class="sb-i on" type="button" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><button title="Games" class="sb-i" type="button" data-nav="games"><svg viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-3a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg><span>Games</span></button><button title="Apps" class="sb-i" type="button" data-nav="apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>Apps</span></button><button title="Music" class="sb-i" type="button" id="tileMu" data-nav="mu"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></button><button title="Chat" class="sb-i" type="button" data-nav="hv"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg><span>Chat</span></button><button title="AI" class="sb-i" type="button" id="tileAI" data-nav="ai"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.3h5"/></svg><span>AI</span></button><i class="nv-sep"></i><button title="Settings" class="sb-i" type="button" id="tileSettings" data-nav="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button><button title="Full screen" class="sb-i" type="button" id="fsBtn" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></nav></header><button class="rail-t" id="railT" type="button" aria-label="Hide sidebar" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 
 <div class="shell" id="shell">
   <div class="wrap">
@@ -1345,6 +1403,27 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
 </div>
 
 <div id="capBar" role="group" aria-label="Screen capture"><i class="dot"></i><span class="l">Sharing screen</span><button class="cap" id="capGo" type="button">Capture</button><button id="capMini" type="button">Mini chat</button><button id="capStop" type="button">Stop</button></div>
+<div class="hv" id="hv" role="dialog" aria-label="Zynthra Haven">
+  <nav class="hv-side" id="hvSide">
+    <div class="hv-title">Zynthra Haven</div>
+    <div class="hv-nav" id="hvNav"></div>
+    <div class="hv-me" id="hvMe"></div>
+  </nav>
+  <section class="hv-main">
+    <header class="hv-top">
+      <button type="button" class="hv-ic hv-menu" id="hvMenu" aria-label="Channels and friends">&#9776;</button>
+      <b id="hvHead"># general</b><span id="hvState"></span>
+      <button type="button" class="hv-ic" id="hvClose" aria-label="Close chat">&times;</button>
+    </header>
+    <div class="hv-body" id="hvBody" aria-live="polite"></div>
+    <form class="hv-comp" id="hvForm" autocomplete="off">
+      <input id="hvText" maxlength="2000" aria-label="Message">
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </section>
+  <aside class="hv-online" id="hvOnline"></aside>
+  <div class="hv-card" id="hvCard" hidden></div>
+</div>
 <div class="mu" id="mu" role="dialog" aria-modal="true" aria-label="Zynthra Music" aria-hidden="true">
   <header class="mu-top">
     <button class="mu-logo" id="muExit" type="button" aria-label="Back to Zynthra"></button>
@@ -3553,7 +3632,7 @@ $('#searchForm').addEventListener('submit',e=>{
 });
 
 /* ================= sidebar ================= */
-const side=$('#side'),OV={ai:[ai,()=>$('#aiClose').click()],dr:[$('#dr'),()=>$('#drExit').click()],mu:[$('#mu'),()=>$('#muExit').click()]};
+const side=$('#side'),OV={ai:[ai,()=>$('#aiClose').click()],dr:[$('#dr'),()=>$('#drExit').click()],mu:[$('#mu'),()=>$('#muExit').click()],hv:[$('#hv'),()=>$('#hvClose').click()]};
 const closeOverlays=except=>{for(const k in OV)if(k!==except&&OV[k][0].classList.contains('open'))OV[k][1]()};
 function syncNav(){
   let on=document.body.dataset.view||'home';
@@ -3563,7 +3642,232 @@ function syncNav(){
   $$('.sb-i[data-nav]',side).forEach(b=>b.classList.toggle('on',b.dataset.nav===on));
 }
 $('#sbNav').addEventListener('click',e=>{const b=e.target.closest('.sb-i');if(!b)return;const n=b.dataset.nav;if(n!=='set'&&modal.classList.contains('open'))closeM();if(n==='home'||n==='games'||n==='apps'){closeOverlays();showView(n)}else if(n==='set')closeOverlays();else if(n)closeOverlays(n)},true);
-const navObs=new MutationObserver(syncNav);[ai,$('#dr'),$('#mu'),modal].forEach(el=>navObs.observe(el,{attributes:true,attributeFilter:['class']}));
+const navObs=new MutationObserver(syncNav);[ai,$('#dr'),$('#mu'),$('#hv'),modal].forEach(el=>navObs.observe(el,{attributes:true,attributeFilter:['class']}));
+/* ================= Zynthra Haven: chat, friends, direct messages =================
+   The server only passes messages along. Friends, direct message history and the
+   private key that makes your friend code stay in this browser. */
+const HV=(()=>{
+  const KEY='zynthra.chat',CHAT_DEFAULT='';
+  const COLORS=['#8aa2ff','#ff8fa3','#ffd166','#6ee7a8','#67d4ff','#c59bff','#ffa26b','#f4f4f6'];
+  const hex2=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
+  const newMid=()=>Date.now().toString(36)+'-'+hex2(5);
+  const isId=s=>typeof s==='string'&&/^[0-9a-f]{12}$/.test(s);
+  const blank=()=>({secret:'',name:'',color:'',url:'',friends:{},incoming:{},outgoing:{},blocked:{},dms:{},unread:{},out:[]});
+  const read=()=>{try{return{...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}};
+  let S=read();
+  const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('This browser would not save the chat')}};
+  const el=$('#hv'),body=$('#hvBody'),card=$('#hvCard'),text=$('#hvText');
+  let ws=null,state='off',myId='',retry=0,retryT=0,pingT=0,view='ch:general',members=[],history={},channels=['general','games','off-topic'];
+  const online=new Set();
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const server=()=>(S.url||CHAT_DEFAULT).trim().replace(/\/+$/,'');
+  const wsUrl=()=>server().replace(/^http/i,'ws')+'/chat';
+  const ready=()=>!!(S.name&&server());
+  const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
+  const isOpen=()=>el.classList.contains('open');
+
+  /* ---- connection ---- */
+  function connect(){
+    clearTimeout(retryT);
+    if(!ready())return;
+    if(ws){ws.onclose=null;ws.close();ws=null}
+    state='connecting';paintState();
+    try{ws=new WebSocket(wsUrl())}catch(e){state='bad';paintState();return}
+    const me=ws;
+    me.onopen=()=>{send({t:'hello',secret:S.secret,name:S.name,color:S.color,watch:watchIds()});clearInterval(pingT);pingT=setInterval(()=>send({t:'ping'}),25000)};
+    me.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}onServer(m)};
+    me.onclose=()=>{if(ws!==me)return;ws=null;clearInterval(pingT);online.clear();members=[];state='connecting';paint();
+      /* a sleeping free server takes about a minute to wake, so keep trying */
+      retryT=setTimeout(connect,Math.min(2000*2**retry++,15000))};
+  }
+  const watchIds=()=>[...new Set([...Object.keys(S.friends),...Object.keys(S.outgoing),...S.out.map(o=>o.to)])];
+  const rewatch=()=>send({t:'watch',ids:watchIds()});
+  /* anything not yet received is sent again when that person shows up */
+  function flush(ids){for(const o of S.out)if(!ids||ids.includes(o.to))send({t:'to',...o})}
+  function post(to,kind,extra){const o={to,kind,mid:newMid(),...extra};S.out.push(o);if(S.out.length>300)S.out.shift();keep();rewatch();send({t:'to',...o});return o.mid}
+
+  function onServer(m){
+    if(m.t==='welcome'){state='on';retry=0;myId=m.id;channels=m.channels;history=m.history;members=m.members;paint();return}
+    if(m.t==='members'){members=m.members;let changed=false;for(const u of members)if(own(S.friends,u.id)){S.friends[u.id]={name:u.name,color:u.color};changed=true}if(changed)keep();paint();return}
+    if(m.t==='presence'){for(const i of m.ids)m.on?online.add(i):online.delete(i);if(m.on)flush(m.ids);paint();return}
+    if(m.t==='msg'){
+      (history[m.ch]=history[m.ch]||[]).push(m.m);if(history[m.ch].length>100)history[m.ch].shift();
+      if(own(S.blocked,m.m.id))return;
+      bump('ch:'+m.ch,m.m.id===myId);paint();return}
+    if(m.t==='slow'){toast('Slow down a little');return}
+    if(m.t==='from')onPerson(m);
+  }
+  function onPerson(m){
+    const id=m.id;if(!isId(id))return;
+    if(m.kind==='ack'){const n=S.out.length;S.out=S.out.filter(o=>!(o.to===id&&o.mid===m.mid));if(S.out.length!==n){keep();paint()}return}
+    const who={name:String(m.name||'Guest').slice(0,24),color:/^#[0-9a-f]{6}$/i.test(m.color)?m.color:COLORS[0]};
+    const ack=()=>send({t:'to',to:id,kind:'ack',mid:m.mid});
+    if(own(S.blocked,id)){ack();return}
+    const befriend=()=>{S.friends[id]=who;delete S.incoming[id];delete S.outgoing[id]};
+    if(m.kind==='req'){
+      if(own(S.friends,id))post(id,'accept');
+      else if(own(S.outgoing,id)){befriend();post(id,'accept');toast('You and '+who.name+' are now friends')}
+      else{if(!own(S.incoming,id)){if(Object.keys(S.incoming).length>=50)return;toast(who.name+' sent a friend request');S.unread.friends=(S.unread.friends||0)+1}S.incoming[id]=who}
+    }else if(m.kind==='accept'){
+      /* only counts if we asked, so nobody can add themselves */
+      if(own(S.outgoing,id)){befriend();toast(who.name+' accepted your request')}
+    }else if(m.kind==='decline'){delete S.outgoing[id]}
+    else if(m.kind==='remove'){delete S.friends[id];delete S.outgoing[id];S.out=S.out.filter(o=>o.to!==id);if(view==='dm:'+id)view='friends'}
+    else if(m.kind==='dm'){
+      if(!own(S.friends,id)){ack();post(id,'remove');return}
+      const list=S.dms[id]=S.dms[id]||[];
+      if(!list.some(x=>x.mid===m.mid)){list.push({mid:m.mid,text:String(m.text).slice(0,2000),ts:m.ts});if(list.length>200)list.shift();bump('dm:'+id)}
+    }
+    ack();keep();rewatch();paint();
+  }
+  function bump(key,mine){
+    if(mine||(isOpen()&&view===key&&!document.hidden))return;
+    S.unread[key]=(S.unread[key]||0)+1;keep();
+  }
+
+  /* ---- friends ---- */
+  const nameOf=id=>(S.friends[id]||S.incoming[id]||S.outgoing[id]||members.find(u=>u.id===id)||{}).name||S.blocked[id]||id;
+  function addFriend(id){
+    id=String(id).trim().toLowerCase().replace(/^.*#/,'');
+    if(!isId(id))return toast('A friend code is 12 letters and numbers');
+    if(id===myId)return toast('That is your own code');
+    if(own(S.friends,id))return toast('Already friends');
+    delete S.blocked[id];
+    if(own(S.incoming,id))return answer(id,true);
+    const u=members.find(x=>x.id===id);S.outgoing[id]={name:u?u.name:id,color:u?u.color:COLORS[7]};
+    S.out=S.out.filter(o=>o.to!==id);post(id,'req');toast('Friend request saved. They get it when you are both online.');paint();
+  }
+  function answer(id,yes){
+    const who=S.incoming[id];delete S.incoming[id];
+    if(yes&&who){S.friends[id]=who;post(id,'accept')}else post(id,'decline');
+    keep();paint();
+  }
+  function removeFriend(id,block){
+    const name=nameOf(id);
+    delete S.friends[id];delete S.incoming[id];delete S.outgoing[id];delete S.dms[id];delete S.unread['dm:'+id];
+    S.out=S.out.filter(o=>o.to!==id);if(view==='dm:'+id)view='friends';
+    post(id,'remove');if(block)S.blocked[id]=name;keep();paint();
+  }
+
+  /* ---- drawing ---- */
+  const av=(u,on)=>`<i class="hv-av${on?' on':''}" style="background:${/^#[0-9a-f]{6}$/i.test(u.color)?u.color:COLORS[0]}">${esc([...(u.name||'?')][0].toUpperCase())}</i>`;
+  const badge=n=>n?`<i class="hv-n">${n>99?'99+':n}</i>`:'';
+  const row=(v,inner,n)=>`<button type="button" class="hv-row" data-view="${v}" aria-current="${view===v}">${inner}${badge(n)}</button>`;
+  const when=ts=>{const d=new Date(ts),t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?t:d.toLocaleDateString([],{month:'short',day:'numeric'})+' '+t};
+  function paintState(){$('#hvState').textContent=!ready()?'':state==='on'?members.length+' online':state==='bad'?'Check the server address':retry>2?'Waking the server, about a minute':'Connecting'}
+  function paintNav(){
+    const fr=Object.keys(S.friends).sort((a,b)=>online.has(b)-online.has(a)||nameOf(a).localeCompare(nameOf(b)));
+    $('#hvNav').innerHTML='<h4>Channels</h4>'+channels.map(c=>row('ch:'+c,`<span># ${esc(c)}</span>`,S.unread['ch:'+c])).join('')
+      +'<h4>Friends</h4>'+row('friends','<span>Add and manage</span>',Object.keys(S.incoming).length)
+      +(fr.length?'<h4>Direct messages</h4>'+fr.map(i=>row('dm:'+i,av(S.friends[i],online.has(i))+`<span>${esc(S.friends[i].name)}</span>`,S.unread['dm:'+i])).join(''):'');
+    $('#hvMe').innerHTML=S.name?av(S,state==='on')+`<span>${esc(S.name)}<small>${esc(myId||'')}</small></span><button type="button" class="btn ghost" data-view="me">Edit</button>`:'';
+    $('#hvOnline').innerHTML='<h4>Online in Haven</h4>'+(members.filter(u=>!own(S.blocked,u.id)).map(u=>`<button type="button" class="hv-row" data-user="${esc(u.id)}">${av(u,true)}<span>${esc(u.name)}</span></button>`).join('')||'<div class="hv-empty">Nobody yet</div>');
+    const total=Object.keys(S.incoming).length+Object.entries(S.unread).filter(([k])=>k.startsWith('dm:')).reduce((n,[,v])=>n+v,0);
+    const nb=$('#sbNav [data-nav="hv"]');if(nb){let b=nb.querySelector('.hv-n');if(total){if(!b){b=document.createElement('i');b.className='hv-n';nb.appendChild(b)}b.textContent=total>99?'99+':total}else if(b)b.remove()}
+  }
+  function msgs(list){
+    let prev=null;
+    return list.map(x=>{
+      const more=prev&&prev.id===x.id&&x.ts-prev.ts<300000;prev=x;
+      const p=`<p${x.wait?' class="wait" title="Waiting to be delivered"':''}>${esc(x.text)}</p>`;
+      return more?`<div class="hv-msg more"><div>${p}</div></div>`
+        :`<div class="hv-msg">${av(x)}<div><header><button type="button" data-user="${esc(x.id)}" style="color:${/^#[0-9a-f]{6}$/i.test(x.color)?x.color:''}">${esc(x.name)}</button><time>${when(x.ts)}</time></header>${p}</div></div>`;
+    }).join('');
+  }
+  const profileForm=first=>`<div class="hv-pane">${first?'<b>Join Zynthra Haven</b><p>Pick a name. Your friend code is made for you.</p>':''}
+    <label for="hvName">Display name</label><input id="hvName" maxlength="24" value="${esc(S.name||(typeof account==='object'&&account&&account.name)||'')}">
+    <label>Color</label><div class="hv-sw">${COLORS.map(c=>`<button type="button" data-color="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${(S.color||COLORS[0])===c}"></button>`).join('')}</div>
+    <label for="hvUrl">Server address</label><input id="hvUrl" placeholder="https://your-service.onrender.com" value="${esc(S.url||CHAT_DEFAULT)}">
+    <div class="hv-line"><button type="button" class="btn" data-act="save">${first?'Join':'Save'}</button></div></div>`;
+  function friendsPane(){
+    const person=(id,u,btns)=>`<div class="hv-line">${av(u,online.has(id))}<b>${esc(u.name)}</b>${btns}</div>`;
+    const b=(act,id,label)=>`<button type="button" class="btn ghost" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+    const sect=(title,o,f)=>Object.keys(o).length?`<label>${title}</label>`+Object.keys(o).map(f).join(''):'';
+    return `<div class="hv-pane"><label for="hvCode">Add a friend by code</label>
+      <div class="hv-line"><input id="hvCode" maxlength="40" placeholder="12-character code"><button type="button" class="btn" data-act="add">Send request</button></div>
+      <p>Your code: <span class="hv-code">${esc(myId||'shown once connected')}</span> ${myId?'<button type="button" class="btn ghost" data-act="copy">Copy</button>':''}</p>
+      ${sect('Requests for you',S.incoming,i=>person(i,S.incoming[i],b('yes',i,'Accept')+b('no',i,'Decline')+b('block',i,'Block')))}
+      ${sect('Friends',S.friends,i=>person(i,S.friends[i],`<button type="button" class="btn ghost" data-view="dm:${esc(i)}">Message</button>`+b('remove',i,'Remove')+b('block',i,'Block')))}
+      ${sect('Sent, waiting for an answer',S.outgoing,i=>person(i,S.outgoing[i],b('remove',i,'Cancel')))}
+      ${sect('Blocked',S.blocked,i=>person(i,{name:S.blocked[i],color:'#777777'},b('unblock',i,'Unblock')))}</div>`;
+  }
+  function paintBody(){
+    const form=$('#hvForm'),setup=!ready();
+    const [kind,key]=view.split(':');
+    /* do not rebuild a form while someone is typing in it */
+    const typing=body.contains(document.activeElement)&&document.activeElement.tagName==='INPUT';
+    form.hidden=setup||(kind!=='ch'&&kind!=='dm');
+    if(setup){$('#hvHead').textContent='Zynthra Haven';if(!typing)body.innerHTML=profileForm(true);return}
+    if(kind==='me'){$('#hvHead').textContent='Your profile';if(!typing)body.innerHTML=profileForm(false);return}
+    if(kind==='friends'){$('#hvHead').textContent='Friends';if(!typing)body.innerHTML=friendsPane();return}
+    const bottom=body.scrollHeight-body.scrollTop-body.clientHeight<80||body.dataset.view!==view;body.dataset.view=view;
+    let list;
+    if(kind==='ch'){$('#hvHead').textContent='# '+key;list=(history[key]||[]).filter(x=>!own(S.blocked,x.id));text.placeholder='Message #'+key}
+    else{const f=S.friends[key]||{name:key,color:COLORS[0]};$('#hvHead').textContent=f.name+(online.has(key)?'':' (offline)');text.placeholder='Message '+f.name;
+      list=(S.dms[key]||[]).map(x=>x.me?{...x,id:myId||'me',name:S.name,color:S.color,wait:S.out.some(o=>o.mid===x.mid)}:{...x,id:key,name:f.name,color:f.color})}
+    body.innerHTML=msgs(list)||`<div class="hv-empty">${kind==='ch'?'No messages yet. Say hi.':'This is the start of your messages.'}</div>`;
+    if(bottom)body.scrollTop=body.scrollHeight;
+  }
+  function paint(){
+    if(isOpen()&&!document.hidden&&S.unread[view]){delete S.unread[view];keep()}
+    paintState();paintNav();if(isOpen())paintBody();
+  }
+  const go=v=>{view=v;card.hidden=true;el.classList.remove('nav');if(v==='friends')delete S.unread.friends;if(document.activeElement&&body.contains(document.activeElement))document.activeElement.blur();paint();if(v.startsWith('ch:')||v.startsWith('dm:'))text.focus()};
+
+  function userCard(id,at){
+    const u=members.find(x=>x.id===id)||{id,name:nameOf(id),color:(S.friends[id]||{}).color};
+    const b=(act,label)=>`<button type="button" class="btn ghost" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+    card.innerHTML=`<b>${esc(u.name)}</b><small class="hv-code">${esc(id)}</small>`+(id===myId?'<small>This is you</small>':own(S.friends,id)?`<button type="button" class="btn ghost" data-view="dm:${esc(id)}">Message</button>`+b('block','Block'):b('addid','Add friend')+b('block','Block'));
+    card.hidden=false;const r=el.getBoundingClientRect();
+    card.style.left=Math.max(8,Math.min(at.clientX-r.left,r.width-232))+'px';card.style.top=Math.max(8,Math.min(at.clientY-r.top,r.height-card.offsetHeight-8))+'px';
+  }
+  let picked='';
+  el.addEventListener('click',e=>{
+    const t=e.target.closest('button');
+    if(!t){if(!card.contains(e.target))card.hidden=true;return}
+    const d=t.dataset;
+    if(d.view)return go(d.view);
+    if(d.user)return userCard(d.user,e);
+    if(d.color){picked=d.color;$$('.hv-sw button').forEach(n=>n.setAttribute('aria-pressed',n===t));return}
+    const id=d.id;card.hidden=true;
+    if(d.act==='save'){
+      const name=$('#hvName').value.trim(),url=$('#hvUrl').value.trim().replace(/\/+$/,'');
+      if(!name)return toast('Pick a display name');
+      if(!/^https?:\/\/[^\s/]+/i.test(url))return toast('Paste the server address, starting with https://');
+      const moved=url!==server();
+      S.name=name.slice(0,24);S.color=picked||S.color||COLORS[0];S.url=url;if(!S.secret)S.secret=hex2(32);keep();
+      document.activeElement.blur();
+      if(moved||!ws){retry=0;connect()}else send({t:'profile',name:S.name,color:S.color});
+      go('ch:general');
+    }else if(d.act==='add')addFriend($('#hvCode').value);
+    else if(d.act==='addid')addFriend(id);
+    else if(d.act==='yes')answer(id,true);
+    else if(d.act==='no')answer(id,false);
+    else if(d.act==='remove')removeFriend(id,false);
+    else if(d.act==='block'){removeFriend(id,true);toast('Blocked')}
+    else if(d.act==='unblock'){delete S.blocked[id];keep();paint()}
+    else if(d.act==='copy')(navigator.clipboard?navigator.clipboard.writeText(myId):Promise.reject()).then(()=>toast('Code copied')).catch(()=>toast('Select the code and copy it'));
+  });
+  body.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hvCode'){e.preventDefault();addFriend(e.target.value)}});
+  $('#hvForm').addEventListener('submit',e=>{
+    e.preventDefault();const v=text.value.trim();if(!v)return;
+    const [kind,key]=view.split(':');
+    if(kind==='ch'){if(state!=='on')return toast('Not connected yet');send({t:'say',ch:key,text:v})}
+    else if(kind==='dm'){
+      const list=S.dms[key]=S.dms[key]||[];const mid=post(key,'dm',{text:v});
+      list.push({mid,me:1,text:v,ts:Date.now()});if(list.length>200)list.shift();keep();paint();body.scrollTop=body.scrollHeight;
+    }
+    text.value='';
+  });
+  $('#hvMenu').addEventListener('click',e=>{e.stopPropagation();el.classList.toggle('nav')});
+  $('#hvClose').addEventListener('click',()=>{el.classList.remove('open');card.hidden=true});
+  addEventListener('storage',e=>{if(e.key===KEY){S=read();paint()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
+  if(ready()&&S.secret)connect();
+  paintState();
+  return{open(){el.classList.add('open');if(ready()&&!ws){retry=0;connect()}paint()},paint};
+})();
+$('#sbNav [data-nav="hv"]').addEventListener('click',()=>HV.open());
 /* mini player */
 $('#np').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(b){$('#'+b.dataset.np).click();return}$('#tileMu').click()});
 syncNav();

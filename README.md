@@ -16,3 +16,14 @@ Edit `src/zynthra.html`, then:
     python3 src/walls.py
 
 That rewrites `index.html` and `zynthra.html`.
+
+## Chat server (Zynthra Haven and the AI relay)
+The server is in `server/` and needs only Python. On Render: **New > Blueprint**, pick this repo, and it reads `render.yaml`. `KEY_CRAX` and `KEY_HMS` are only for AI; chat works with them empty.
+
+Then open Chat in Zynthra, pick a name and paste the service address (`https://....onrender.com`).
+
+- Anyone who has the server address can join Haven and read it.
+- Direct messages pass through the server and are not end-to-end encrypted.
+- Nothing is stored on the server for good. Friends and direct messages are saved in each browser. Haven history is cleared when the server restarts.
+- A free server sleeps when unused, so the first connection takes about a minute.
+- A direct message to someone offline is sent when you are both online.

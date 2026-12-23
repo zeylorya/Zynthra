@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: zynthra
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: ALLOW_ORIGINS
+        value: https://zeylorya.github.io
+      - key: KEY_CRAX
+        sync: false
+      - key: KEY_HMS
+        sync: false
