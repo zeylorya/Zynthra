@@ -39,7 +39,7 @@ body{
 input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:10px}
 
-#wall{position:fixed;inset:calc(var(--wb) * -2);z-index:0;background-size:cover;background-position:center;filter:blur(var(--wb));pointer-events:none}
+#wall{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;pointer-events:none}
 #wallo{position:fixed;inset:0;z-index:0;background:rgba(var(--bg-rgb),var(--wd));pointer-events:none}
 
 .shell{
@@ -313,7 +313,7 @@ h1{
 .mc *{box-sizing:border-box}
 .mc [hidden]{display:none!important}
 .mc-bgc{position:relative;overflow:hidden;background:rgba(var(--bg-rgb),calc(var(--wd) * .8 + .1))}
-.mc-bg{position:absolute;left:-24px;top:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none;background:var(--bg) center/cover no-repeat;filter:blur(var(--wb))}
+.mc-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--bg) center/cover no-repeat}
 .mc-bgc>:not(.mc-bg):not(.mc-menu){position:relative;z-index:1}
 .mc-bgc>.mc-menu{position:absolute;z-index:5}
 .mc-float{background:rgba(var(--bg-rgb),.88);}
@@ -951,7 +951,7 @@ kbd{font:600 .8rem var(--f-b);color:var(--ink-3);border:1px solid var(--line);bo
 :root[data-corners="pill"]{--r:22px;--rb:99px}
 body{background:#000}
 #wallv,#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#wallv{object-fit:cover;inset:calc(var(--wb) * -2);width:calc(100% + var(--wb) * 4);height:calc(100% + var(--wb) * 4);filter:blur(var(--wb))}
+#wallv{object-fit:cover}
 #wallv[hidden],#fx[hidden]{display:none}
 #wallo{background:rgba(0,0,0,var(--wd))}
 body.wp-none #wallo{background:none}
@@ -984,6 +984,8 @@ main{justify-content:center}
 .z1{position:relative;display:inline-block}
 .hat{position:absolute;pointer-events:none;width:.62em;height:.62em;left:-.17em;top:-.07em;transform:rotate(-17deg);overflow:visible}
 .hat.bunny,.hat.heart{width:.66em;height:.7em;left:-.06em;top:-.3em;transform:rotate(-6deg)}
+.sb-logo .hat{width:.72em;height:.72em;left:-.27em;top:-.24em;filter:drop-shadow(0 1px 0 #000) drop-shadow(1px 0 0 #000)}
+.sb-logo .hat.bunny,.sb-logo .hat.heart{width:.7em;height:.74em;left:-.08em;top:-.36em}
 .sb-logo .z1{display:block;width:max-content;margin:0 auto;font-family:'Nunito',var(--f-d);font-weight:900;font-size:30px;line-height:24px;color:#fff}
 #vHome .search{margin-top:20px;width:min(470px,100%);height:48px;padding:0 6px 0 15px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:10px}
 #vHome .search:focus-within{border-color:rgba(255,255,255,.3)}
@@ -1127,7 +1129,10 @@ body.tint .dot-b:has(.tintg) :is(img,b){display:none}
 body.tint :is(.side,#vHome,#vApps,#vGames){--ink:var(--logo);--ink-2:var(--logo);--ink-3:var(--logo);color:var(--logo)}
 body.tint :is(#vHome,#vApps,#vGames) :is(h1,h2,h3,.app,.dot-b,input,input::placeholder,.chip){color:var(--logo)}
 body.tint .side .sb-i:not(.on),body.tint #tileSettings:not(.on),body.tint #railT{color:var(--logo)}
-body:not(.wp-none) :is(#vApps .app,#vGames .chip,.dot-b,.search){background:rgba(8,8,10,.72);backdrop-filter:blur(8px)}
+body:not(.wp-none) :is(#vApps .app,#vGames .chip,.dot-b,.search){background:rgba(8,8,10,.72)}
+html.frost body:not(.wp-none) :is(.side,.card,.search,.dot-b,#vApps .app,#vGames .chip,.ai-side,.ai-comp,.ai-chip){background:rgba(8,8,10,.4);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
+html.frost .card:has(.dd.open){position:relative;z-index:3}
+.frost .mc-bgc:not(.mc-st) :is(.mc-h,.mc-comp){-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
 body:not(.wp-none) :is(#vApps,#vGames) h2,body:not(.wp-none) :is(#vApps,#vGames) h1{text-shadow:0 1px 8px rgba(0,0,0,.9)}
 body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
 </style>
@@ -1178,7 +1183,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
           </div></div><div class="line" style="margin-top:12px"><div><b>Color icons and text too</b></div><button type="button" class="tg" role="switch" data-t="tint" aria-label="Color icons and text too"></button></div></div><div class="card"><h3>Wallpapers</h3><p class="sub">PNG, JPG or MP4. Picking one turns the effects off. Find more on <a href="https://wallhaven.cc" target="_blank" rel="noopener noreferrer">Wallhaven</a> (images) or <a href="https://moewalls.com" target="_blank" rel="noopener noreferrer">MoeWalls</a> (videos), or <a href="https://steamcommunity.com/app/431960/workshop/" target="_blank" rel="noopener noreferrer">Wallpaper Engine</a> (animated and still).</p><input id="wpFind" type="search" placeholder="Search wallpapers" aria-label="Search wallpapers"><div class="tiles" id="wpGrid"></div><div class="row" style="margin-top:12px"><button class="btn" id="wpUp" type="button">Add wallpapers…</button><button class="btn" id="wpDl" type="button">Download this one</button><button class="btn ghost" id="wpRm" type="button" hidden>Remove this one</button></div><input type="file" id="wpFile" accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4" multiple hidden></div><div class="card">
           <h3>Dim and blur</h3>
           <label class="rg"><span>Dim <output id="wdV"></output></span><input type="range" id="wdim" min="0" max="90" step="1"></label>
-          <label class="rg"><span>Blur <output id="wbV"></output></span><input type="range" id="wblur" min="0" max="24" step="1"></label>
+          <label class="rg"><span>UI blur <output id="wbV"></output></span><input type="range" id="wblur" min="0" max="24" step="1"></label>
         </div><div class="card">
           <h3>Font</h3>
           <div id="ddFont"></div>
@@ -1517,7 +1522,7 @@ function paintMiniBg(){try{
 function applyWall(){
   const r=document.documentElement.style,w=curWall(),v=$('#wallv');
   prepWall(w);
-  r.setProperty('--wd',prefs.wdim/100);r.setProperty('--wb',prefs.wblur+'px');
+  r.setProperty('--wd',prefs.wdim/100);r.setProperty('--wb',prefs.wblur+'px');document.documentElement.classList.toggle('frost',prefs.wblur>0);
   $('#wall').style.backgroundImage=w.src?`url("${w.src}")`:'none';
   if(w.blob){if(!w.url)w.url=URL.createObjectURL(w.blob);if(v.getAttribute('src')!==w.url){v.src=w.url;v.muted=true}v.hidden=false;if(!document.hidden)v.play().catch(()=>{})}
   else{v.hidden=true;v.removeAttribute('src');v.load()}
@@ -1905,7 +1910,7 @@ $('#wpFile').addEventListener('change',e=>{const f=[...e.target.files];e.target.
 $('#wpDl').addEventListener('click',dlWall);
 $('#wpRm').addEventListener('click',async()=>{const i=myWalls.findIndex(w=>w.id===prefs.wp);if(i<0)return;if(myWalls[i].url)URL.revokeObjectURL(myWalls[i].url);myWalls.splice(i,1);prefs.wp='none';try{await keepWalls()}catch(e){}save();applyWall();syncUI();toast('Removed wallpaper')});
 $('#wdim').addEventListener('input',e=>{prefs.wdim=+e.target.value;$('#wdV').textContent=prefs.wdim+'%';document.documentElement.style.setProperty('--wd',prefs.wdim/100);save();paintOutline()});
-$('#wblur').addEventListener('input',e=>{prefs.wblur=+e.target.value;$('#wbV').textContent=prefs.wblur+' px';document.documentElement.style.setProperty('--wb',prefs.wblur+'px');save()});
+$('#wblur').addEventListener('input',e=>{prefs.wblur=+e.target.value;$('#wbV').textContent=prefs.wblur+' px';document.documentElement.style.setProperty('--wb',prefs.wblur+'px');document.documentElement.classList.toggle('frost',prefs.wblur>0);save()});
 $('#saveCopy').addEventListener('click',saveCopy);
 $('#customTitle').addEventListener('input',e=>{prefs.cloakTitle=e.target.value;save();applyCloak()});
 
