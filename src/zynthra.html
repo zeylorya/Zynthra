@@ -343,6 +343,9 @@ h1{
 /* stealth: plain, neutral, no branding */
 .mc.mc-st{--a1:#5f6368;--a1-rgb:95,99,104;--on-a:#fff;background:var(--st-bg)!important;border-radius:0}
 .mc.st-d{--fg-rgb:232,234,237;--bg-rgb:32,33,36;--st-bg:#202124;--ink:#e8eaed;--ink-2:#bdc1c6;--ink-3:#9aa0a6;--line:#3c4043;--glass:#2d2e31;color-scheme:dark}
+.mc-bg video{width:100%;height:100%;object-fit:cover;display:block}
+.mc-bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.mc-bgc :is(.mc-empty,.mc-note){text-shadow:0 1px 6px rgba(0,0,0,.9)}.mc-st .mc-empty,.mc-st .mc-note{text-shadow:none}
 .mc-st .mc-bg,.mc-st .mc-logo,.mc-st .mc-empty .big{display:none}
 .mc-st .mc-mt small{display:none}
 .mc-st .mc-ib,.mc-st .mc-mb,.mc-st .mc-comp,.mc-st .mc-seg{background:var(--glass)!important}
@@ -353,6 +356,8 @@ h1{
 .mc-st .msg.u .bub{background:var(--line)}
 .mc-st .mc-go{background:var(--a1)!important;color:#fff!important}
 .mc-st.mc-float{border-radius:12px}
+.mc-st .mc-comp textarea{color:var(--ink)}
+.mc-st.mc-bgc{background:var(--st-bg)}
 .mc-ib{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;border:1px solid var(--line)!important;background:rgba(var(--fg-rgb),.05)!important}
 .mc-ib:hover{border-color:rgba(var(--a1-rgb),.7)!important}
 .mc-ib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1036,8 +1041,8 @@ body.set-on .shell{opacity:0;pointer-events:none}
 .crow{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .crow>span{flex:1;font-weight:700;font-size:.86rem}
 .crow .hexin{flex:none;width:104px}
-.crow .hexprev{width:36px;height:36px;border-radius:var(--rb);cursor:pointer;background:var(--a1)}
-#wheelBox{margin-top:14px}#wheelBox[hidden]{display:none}
+.crow .hexprev{flex:none;width:36px;height:36px;border-radius:var(--rb);cursor:pointer;background:var(--a1)}
+#wheelBox,#wheelBoxL{margin-top:14px}#wheelBox[hidden],#wheelBoxL[hidden]{display:none}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tri button{display:grid;justify-items:center;gap:8px;padding:14px 6px 10px;border-radius:var(--r);border:1px solid var(--line);font-size:.8rem;font-weight:700}
 .tri button i{width:36px;height:14px;background:rgba(255,255,255,.3);display:block}
@@ -1103,9 +1108,17 @@ body.set-on .shell{opacity:0;pointer-events:none}
 .wm,.sb-logo .z1{color:var(--logo,#fff)}
 .sb-logo .z1{color:var(--logo,#fff)!important}
 .wm .hat{filter:var(--hat-ol,none)}
-#logoColor{width:56px;height:32px;padding:2px;border:1px solid var(--line);border-radius:var(--rb);background:none;cursor:pointer}
 .card .sub a{color:var(--ink);text-decoration:underline}
 .tile-w[hidden]{display:none}
+.tabprev{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.tabprev p{margin:0 0 8px;font-weight:700;font-size:.86rem}
+.tp-strip{display:flex;align-items:flex-end;gap:10px;padding:8px 8px 0;border-radius:var(--rb) var(--rb) 0 0;background:#1f2023}
+.tp-tab{display:flex;align-items:center;gap:8px;width:min(240px,80%);padding:8px 10px;border-radius:9px 9px 0 0;background:#35363a;color:#e8eaed;font:400 .78rem system-ui,sans-serif}
+.tp-tab img{width:16px;height:16px;flex:none}
+.tp-tab span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tp-tab i{font-style:normal;color:#9aa0a6}
+.tp-strip b{padding-bottom:7px;color:#9aa0a6;font-weight:400}
+.tp-bar{height:12px;background:#35363a;border-radius:0 0 var(--rb) var(--rb)}
 #cloakFind,#wpFind{width:100%;margin-bottom:10px;padding:9px 12px;border-radius:var(--rb);border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit}
 .tintg{display:none}
 .dot-b .tintg{width:17px;height:17px;fill:currentColor;stroke:none}
@@ -1153,12 +1166,16 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
             <canvas id="ring" width="480" height="480" aria-hidden="true"></canvas>
             <div class="sv" id="sv"><i id="svK" tabindex="0" role="slider" aria-label="Saturation and brightness. Use the arrow keys."></i></div>
             <i id="hueK" tabindex="0" role="slider" aria-label="Hue. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="360"></i>
-          </div></div></div><div class="card"><h3>Corners</h3><p class="sub">The shape of buttons and boxes.</p><div class="tri" id="cornSeg"><button type="button" data-c="boxed"><i></i>Boxed</button><button type="button" data-c="pill"><i></i>Pill</button><button type="button" data-c="circle"><i></i>Boxed circle</button></div></div><div class="card"><h3>Tab appearance</h3><p class="sub">Show another site’s name and icon on this tab.</p><input type="search" id="cloakFind" placeholder="Search tab cloaks" aria-label="Search tab cloaks" autocomplete="off" spellcheck="false"><div class="chips cl" id="cloakChips"></div><p class="hint" id="cloakNone" hidden>No tab cloak by that name.</p><div id="ddCloak" hidden></div><div id="customTitleBox" style="margin-top:12px" hidden>
+          </div></div></div><div class="card"><h3>Corners</h3><p class="sub">The shape of buttons and boxes.</p><div class="tri" id="cornSeg"><button type="button" data-c="boxed"><i></i>Boxed</button><button type="button" data-c="pill"><i></i>Pill</button><button type="button" data-c="circle"><i></i>Boxed circle</button></div></div><div class="card" id="tabCard"><h3>Tab appearance</h3><p class="sub">Show another site’s name and icon on this tab.</p><input type="search" id="cloakFind" placeholder="Search tab cloaks" aria-label="Search tab cloaks" autocomplete="off" spellcheck="false"><div class="chips cl" id="cloakChips"></div><p class="hint" id="cloakNone" hidden>No tab cloak by that name.</p><div id="ddCloak" hidden></div><div id="customTitleBox" style="margin-top:12px" hidden>
             <input class="field" id="customTitle" type="text" maxlength="80" placeholder="Type the tab title" aria-label="Custom tab title">
             <div class="row" style="margin-top:10px"><button class="btn" id="iconPick">Icon from file…</button><button class="btn ghost" id="iconClear" hidden>Remove icon</button></div>
             <input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,.ico" hidden>
             <p class="hint">Pick the site's logo image (png, jpg, svg, webp or ico). It is shrunk to 64 px and stays on this device.</p>
-          </div></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Loading screen</b></div><button type="button" class="tg" role="switch" data-t="loader" aria-label="Loading screen"></button></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="line" style="margin-top:12px"><div><b>Logo color</b></div><div class="row"><input type="color" id="logoColor" aria-label="Logo color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div></div><div class="line" style="margin-top:12px"><div><b>Color icons and text too</b></div><button type="button" class="tg" role="switch" data-t="tint" aria-label="Color icons and text too"></button></div></div><div class="card"><h3>Wallpapers</h3><p class="sub">PNG, JPG or MP4. Picking one turns the effects off. Find more on <a href="https://wallhaven.cc" target="_blank" rel="noopener noreferrer">Wallhaven</a> (images) or <a href="https://moewalls.com" target="_blank" rel="noopener noreferrer">MoeWalls</a> (videos), or <a href="https://steamcommunity.com/app/431960/workshop/" target="_blank" rel="noopener noreferrer">Wallpaper Engine</a> (animated and still).</p><input id="wpFind" type="search" placeholder="Search wallpapers" aria-label="Search wallpapers"><div class="tiles" id="wpGrid"></div><div class="row" style="margin-top:12px"><button class="btn" id="wpUp" type="button">Add wallpapers…</button><button class="btn" id="wpDl" type="button">Download this one</button><button class="btn ghost" id="wpRm" type="button" hidden>Remove this one</button></div><input type="file" id="wpFile" accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4" multiple hidden></div><div class="card">
+          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Loading screen</b></div><button type="button" class="tg" role="switch" data-t="loader" aria-label="Loading screen"></button></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span>Logo color</span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
+            <canvas id="ringL" width="480" height="480" aria-hidden="true"></canvas>
+            <div class="sv" id="svL"><i id="svKL" tabindex="0" role="slider" aria-label="Saturation and brightness. Use the arrow keys."></i></div>
+            <i id="hueKL" tabindex="0" role="slider" aria-label="Hue. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="360"></i>
+          </div></div><div class="line" style="margin-top:12px"><div><b>Color icons and text too</b></div><button type="button" class="tg" role="switch" data-t="tint" aria-label="Color icons and text too"></button></div></div><div class="card"><h3>Wallpapers</h3><p class="sub">PNG, JPG or MP4. Picking one turns the effects off. Find more on <a href="https://wallhaven.cc" target="_blank" rel="noopener noreferrer">Wallhaven</a> (images) or <a href="https://moewalls.com" target="_blank" rel="noopener noreferrer">MoeWalls</a> (videos), or <a href="https://steamcommunity.com/app/431960/workshop/" target="_blank" rel="noopener noreferrer">Wallpaper Engine</a> (animated and still).</p><input id="wpFind" type="search" placeholder="Search wallpapers" aria-label="Search wallpapers"><div class="tiles" id="wpGrid"></div><div class="row" style="margin-top:12px"><button class="btn" id="wpUp" type="button">Add wallpapers…</button><button class="btn" id="wpDl" type="button">Download this one</button><button class="btn ghost" id="wpRm" type="button" hidden>Remove this one</button></div><input type="file" id="wpFile" accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4" multiple hidden></div><div class="card">
           <h3>Dim and blur</h3>
           <label class="rg"><span>Dim <output id="wdV"></output></span><input type="range" id="wdim" min="0" max="90" step="1"></label>
           <label class="rg"><span>Blur <output id="wbV"></output></span><input type="range" id="wblur" min="0" max="24" step="1"></label>
@@ -1487,7 +1504,16 @@ function applyColors(){
   clearTimeout(icT);icT=setTimeout(()=>{try{applyCloak()}catch(e){}},200);
 }
 let icT=0;
-function paintMiniBg(){try{const b=mw&&mw.el&&mw.el.bg;if(b)b.style.backgroundImage=curWall().src?`url("${curWall().src}")`:'none'}catch(e){}}
+function paintMiniBg(){try{
+  const b=mw&&mw.el&&mw.el.bg;if(!b)return;
+  const w=curWall(),abs=u=>new URL(u,location.href).href,film=w.blob&&w.url?abs(w.url):'';
+  b.style.backgroundImage=w.src?`url("${abs(w.src)}")`:'none';
+  let v=b.querySelector('video');
+  if(!film){if(v)v.remove();return}
+  if(!v){v=b.ownerDocument.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;b.appendChild(v)}
+  if(v.src!==film){v.muted=true;v.src=film}
+  if(prefs.miniMode==='stealth')v.pause();else v.play().catch(()=>{});
+}catch(e){}}
 function applyWall(){
   const r=document.documentElement.style,w=curWall(),v=$('#wallv');
   prepWall(w);
@@ -1680,6 +1706,7 @@ function cacheFav(c){if(!c.fav||c.fav.startsWith('data:')||userIcons['fav:'+c.id
 const iconKey=()=>{if(prefs.cloak==='custom')return'custom';const c=CLOAKS.find(x=>x.id===prefs.cloak);return c&&!c.svg&&!c.fav?c.id:null};
 const saveIcons=()=>idb.set('cloakIcons',userIcons).catch(()=>{});
 function setIcon(href){
+  $('#tpIcon').src=href;$('#tpTitle').textContent=document.title;
   $$('link[rel~="icon"]').forEach(l=>l.remove());
   const l=document.createElement('link');l.rel='icon';l.href=href;document.head.appendChild(l);
 }
@@ -1775,39 +1802,37 @@ function applyFont(){
   dd.font.refresh();
 }
 
-/* ================= accent wheel ================= */
-const WH={h:0,s:.5,v:1};
-let ringDone=false;
-function paintRing(){
-  if(ringDone)return;ringDone=true;
-  const cv=$('#ring'),x=cv.getContext('2d'),N=cv.width,R=N/2,r0=R*.76,id=x.createImageData(N,N),d=id.data;
-  for(let y=0;y<N;y++)for(let i=0;i<N;i++){
-    const dx=i+.5-R,dy=y+.5-R,dist=Math.hypot(dx,dy),a=clamp(R-dist)*clamp(dist-r0);if(a<=0)continue;
-    let h=Math.atan2(dy,dx)*180/Math.PI+90;if(h<0)h+=360;
-    const c=hsv2rgb(h,1,1),o=(y*N+i)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=a*255;
+/* ================= color wheels (accent and logo) ================= */
+function makeWheel(x,get,set,fallback){
+  const q=id=>$('#'+id+x),H={h:0,s:.5,v:1};let ringDone=false;
+  function ring(){
+    if(ringDone)return;ringDone=true;
+    const cv=q('ring'),c2=cv.getContext('2d'),N=cv.width,R=N/2,r0=R*.76,id=c2.createImageData(N,N),d=id.data;
+    for(let y=0;y<N;y++)for(let i=0;i<N;i++){
+      const dx=i+.5-R,dy=y+.5-R,dist=Math.hypot(dx,dy),a=clamp(R-dist)*clamp(dist-r0);if(a<=0)continue;
+      let h=Math.atan2(dy,dx)*180/Math.PI+90;if(h<0)h+=360;
+      const c=hsv2rgb(h,1,1),o=(y*N+i)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=a*255;
+    }
+    c2.putImageData(id,0,0);
   }
-  x.putImageData(id,0,0);
-}
-function loadWheel(){const[h,s,v]=rgb2hsv(...hex(prefs.acc));if(s>0&&v>0)WH.h=h;WH.s=s;WH.v=v}
-function paintWheel(typing){
-  const cur=prefs.acc,a=WH.h*Math.PI/180;
-  $('#sv').style.setProperty('--hue',WH.h);
-  $('#svK').style.left=(WH.s*100)+'%';$('#svK').style.top=((1-WH.v)*100)+'%';$('#svK').style.background=cur;
-  $('#hueK').style.left=(50+44*Math.sin(a))+'%';$('#hueK').style.top=(50-44*Math.cos(a))+'%';$('#hueK').style.background=`hsl(${WH.h},100%,50%)`;
-  $('#hueK').setAttribute('aria-valuenow',Math.round(WH.h));
-  $('#hexPrev').style.background=cur;
-  const hi=$('#hexIn');if(!typing){hi.value=cur.toUpperCase();hi.classList.remove('bad')}
-}
-function setAcc(hx,typing){prefs.acc=hx;save();applyColors();paintWheel(typing)}
-const commitWheel=()=>setAcc(toHex(hsv2rgb(WH.h,WH.s,WH.v)));
-(function(){
-  const w=$('#wheel');let mode=null;
+  function load(){const[h,s,v]=rgb2hsv(...hex(get()));if(s>0&&v>0)H.h=h;H.s=s;H.v=v}
+  function paint(typing){
+    const cur=get(),a=H.h*Math.PI/180;
+    q('sv').style.setProperty('--hue',H.h);
+    Object.assign(q('svK').style,{left:(H.s*100)+'%',top:((1-H.v)*100)+'%',background:cur});
+    Object.assign(q('hueK').style,{left:(50+44*Math.sin(a))+'%',top:(50-44*Math.cos(a))+'%',background:`hsl(${H.h},100%,50%)`});
+    q('hueK').setAttribute('aria-valuenow',Math.round(H.h));
+    q('hexPrev').style.background=cur;
+    const hi=q('hexIn');if(!typing){hi.value=cur.toUpperCase();hi.classList.remove('bad')}
+  }
+  const apply=(v,typing)=>{set(v);paint(typing)},commit=()=>apply(toHex(hsv2rgb(H.h,H.s,H.v)));
+  const w=q('wheel');let mode=null;
   const pos=e=>{const r=w.getBoundingClientRect();return[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5]};
   const move=e=>{
     const[dx,dy]=pos(e);
-    if(mode==='h'){WH.h=(Math.atan2(dx,-dy)*180/Math.PI+360)%360;if(WH.s===0)WH.s=.01}
-    else{WH.s=clamp((dx+.25)/.5);WH.v=1-clamp((dy+.25)/.5)}
-    commitWheel();
+    if(mode==='h'){H.h=(Math.atan2(dx,-dy)*180/Math.PI+360)%360;if(H.s===0)H.s=.01}
+    else{H.s=clamp((dx+.25)/.5);H.v=1-clamp((dy+.25)/.5)}
+    commit();
   };
   w.addEventListener('pointerdown',e=>{
     const[dx,dy]=pos(e),dist=Math.hypot(dx,dy);
@@ -1816,23 +1841,30 @@ const commitWheel=()=>setAcc(toHex(hsv2rgb(WH.h,WH.s,WH.v)));
     e.preventDefault();move(e);
   });
   w.addEventListener('pointermove',e=>{if(mode)move(e)});
-  const end=()=>{mode=null};
-  w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
-  $('#hueK').addEventListener('keydown',e=>{
+  const stop=()=>{mode=null};
+  w.addEventListener('pointerup',stop);w.addEventListener('pointercancel',stop);
+  q('hueK').addEventListener('keydown',e=>{
     const k=e.key,st=e.shiftKey?10:2;let d=0;
     if(k==='ArrowRight'||k==='ArrowUp')d=st;else if(k==='ArrowLeft'||k==='ArrowDown')d=-st;else return;
-    e.preventDefault();WH.h=(WH.h+d+360)%360;if(WH.s===0)WH.s=.01;commitWheel();
+    e.preventDefault();H.h=(H.h+d+360)%360;if(H.s===0)H.s=.01;commit();
   });
-  $('#svK').addEventListener('keydown',e=>{
+  q('svK').addEventListener('keydown',e=>{
     const st=e.shiftKey?.1:.02;let ds=0,dv=0;
     if(e.key==='ArrowRight')ds=st;else if(e.key==='ArrowLeft')ds=-st;else if(e.key==='ArrowUp')dv=st;else if(e.key==='ArrowDown')dv=-st;else return;
-    e.preventDefault();WH.s=clamp(WH.s+ds);WH.v=clamp(WH.v+dv);commitWheel();
+    e.preventDefault();H.s=clamp(H.s+ds);H.v=clamp(H.v+dv);commit();
   });
-})();
-$('#hexIn').addEventListener('input',e=>{const v=parseColor(e.target.value);if(v){e.target.classList.remove('bad');setAcc(v,true);loadWheel();paintWheel(true)}else e.target.classList.toggle('bad',e.target.value.trim()!=='')});
-$('#hexIn').addEventListener('blur',()=>paintWheel(false));
-$('#hexIn').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
-$('#accReset').addEventListener('click',()=>{setAcc(DEF.acc);loadWheel();paintWheel()});
+  q('hexIn').addEventListener('input',e=>{const v=parseColor(e.target.value);if(v){e.target.classList.remove('bad');apply(v,true);load();paint(true)}else e.target.classList.toggle('bad',e.target.value.trim()!=='')});
+  q('hexIn').addEventListener('blur',()=>paint(false));
+  q('hexIn').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+  const open=()=>{const box=q('wheelBox');box.hidden=!box.hidden;if(!box.hidden){ring();load();paint()}};
+  q('hexPrev').addEventListener('click',open);
+  q('hexPrev').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  return{ring,sync(){if(document.activeElement!==q('hexIn')){load();paint()}},reset(){apply(fallback);load();paint()}};
+}
+const accWheel=makeWheel('',()=>prefs.acc,v=>{prefs.acc=v;save();applyColors()},DEF.acc);
+const logoWheel=makeWheel('L',()=>/^#[0-9a-f]{6}$/i.test(prefs.logo)?prefs.logo:'#ffffff',v=>{prefs.logo=v;save();paintOutline()},'#ffffff');
+const paintRing=()=>{accWheel.ring();logoWheel.ring()};
+$('#accReset').addEventListener('click',()=>accWheel.reset());
 
 /* ================= settings sync + events ================= */
 /* ================= settings sync + events ================= */
@@ -1865,7 +1897,7 @@ function syncUI(){
   $('#customTitle').hidden=prefs.cloak!=='custom';
   const F=fontDef(prefs.font==='custom'&&!customFont?'default':prefs.font);
   $('.sample').style.fontFamily=F.b;$('.sample .s1').style.fontFamily=F.d;$('.sample code').style.fontFamily=F.m;
-  if(document.activeElement!==$('#hexIn')){loadWheel();paintWheel()}
+  accWheel.sync();logoWheel.sync();
 }
 $('#wpGrid').addEventListener('click',e=>{const b=e.target.closest('.tile-w');if(!b)return;prefs.wp=b.dataset.id;save();applyWall();syncUI()});
 $('#wpUp').addEventListener('click',()=>$('#wpFile').click());
@@ -2441,7 +2473,7 @@ async function startShare(from){
   const md_=(from==='mini'&&mw&&mw.win.navigator&&mw.win.navigator.mediaDevices&&mw.win.navigator.mediaDevices.getDisplayMedia)?mw.win.navigator.mediaDevices:navigator.mediaDevices;
   if(!md_||!md_.getDisplayMedia){toast('This browser can’t share your screen.');return}
   try{
-    const st=await md_.getDisplayMedia({video:{frameRate:{ideal:5,max:10}},audio:false,
+    const st=await md_.getDisplayMedia({video:{width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30}},audio:false,
       preferCurrentTab:false,selfBrowserSurface:'include',surfaceSwitching:'include',systemAudio:'exclude'});
     const tr=st.getVideoTracks()[0],ds=tr&&tr.getSettings&&tr.getSettings().displaySurface;
     scrStream=st;scrVid=document.createElement('video');scrVid.muted=true;scrVid.playsInline=true;scrVid.style.cssText='position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
@@ -2464,10 +2496,10 @@ async function capture(){
     [mw&&mw.float,capBar].forEach(el=>{if(el&&el.style.visibility!=='hidden'){hid.push([el,el.style.visibility]);el.style.visibility='hidden'}});
     if(hid.length)await new Promise(r=>setTimeout(r,320));
 
-    const w=scrVid.videoWidth,h=scrVid.videoHeight,r=Math.min(1,1600/Math.max(w,h));
+    const w=scrVid.videoWidth,h=scrVid.videoHeight,r=Math.min(1,2048/Math.max(w,h));
     const c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(scrVid,0,0,c.width,c.height);
-    if(!addDataUrl(c.toDataURL('image/jpeg',.85)))return;
+    if(!addDataUrl(c.toDataURL('image/jpeg',.92)))return;
     if(mw){try{mw.el.input.focus()}catch(e){}}
     else if(!ai.classList.contains('open'))openAI(capBar.querySelector('#capGo'));
     else{renderPend();setTimeout(()=>aiIn.focus({preventScroll:true}),30)}
@@ -2604,7 +2636,7 @@ async function openMini(force){
   return true;
 }
 function closeMini(fromWin){
-  if(!mw)return;const m=mw;mw=null;
+  if(!mw)return;const m=mw;if(stT){try{stT.w.clearInterval(stT.id)}catch(e){}stT=null}mw=null;
   try{m.obs.disconnect()}catch(e){}
   if(m.mode==='float'){try{m.float.remove()}catch(e){}}
   else if(!fromWin){try{m.win.close()}catch(e){}}
@@ -2612,11 +2644,41 @@ function closeMini(fromWin){
 }
 addEventListener('pagehide',()=>{if(mw&&mw.mode!=='float'){try{mw.win.close()}catch(e){}}});
 function closeMiniMenus(el){el.mm.hidden=true;el.cm.hidden=true;el.mb.setAttribute('aria-expanded','false')}
+/* Stealth colour: read from the shared tab when sharing; otherwise follow the computer's light or dark setting.
+   A web page cannot see other tabs unless they are being shared. */
+const stC=document.createElement('canvas');stC.width=64;stC.height=36;const stX=stC.getContext('2d',{willReadFrequently:true});
+let stT=null;
+function sharedColor(){
+  if(!scrStream||!scrVid||!scrVid.videoWidth)return null;
+  try{
+    stX.drawImage(scrVid,0,0,64,36);const d=stX.getImageData(0,0,64,36).data,seen=new Map();let top=null;
+    for(let i=0;i<d.length;i+=4){const k=(d[i]>>3)<<10|(d[i+1]>>3)<<5|(d[i+2]>>3);let e=seen.get(k);if(!e)seen.set(k,e=[0,0,0,0]);e[0]++;e[1]+=d[i];e[2]+=d[i+1];e[3]+=d[i+2];if(!top||e[0]>top[0])top=e}
+    return[1,2,3].map(n=>Math.round(top[n]/top[0]));
+  }catch(e){return null}
+}
+function stealthPaint(){
+  if(!mw)return;const root=mw.el.root,st=prefs.miniMode==='stealth';
+  const vars=['--st-bg','--bg-rgb','--fg-rgb','--ink','--ink-2','--ink-3','--line','--glass','color-scheme'];
+  if(!st){vars.forEach(v=>root.style.removeProperty(v));return}
+  const sys=mw.mode!=='float'&&matchMedia('(prefers-color-scheme: light)').matches?[255,255,255]:[32,33,36];
+  const bg=sharedColor()||sys,light=bg[0]*.299+bg[1]*.587+bg[2]*.114>140,fg=light?[32,33,36]:[232,234,237];
+  const mix=t=>`rgb(${bg.map((c,i)=>Math.round(c+(fg[i]-c)*t)).join(',')})`;
+  const set=[mix(0),bg.join(','),fg.join(','),mix(1),mix(.82),mix(.62),mix(.18),mix(.08),light?'light':'dark'];
+  vars.forEach((v,i)=>root.style.setProperty(v,set[i]));
+  if(mw.mode!=='float')try{mw.win.document.body.style.background=set[0]}catch(e){}
+}
+function stealthWatch(){
+  if(stT){try{stT.w.clearInterval(stT.id)}catch(e){}stT=null}
+  if(!mw||prefs.miniMode!=='stealth')return;
+  /* the mini window's own timer keeps running while this tab is in the background */
+  const w=mw.win;stT={w,id:w.setInterval(stealthPaint,700)};
+}
 function miniLook(){
   if(!mw)return;const e=mw.el,st=prefs.miniMode==='stealth',dk=true;
   e.root.classList.toggle('mc-st',st);e.root.classList.toggle('st-d',st&&dk);
   e.cm.querySelectorAll('[data-seg=mode] button').forEach(b=>b.classList.toggle('on',b.dataset.v===(st?'stealth':'regular')));
-  try{if(mw.mode!=='float')mw.win.document.title=st?(document.title||'Document'):'Zynthra AI';mw.win.document.body.style.background=st?(dk?'#202124':'#fff'):'#0a0a12'}catch(x){}
+  try{if(mw.mode!=='float')mw.win.document.title=st?(document.title||'Document'):'Zynthra AI';mw.win.document.body.style.background=st?'#202124':'#0a0a12'}catch(x){}
+  stealthPaint();stealthWatch();paintMiniBg();
 }
 function miniNote(msg){
   if(!mw)return;const n=mw.el.note;n.textContent=msg;n.hidden=false;clearTimeout(mnT);mnT=setTimeout(()=>{n.hidden=true},4200);
@@ -3597,8 +3659,7 @@ function syncSettings(){
   const list=[['none','No cloak','']].concat(CLOAKS.map(c=>[c.id,c.name,tileIc(c)]),[['custom','Custom','']]);
   $('#cloakChips').innerHTML=list.map(([v,n,ic])=>`<button type="button" class="chip" data-cl="${v}" aria-pressed="${prefs.cloak===v}">${ic}${esc(n)}</button>`).join('');
   findCloak();
-  $('#logoColor').value=prefs.logo;
-  $$('.tg[data-t]').forEach(b=>b.setAttribute('aria-checked',!!prefs[b.dataset.t]));
+    $$('.tg[data-t]').forEach(b=>b.setAttribute('aria-checked',!!prefs[b.dataset.t]));
   $('#panicK').textContent=prefs.panic?(prefs.panic===' '?'Space':prefs.panic):'None';
   if(document.activeElement!==$('#panicUrl'))$('#panicUrl').value=prefs.panicUrl;
   $('#fxNote').textContent=prefs.wp==='none'?'Pick None to save battery.':'Effects are off while a wallpaper is on. Pick an effect to turn the wallpaper off.';
@@ -3607,7 +3668,6 @@ function syncSettings(){
 $('#swRow').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;prefs.acc=b.dataset.acc;save();applyColors();syncUI();applyFx()});
 $('#cornSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prefs.corners=b.dataset.c;save();applyCorners();syncSettings()});
 const applyCorners=()=>document.documentElement.setAttribute('data-corners',prefs.corners);
-$('#hexPrev').addEventListener('click',()=>{const w=$('#wheelBox');w.hidden=!w.hidden;if(!w.hidden)syncUI()});
 $('#cloakFind').addEventListener('input',findCloak);
 function findWall(){const q=$('#wpFind').value.trim().toLowerCase();$$('#wpGrid .tile-w').forEach(t=>{t.hidden=!!q&&!t.title.toLowerCase().includes(q)})}
 $('#wpFind').addEventListener('input',findWall);
@@ -3615,8 +3675,7 @@ $('#cloakChips').addEventListener('click',e=>{const b=e.target.closest('[data-cl
 $('#fxGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;prefs.fx=b.dataset.fx;prefs.wp='none';save();applyWall();syncUI()});
 $$('.tg[data-t]').forEach(b=>b.addEventListener('click',()=>{prefs[b.dataset.t]=!prefs[b.dataset.t];save();syncSettings();paintOutline();if(b.dataset.t==='loader'&&prefs.loader)showBoot()}));
 
-$('#logoColor').addEventListener('input',e=>{prefs.logo=e.target.value;save();paintOutline()});
-$('#logoReset').addEventListener('click',()=>{prefs.logo='#ffffff';save();syncSettings();paintOutline()});
+$('#logoReset').addEventListener('click',()=>logoWheel.reset());
 $('#fsBtn').addEventListener('click',()=>{
   const no=()=>toast('Full screen is blocked here. Press F11 instead.');
   try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(no)}catch(e){no()}
