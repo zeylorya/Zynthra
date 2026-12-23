@@ -2094,7 +2094,7 @@ const PROV={
 /* RELAY: where relay.py is running. On localhost or an onrender.com address it is the page's own address.
    For a page hosted somewhere else (like GitHub Pages), put your Render address in RELAY_DEFAULT,
    for example 'https://selyra.onrender.com'. Leave it empty to call the AI services directly. */
-const RELAY_DEFAULT='https://raccoon-0pp2.onrender.com';
+const RELAY_DEFAULT='https://zynthra-fhk5.onrender.com';
 const RELAY=(()=>{let u='';try{u=localStorage.getItem('raccoon.relay')||''}catch(e){}u=(u||RELAY_DEFAULT).trim().replace(/\/+$/,'');
   if(/^https?:\/\//.test(u))return u;return LOCAL||/\.onrender\.com$/.test(location.hostname)?location.origin:''})();
 /* the free host sleeps when idle; a tiny ping on load and on opening the AI wakes it early */
@@ -3647,7 +3647,7 @@ const navObs=new MutationObserver(syncNav);[ai,$('#dr'),$('#mu'),$('#hv'),modal]
    The server only passes messages along. Friends, direct message history and the
    private key that makes your friend code stay in this browser. */
 const HV=(()=>{
-  const KEY='zynthra.chat',CHAT_DEFAULT='';
+  const KEY='zynthra.chat',CHAT_DEFAULT='https://zynthra-fhk5.onrender.com';
   const COLORS=['#8aa2ff','#ff8fa3','#ffd166','#6ee7a8','#67d4ff','#c59bff','#ffa26b','#f4f4f6'];
   const hex2=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
   const newMid=()=>Date.now().toString(36)+'-'+hex2(5);
@@ -3777,7 +3777,7 @@ const HV=(()=>{
   const profileForm=first=>`<div class="hv-pane">${first?'<b>Join Zynthra Haven</b><p>Pick a name. Your friend code is made for you.</p>':''}
     <label for="hvName">Display name</label><input id="hvName" maxlength="24" value="${esc(S.name||(typeof account==='object'&&account&&account.name)||'')}">
     <label>Color</label><div class="hv-sw">${COLORS.map(c=>`<button type="button" data-color="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${(S.color||COLORS[0])===c}"></button>`).join('')}</div>
-    <label for="hvUrl">Server address</label><input id="hvUrl" placeholder="https://your-service.onrender.com" value="${esc(S.url||CHAT_DEFAULT)}">
+    ${first&&CHAT_DEFAULT?'':'<label for="hvUrl">Server address</label>'}<input id="hvUrl" type="${first&&CHAT_DEFAULT?'hidden':'text'}" placeholder="https://your-service.onrender.com" value="${esc(S.url||CHAT_DEFAULT)}">
     <div class="hv-line"><button type="button" class="btn" data-act="save">${first?'Join':'Save'}</button></div></div>`;
   function friendsPane(){
     const person=(id,u,btns)=>`<div class="hv-line">${av(u,online.has(id))}<b>${esc(u.name)}</b>${btns}</div>`;
@@ -3835,7 +3835,7 @@ const HV=(()=>{
       if(!name)return toast('Pick a display name');
       if(!/^https?:\/\/[^\s/]+/i.test(url))return toast('Paste the server address, starting with https://');
       const moved=url!==server();
-      S.name=name.slice(0,24);S.color=picked||S.color||COLORS[0];S.url=url;if(!S.secret)S.secret=hex2(32);keep();
+      S.name=name.slice(0,24);S.color=picked||S.color||COLORS[0];S.url=url===CHAT_DEFAULT?'':url;if(!S.secret)S.secret=hex2(32);keep();
       document.activeElement.blur();
       if(moved||!ws){retry=0;connect()}else send({t:'profile',name:S.name,color:S.color});
       go('ch:general');
@@ -3868,6 +3868,7 @@ const HV=(()=>{
   return{open(){el.classList.add('open');if(ready()&&!ws){retry=0;connect()}paint()},paint};
 })();
 $('#sbNav [data-nav="hv"]').addEventListener('click',()=>HV.open());
+document.addEventListener('click',e=>{if(!e.target.closest('a[data-d="discord.com"],a.app[href="https://discord.com"]'))return;e.preventDefault();HV.open()});
 /* mini player */
 $('#np').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(b){$('#'+b.dataset.np).click();return}$('#tileMu').click()});
 syncNav();
