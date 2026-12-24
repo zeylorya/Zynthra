@@ -3229,12 +3229,12 @@ const nDz=(t,alb)=>{if(!t||!t.id||t.readable===false)return null;const a=t.album
 const METING='https://api.qijieya.cn/meting/';
 const METING_SERVERS=['netease','migu','joox','bilibili'];
 function nMeting(t,server){
-  if(!t||!t.name||!t.url)return null;
+  if(!t||!(t.title||t.name)||!t.url)return null;
   let id='';try{id=new URL(t.url,METING).searchParams.get('id')||''}catch(e){}
   if(!id)return null;
-  const artists=String(t.artist||'').split(/[\/、,，]/).map(x=>x.trim()).filter(Boolean).map(name=>({id:'',name}));
+  const artists=String(t.author||t.artist||'').split(/[\/、,，]/).map(x=>x.trim()).filter(Boolean).map(name=>({id:'',name}));
   let dur=Number(t.duration||t.dur||0);if(dur>0&&dur<100000)dur*=1000;
-  return{id:String(id),src:'meting-'+server,provider:server,name:String(t.name),artists,album:{name:t.album||''},img:String(t.pic||''),dur,playUrl:String(t.url)};
+  return{id:String(id),src:'meting-'+server,provider:server,name:String(t.title||t.name),artists,album:{name:t.album||''},img:String(t.pic||''),dur,playUrl:String(t.url)};
 }
 const colAu=p=>({id:p.id,name:p.playlist_name||'',img:auImg(p.artwork),sub:'By '+((p.user&&p.user.name)||'Audius')});
 const colDzPl=p=>({id:String(p.id),name:p.title||'',img:p.picture_big||p.picture_medium||'',sub:'By '+((p.user&&p.user.name)||'Deezer')});
