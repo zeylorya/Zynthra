@@ -1,0 +1,42 @@
+name: Build Zynthra artifacts
+
+on:
+  push:
+    branches:
+      - feature/qijieya-meting-playback
+    paths:
+      - "src/zynthra.html"
+      - "src/build.mjs"
+      - "src/walls.py"
+      - ".github/workflows/build-zynthra.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/qijieya-meting-playback
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: npm install
+      - run: node src/build.mjs src/zynthra.html src/zynthra.min.html
+      - run: python3 src/walls.py
+      - name: Commit generated site files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/zynthra.min.html index.html zynthra.html
+          if git diff --cached --quiet; then
+            echo "Generated files are already up to date."
+          else
+            git commit -m "Build Zynthra with Qijieya playback integration"
+            git push origin HEAD:feature/qijieya-meting-playback
+          fi
