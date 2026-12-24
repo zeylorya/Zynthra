@@ -3192,10 +3192,13 @@ DRX.test={S:()=>S,hist:()=>hist.length,hi:()=>hi,setTool};
 
 const MUX={};
 (function(){
-/* ================= Music: Audius (full tracks) + Deezer (catalog, previews) ================= */
+/* ================= Music: Audius + NetEase (full tracks) + Deezer (catalog, previews) ================= */
 const mu=$('#mu'),muMain=$('#muMain'),muRight=$('#muRight'),muNote=$('#muNote');
 const MU_KEY='raccoon.mu';
 const AU='https://api.audius.co/v1',AU_APP='selyra';
+const MET='https://api.qijieya.cn/meting/';
+/* Tried in order until one finds songs. Its docs list only netease and tencent; the other names answer with NetEase songs. */
+const SERVERS=['netease','migu','joox','bilibili'];
 const LRC_BASE=LOCAL?location.origin+'/lrc':'https://lrclib.net';
 const MI={
   play:'<svg class="fl" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l10.8-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z"/></svg>',
@@ -3231,6 +3234,35 @@ const colDzPl=p=>({id:String(p.id),name:p.title||'',img:p.picture_big||p.picture
 const colDzAr=a=>({id:String(a.id),name:a.name||'',img:a.picture_big||a.picture_medium||'',sub:'Artist'});
 const colDzAl=a=>({id:String(a.id),name:a.title||'',img:a.cover_big||a.cover_medium||'',sub:(a.artist&&a.artist.name)||'Album'});
 const colAuAr=u=>({id:u.id,name:u.name||'',img:auImg(u.profile_picture),sub:'Artist on Audius'});
+
+/* NetEase songs through the Meting API */
+const metUrl=(type,id)=>`${MET}?server=netease&type=${type}&id=${encodeURIComponent(id)}`;
+function nMet(x){
+  let u;try{u=new URL(x.url)}catch(e){return null}
+  const id=u.searchParams.get('id'),name=String(x.name||x.title||'');
+  if(!id||!name||u.searchParams.get('server')!=='netease')return null;
+  return{id,src:'ne',name,artists:[{id:'',name:String(x.artist||x.author||'')}],album:{name:''},img:String(x.pic||''),dur:0};
+}
+const metSeen=new Map();
+async function metSearch(q){
+  if(metSeen.has(q))return metSeen.get(q);
+  for(const server of SERVERS){
+    const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);
+    try{
+      const r=await fetch(MET+'?'+new URLSearchParams({server,type:'search',id:q}),{signal:c.signal});
+      const j=r.ok?await r.json():null,out=Array.isArray(j)?j.map(nMet).filter(Boolean):[];
+      if(out.length){metSeen.set(q,out);return out}
+    }catch(e){}finally{clearTimeout(tm)}
+  }
+  return[];
+}
+/* the NetEase copy of a song from another catalog: same title and artist */
+const normU=s=>String(s||'').replace(/[\(\[（【][^\)\]）】]*[\)\]）】]/g,'').replace(/\s-\s.*$/,'').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,'');
+async function metFor(t){
+  const who=(t.artists[0]||{}).name||'',nn=normU(t.name),na=normU(who);
+  if(!nn||!na)return null;
+  return(await metSearch((t.name+' '+who).trim())).find(x=>{const ux=normU(x.artists[0].name);return normU(x.name)===nn&&ux&&(ux.includes(na)||na.includes(ux))})||null;
+}
 
 /* ---- data sources ---- */
 async function au(path,q={}){
@@ -3276,7 +3308,7 @@ function go(v){
   Promise.resolve(f(v,n)).catch(e=>{if(n===MU.nav){muMain.innerHTML='<div class="mu-ph">Could not load this. Try again in a moment.</div>'}});
 }
 const live=n=>n===MU.nav;
-const badge=t=>t.src==='dz'?'<i class="bdg">30s</i>':t.src==='au'?'<i class="bdg full">Full</i>':'';
+const badge=t=>t.src==='dz'?'<i class="bdg">30s</i>':t.src==='au'?'<i class="bdg full">Full</i>':t.src==='ne'?'<i class="bdg">NetEase</i>':'';
 const trow=(t,i,o={})=>`<div class="trow${o.noalb?' nocol':''}${MU.st&&MU.st.uri===key(t)?' on':''}" data-i="${i}" data-u="${esc(key(t))}" role="button" tabindex="0"><span class="ix"><span>${o.num===false?'':i+1}</span>${MI.play}</span><span class="ti">${o.noart?'':cv(t.img)}<div><span class="nm">${esc(t.name)}</span><span class="ar">${badge(t)}${esc(artistsTxt(t))}</span></div></span>${o.noalb?'':`<span class="al">${esc((t.album&&t.album.name)||'')}</span>`}<span class="du">${t.dur?fmt(t.dur):''}</span></div>`;
 const tcard=(t,list)=>`<div class="mcard" role="button" tabindex="0" data-trk="${esc(key(t))}" data-src="${list}">${cv(t.img)}<b>${esc(t.name)}</b><small>${esc(artistsTxt(t))}${t.src==='dz'?' · preview':''}</small><button type="button" class="cp" data-trk="${esc(key(t))}" data-src="${list}" aria-label="Play ${esc(t.name)}">${MI.play}</button></div>`;
 const card=(kind,src,x,play=true)=>`<div class="mcard" role="link" tabindex="0" data-go="${kind}:${src}:${esc(x.id)}">${cv(x.img,kind==='artist'?'r':'')}<b>${esc(x.name)}</b><small>${esc(x.sub||'')}</small>${play?`<button type="button" class="cp" data-ctx="${kind}:${src}:${esc(x.id)}" aria-label="Play ${esc(x.name)}">${MI.play}</button>`:''}</div>`;
@@ -3296,7 +3328,7 @@ async function vHome(v,n){
   html+=sec('Recently played',MU.cfg.recent.slice(0,12).map(t=>tcard(t,'recent')).join(''));
   html+=sec('Trending on Audius',aT.map(t=>tcard(t,'au')).join(''),'Full-length songs from independent artists');
   html+=sec('Audius playlists',aP.map(p=>card('playlist','au',p)).join(''));
-  html+=sec('Top songs on Deezer',dT.map(t=>tcard(t,'dz')).join(''),'30-second previews. A full version plays when the song is also on Audius.');
+  html+=sec('Top songs on Deezer',dT.map(t=>tcard(t,'dz')).join(''),'30-second previews. A full version plays when the song is also on Audius or NetEase.');
   html+=sec('Popular artists',dA.map(a=>card('artist','dz',a)).join(''));
   html+=sec('Popular albums',dB.map(a=>card('album','dz',a)).join(''));
   if(!aT.length&&!dT.length)html+=`<div class="mu-ph">Could not reach Audius or Deezer. Check your connection. The Claude app preview blocks both, so open Zynthra in your browser.</div>`;
@@ -3305,19 +3337,21 @@ async function vHome(v,n){
 let sTimer=0;
 async function vSearch(v,n){
   const q=(v.q||'').trim(),f=v.f||'all';
-  const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['dz','Deezer']].map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
+  const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['ne','NetEase'],['dz','Deezer']].map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
   if(!q){muMain.innerHTML='<div class="mu-ph">Search for songs, artists, albums and playlists.</div>';return}
   const want=s=>f==='all'||f===s;
   const R=await Promise.allSettled([
     want('au')?au('/tracks/search',{query:q,limit:12}):null,want('au')?au('/users/search',{query:q,limit:6}):null,want('au')?au('/playlists/search',{query:q,limit:6}):null,
     want('dz')?dz('/search',{q,limit:12}):null,want('dz')?dz('/search/artist',{q,limit:6}):null,want('dz')?dz('/search/album',{q,limit:6}):null,want('dz')?dz('/search/playlist',{q,limit:6}):null,
+    want('ne')?metSearch(q):null
     ]);
   if(!live(n))return;
   const aT=(ok(R[0])||[]).map(nAu).filter(Boolean),aU=(ok(R[1])||[]).map(colAuAr),aP=(ok(R[2])||[]).map(colAu);
   const dT=lst(ok(R[3])).map(t=>nDz(t)).filter(Boolean),dA=lst(ok(R[4])).map(colDzAr),dB=lst(ok(R[5])).map(colDzAl),dP=lst(ok(R[6])).map(colDzPl);
-  MU.rows=[].concat(aT,dT);let off=0;
+  const nT=(ok(R[7])||[]).slice(0,12);
+  MU.rows=[].concat(aT,nT,dT);let off=0;
   const list=(title,arr,sub)=>{if(!arr.length)return'';const h=`<h2 class="mu-h2">${title}</h2>${sub?`<div class="mu-sub">${sub}</div>`:''}<div class="tl">${arr.map((t,i)=>trow(t,off+i)).join('')}</div>`;off+=arr.length;return h};
-  let html=chips+list('Songs on Audius',aT,'Full length')+list('Songs on Deezer',dT,'30-second previews')
+  let html=chips+list('Songs on Audius',aT,'Full length')+list('Songs on NetEase',nT,'Full length for most songs')+list('Songs on Deezer',dT,'30-second previews')
     +sec('Artists',aU.map(a=>card('artist','au',a)).join('')+dA.map(a=>card('artist','dz',a)).join(''))
     +sec('Albums',dB.map(a=>card('album','dz',a)).join(''))+sec('Playlists',aP.map(p=>card('playlist','au',p)).join('')+dP.map(p=>card('playlist','dz',p)).join(''));
   if(!MU.rows.length&&html===chips)html+=`<div class="mu-ph">No results for “${esc(q)}”.</div>`;
@@ -3346,7 +3380,7 @@ async function vArtist(v,n){
   if(a.status!=='fulfilled')throw a.reason;if(!live(n))return;
   const ar=a.value,tr=lst(ok(top)).map(t=>nDz(t)).filter(Boolean);MU.rows=tr;
   const al=lst(ok(alb)).map(colDzAl).map(x=>card('album','dz',x)).join('');
-  muMain.innerHTML=hero('Artist',ar.name,((ar.nb_fan||0).toLocaleString())+' fans on Deezer',ar.picture_big,true)+bigplay(tr[0])+(tr.length?`<h2 class="mu-h2">Popular</h2><div class="mu-sub">30-second previews, full versions when available on Audius</div><div class="tl">${tr.map((t,i)=>trow(t,i)).join('')}</div>`:'')+sec('Albums',al);
+  muMain.innerHTML=hero('Artist',ar.name,((ar.nb_fan||0).toLocaleString())+' fans on Deezer',ar.picture_big,true)+bigplay(tr[0])+(tr.length?`<h2 class="mu-h2">Popular</h2><div class="mu-sub">30-second previews, full versions when available on Audius or NetEase</div><div class="tl">${tr.map((t,i)=>trow(t,i)).join('')}</div>`:'')+sec('Albums',al);
 }
 function vLiked(v,n){const tr=MU.cfg.liked;MU.rows=tr;
   muMain.innerHTML=hero('Playlist','Liked Songs',tr.length+' songs saved in this browser',null)+bigplay(tr[0])+`<div class="tl">${tr.map((t,i)=>trow(t,i)).join('')||'<div class="mu-ph">Tap the heart on a song to save it here.</div>'}</div>`}
@@ -3371,7 +3405,7 @@ async function playCtx(s){
   catch(e){note('Could not load that. Try again in a moment.')}
 }
 
-/* ---- playback engine: one audio element for Audius and Deezer ---- */
+/* ---- playback engine: one audio element for every source ---- */
 const aud=new Audio();aud.preload='auto';
 function stopAll(){try{aud.pause()}catch(e){}}
 let skipT=0;
@@ -3383,15 +3417,19 @@ async function fullFor(t){
   try{
     const a0=(t.artists[0]||{}).name||'',r=await au('/tracks/search',{query:(t.name+' '+a0).trim(),limit:6}),nn=normT(t.name),na=norm(a0);
     hit=(r||[]).map(nAu).filter(Boolean).find(x=>{const ux=norm((x.artists[0]||{}).name);
-      return normT(x.name)===nn&&ux&&na&&(ux.includes(na)||na.includes(ux))&&(!t.dur||Math.abs(x.dur-t.dur)<=Math.max(8000,t.dur*.1))})||null;
+      return nn&&normT(x.name)===nn&&ux&&na&&(ux.includes(na)||na.includes(ux))&&(!t.dur||Math.abs(x.dur-t.dur)<=Math.max(8000,t.dur*.1))})||null;
   }catch(e){return null} /* not remembered, so it is tried again next time */
   MU.full.set(k,hit);return hit;
 }
 /* Where a song's audio can come from, tried in order. A new source only needs an entry here.
    Each step answers {url,mode,dur} or null to pass to the next one. */
+const fromAu=async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius',dur:f.dur}:null};
+const fromNe=id=>({url:metUrl('url',id),mode:'Full track · NetEase',ne:true});
 const PLAY={
   au:[async t=>({url:auStream(t.id),mode:'Full track · Audius'})],
-  dz:[async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius',dur:f.dur}:null},
+  ne:[async t=>fromNe(t.id),fromAu],
+  dz:[fromAu,
+      async t=>{const m=await metFor(t);return m?fromNe(m.id):null},
       async t=>t.preview?{url:t.preview,mode:'30s preview · Deezer',dur:30000,preview:true}:null]
 };
 let attempt=0,stallT=0;
@@ -3407,8 +3445,8 @@ async function playFrom(i){
     let r=null;try{r=await steps[i](s.t)}catch(e){}
     if(a!==attempt)return;
     if(!r||!r.url)continue;
-    s.step=i;s.mode=r.mode;s.duration=r.dur||s.t.dur||0;
-    if(r.preview&&!MU.previewSaid){MU.previewSaid=true;note('Deezer only shares 30-second previews. Full songs play when they are also on Audius.')}
+    s.step=i;s.ne=!!r.ne;s.mode=r.mode;s.duration=r.dur||s.t.dur||0;
+    if(r.preview&&!MU.previewSaid){MU.previewSaid=true;note('Deezer only shares 30-second previews. Full songs play when they are also on Audius or NetEase.')}
     barUpdate();aud.src=r.url;aud.volume=MU.vol/100;
     /* a source that never starts gives way to the next one */
     stallT=setTimeout(()=>{if(a===attempt&&!s.held&&!aud.currentTime)failStep()},15000);
@@ -3425,7 +3463,9 @@ async function playFrom(i){
 function failStep(){if(!MU.st)return;aud.removeAttribute('src');playFrom(MU.st.step+1)}
 aud.addEventListener('playing',()=>{if(MU.st&&MU.st.eng==='audio'){clearTimeout(stallT);MU.st.paused=false;MU.st.held=false;MU.errs=0;barUpdate()}});
 aud.addEventListener('pause',()=>{if(MU.st&&MU.st.eng==='audio'&&!aud.ended){MU.st.paused=true;barUpdate()}});
-aud.addEventListener('loadedmetadata',()=>{if(MU.st&&MU.st.eng==='audio'&&isFinite(aud.duration)&&aud.duration>1){MU.st.duration=aud.duration*1000;barUpdate()}});
+aud.addEventListener('loadedmetadata',()=>{/* NetEase gives only a short clip of some paid songs: move on to the next source */
+  if(MU.st&&MU.st.ne&&aud.duration<=45&&!(MU.st.t.dur&&MU.st.t.dur<=60000)){failStep();return}
+  if(MU.st&&MU.st.eng==='audio'&&isFinite(aud.duration)&&aud.duration>1){MU.st.duration=aud.duration*1000;barUpdate()}});
 aud.addEventListener('ended',()=>advance(false));
 aud.addEventListener('error',()=>{if(MU.st&&MU.st.eng==='audio'&&aud.getAttribute('src'))failStep()});
 function playList(list,i){const l=list.slice(0,300);if(!l.length)return;const idx=Math.max(0,Math.min(i,l.length-1));MU.q={list:l,i:idx,hist:[]};startTrack(l[idx])}
