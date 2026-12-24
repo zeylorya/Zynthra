@@ -3219,13 +3219,23 @@ const artistsTxt=t=>(t.artists||[]).map(a=>a.name).filter(Boolean).join(', ');
 const key=t=>t.src+':'+t.id;
 const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'');
 const normT=s=>norm(String(s||'').replace(/[\(\[][^\)\]]*[\)\]]/g,'').replace(/\s-\s.*$/,''));
-const slim=t=>({id:t.id,src:t.src,name:t.name,artists:t.artists,album:t.album,img:t.img,dur:t.dur,preview:t.preview});
+const slim=t=>({id:t.id,src:t.src,name:t.name,artists:t.artists,album:t.album,img:t.img,dur:t.dur,preview:t.preview,playUrl:t.playUrl,provider:t.provider});
 
 /* ---- normalizers ---- */
 const auImg=o=>(o&&(o['480x480']||o['1000x1000']||o['150x150']))||'';
 const nAu=t=>t&&t.id&&t.user?{id:t.id,src:'au',name:t.title||'',artists:[{id:t.user.id,name:t.user.name||''}],album:{name:''},img:auImg(t.artwork),dur:(t.duration||0)*1000}:null;
 const nDz=(t,alb)=>{if(!t||!t.id||t.readable===false)return null;const a=t.album||alb||{};
   return{id:String(t.id),src:'dz',name:t.title_short||t.title||'',artists:[{id:t.artist&&t.artist.id?String(t.artist.id):'',name:(t.artist&&t.artist.name)||''}],album:{id:a.id?String(a.id):'',name:a.title||''},img:a.cover_big||a.cover_xl||a.cover_medium||'',dur:(t.duration||0)*1000,preview:t.preview||''}};
+const METING='https://api.qijieya.cn/meting/';
+const METING_SERVERS=['netease','migu','joox','bilibili'];
+function nMeting(t,server){
+  if(!t||!t.name||!t.url)return null;
+  let id='';try{id=new URL(t.url,METING).searchParams.get('id')||''}catch(e){}
+  if(!id)return null;
+  const artists=String(t.artist||'').split(/[\/、,，]/).map(x=>x.trim()).filter(Boolean).map(name=>({id:'',name}));
+  let dur=Number(t.duration||t.dur||0);if(dur>0&&dur<100000)dur*=1000;
+  return{id:String(id),src:'meting-'+server,provider:server,name:String(t.name),artists,album:{name:t.album||''},img:String(t.pic||''),dur,playUrl:String(t.url)};
+}
 const colAu=p=>({id:p.id,name:p.playlist_name||'',img:auImg(p.artwork),sub:'By '+((p.user&&p.user.name)||'Audius')});
 const colDzPl=p=>({id:String(p.id),name:p.title||'',img:p.picture_big||p.picture_medium||'',sub:'By '+((p.user&&p.user.name)||'Deezer')});
 const colDzAr=a=>({id:String(a.id),name:a.name||'',img:a.picture_big||a.picture_medium||'',sub:'Artist'});
@@ -3248,6 +3258,12 @@ function dz(path,q={}){
     s.src='https://api.deezer.com'+path+'?'+new URLSearchParams(Object.assign({},q,{output:'jsonp',callback:cb}));
     document.head.appendChild(s);
   });
+}
+async function metingSearch(query,server){
+  const u=new URL(METING);u.searchParams.set('server',server);u.searchParams.set('type','search');u.searchParams.set('id',query);u.searchParams.set('limit','12');
+  const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error('Meting '+server+' '+r.status);const j=await r.json();return(Array.isArray(j)?j:(j&&j.data)||[]).map(x=>nMeting(x,server)).filter(Boolean)}
+  finally{clearTimeout(tm)}
 }
 function note(msg,keep){muNote.textContent=msg;muNote.hidden=!msg;clearTimeout(note.t);if(msg&&!keep)note.t=setTimeout(()=>{muNote.hidden=true},6000)}
 
@@ -3276,7 +3292,7 @@ function go(v){
   Promise.resolve(f(v,n)).catch(e=>{if(n===MU.nav){muMain.innerHTML='<div class="mu-ph">Could not load this. Try again in a moment.</div>'}});
 }
 const live=n=>n===MU.nav;
-const badge=t=>t.src==='dz'?'<i class="bdg">30s</i>':t.src==='au'?'<i class="bdg full">Full</i>':'';
+const badge=t=>t.src==='dz'?'<i class="bdg">30s</i>':t.src==='au'?'<i class="bdg full">Full</i>':t.src&&t.src.startsWith('meting-')?`<i class="bdg full">${esc(t.provider||'Meting')}</i>`:'';
 const trow=(t,i,o={})=>`<div class="trow${o.noalb?' nocol':''}${MU.st&&MU.st.uri===key(t)?' on':''}" data-i="${i}" data-u="${esc(key(t))}" role="button" tabindex="0"><span class="ix"><span>${o.num===false?'':i+1}</span>${MI.play}</span><span class="ti">${o.noart?'':cv(t.img)}<div><span class="nm">${esc(t.name)}</span><span class="ar">${badge(t)}${esc(artistsTxt(t))}</span></div></span>${o.noalb?'':`<span class="al">${esc((t.album&&t.album.name)||'')}</span>`}<span class="du">${t.dur?fmt(t.dur):''}</span></div>`;
 const tcard=(t,list)=>`<div class="mcard" role="button" tabindex="0" data-trk="${esc(key(t))}" data-src="${list}">${cv(t.img)}<b>${esc(t.name)}</b><small>${esc(artistsTxt(t))}${t.src==='dz'?' · preview':''}</small><button type="button" class="cp" data-trk="${esc(key(t))}" data-src="${list}" aria-label="Play ${esc(t.name)}">${MI.play}</button></div>`;
 const card=(kind,src,x,play=true)=>`<div class="mcard" role="link" tabindex="0" data-go="${kind}:${src}:${esc(x.id)}">${cv(x.img,kind==='artist'?'r':'')}<b>${esc(x.name)}</b><small>${esc(x.sub||'')}</small>${play?`<button type="button" class="cp" data-ctx="${kind}:${src}:${esc(x.id)}" aria-label="Play ${esc(x.name)}">${MI.play}</button>`:''}</div>`;
@@ -3305,19 +3321,21 @@ async function vHome(v,n){
 let sTimer=0;
 async function vSearch(v,n){
   const q=(v.q||'').trim(),f=v.f||'all';
-  const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['dz','Deezer']].map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
+  const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['dz','Deezer'],['meting','Qijieya']].map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
   if(!q){muMain.innerHTML='<div class="mu-ph">Search for songs, artists, albums and playlists.</div>';return}
-  const want=s=>f==='all'||f===s;
+  const want=s=>f==='all'||f===s||(s==='meting'&&f==='meting');
   const R=await Promise.allSettled([
     want('au')?au('/tracks/search',{query:q,limit:12}):null,want('au')?au('/users/search',{query:q,limit:6}):null,want('au')?au('/playlists/search',{query:q,limit:6}):null,
     want('dz')?dz('/search',{q,limit:12}):null,want('dz')?dz('/search/artist',{q,limit:6}):null,want('dz')?dz('/search/album',{q,limit:6}):null,want('dz')?dz('/search/playlist',{q,limit:6}):null,
+    ...((f==='all'||f==='meting')?METING_SERVERS.map(server=>metingSearch(q,server)):METING_SERVERS.map(()=>Promise.resolve([])))
     ]);
   if(!live(n))return;
   const aT=(ok(R[0])||[]).map(nAu).filter(Boolean),aU=(ok(R[1])||[]).map(colAuAr),aP=(ok(R[2])||[]).map(colAu);
   const dT=lst(ok(R[3])).map(t=>nDz(t)).filter(Boolean),dA=lst(ok(R[4])).map(colDzAr),dB=lst(ok(R[5])).map(colDzAl),dP=lst(ok(R[6])).map(colDzPl);
-  MU.rows=[].concat(aT,dT);let off=0;
+  const mT=R.slice(7).flatMap(x=>x.status==='fulfilled'?x.value:[]);
+  MU.rows=[].concat(aT,dT,mT);let off=0;
   const list=(title,arr,sub)=>{if(!arr.length)return'';const h=`<h2 class="mu-h2">${title}</h2>${sub?`<div class="mu-sub">${sub}</div>`:''}<div class="tl">${arr.map((t,i)=>trow(t,off+i)).join('')}</div>`;off+=arr.length;return h};
-  let html=chips+list('Songs on Audius',aT,'Full length')+list('Songs on Deezer',dT,'30-second previews')
+  let html=chips+list('Songs on Audius',aT,'Full length')+list('Songs on Deezer',dT,'30-second previews')+list('Songs on Qijieya',mT,'Full-track playback links, when available')
     +sec('Artists',aU.map(a=>card('artist','au',a)).join('')+dA.map(a=>card('artist','dz',a)).join(''))
     +sec('Albums',dB.map(a=>card('album','dz',a)).join(''))+sec('Playlists',aP.map(p=>card('playlist','au',p)).join('')+dP.map(p=>card('playlist','dz',p)).join(''));
   if(!MU.rows.length&&html===chips)html+=`<div class="mu-ph">No results for “${esc(q)}”.</div>`;
@@ -3392,7 +3410,11 @@ async function fullFor(t){
 const PLAY={
   au:[async t=>({url:auStream(t.id),mode:'Full track · Audius'})],
   dz:[async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius',dur:f.dur}:null},
-      async t=>t.preview?{url:t.preview,mode:'30s preview · Deezer',dur:30000,preview:true}:null]
+      async t=>t.preview?{url:t.preview,mode:'30s preview · Deezer',dur:30000,preview:true}:null],
+  'meting-netease':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / NetEase',dur:t.dur}:null],
+  'meting-migu':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / Migu',dur:t.dur}:null],
+  'meting-joox':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / JOOX',dur:t.dur}:null],
+  'meting-bilibili':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / Bilibili',dur:t.dur}:null]
 };
 let attempt=0,stallT=0;
 async function startTrack(t){
