@@ -3411,10 +3411,10 @@ const PLAY={
   au:[async t=>({url:auStream(t.id),mode:'Full track · Audius'})],
   dz:[async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius',dur:f.dur}:null},
       async t=>t.preview?{url:t.preview,mode:'30s preview · Deezer',dur:30000,preview:true}:null],
-  'meting-netease':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / NetEase',dur:t.dur}:null],
-  'meting-migu':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / Migu',dur:t.dur}:null],
-  'meting-joox':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / JOOX',dur:t.dur}:null],
-  'meting-bilibili':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / Bilibili',dur:t.dur}:null]
+  'meting-netease':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / NetEase',dur:t.dur}:null,async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius fallback',dur:f.dur}:null}],
+  'meting-migu':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / Migu',dur:t.dur}:null,async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius fallback',dur:f.dur}:null}],
+  'meting-joox':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / JOOX',dur:t.dur}:null,async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius fallback',dur:f.dur}:null}],
+  'meting-bilibili':[async t=>t.playUrl?{url:t.playUrl,mode:'Full track · Qijieya / Bilibili',dur:t.dur}:null,async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius fallback',dur:f.dur}:null}]
 };
 let attempt=0,stallT=0;
 async function startTrack(t){
