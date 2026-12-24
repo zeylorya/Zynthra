@@ -3384,45 +3384,58 @@ async function fullFor(t){
     const a0=(t.artists[0]||{}).name||'',r=await au('/tracks/search',{query:(t.name+' '+a0).trim(),limit:6}),nn=normT(t.name),na=norm(a0);
     hit=(r||[]).map(nAu).filter(Boolean).find(x=>{const ux=norm((x.artists[0]||{}).name);
       return normT(x.name)===nn&&ux&&na&&(ux.includes(na)||na.includes(ux))&&(!t.dur||Math.abs(x.dur-t.dur)<=Math.max(8000,t.dur*.1))})||null;
-  }catch(e){hit=null}
+  }catch(e){return null} /* not remembered, so it is tried again next time */
   MU.full.set(k,hit);return hit;
 }
+/* Where a song's audio can come from, tried in order. A new source only needs an entry here.
+   Each step answers {url,mode,dur} or null to pass to the next one. */
+const PLAY={
+  au:[async t=>({url:auStream(t.id),mode:'Full track · Audius'})],
+  dz:[async t=>{const f=await fullFor(t);return f?{url:auStream(f.id),mode:'Full track · Audius',dur:f.dur}:null},
+      async t=>t.preview?{url:t.preview,mode:'30s preview · Deezer',dur:30000,preview:true}:null]
+};
+let attempt=0,stallT=0;
 async function startTrack(t){
-  const id=++MU.playId;stopAll();clearTimeout(skipT);
-  MU.st={t,uri:key(t),id:t.id,name:t.name,artists:t.artists,album:t.album||{},img:t.img,duration:t.dur||0,paused:false,eng:'audio',mode:'',position:0,at:performance.now()};
+  ++MU.playId;stopAll();aud.removeAttribute('src');clearTimeout(skipT);
+  MU.st={t,uri:key(t),id:t.id,name:t.name,artists:t.artists,album:t.album||{},img:t.img,duration:t.dur||0,paused:false,held:false,step:0,eng:'audio',mode:'Loading…',position:0,at:performance.now()};
   addRecent(t);onTrack();barUpdate();
-  try{
-    {
-      let url='';
-      if(t.src==='au'){url=auStream(t.id);MU.st.mode='Full track · Audius'}
-      else{
-        const f=await fullFor(t);if(id!==MU.playId)return;
-        if(f){url=auStream(f.id);MU.st.mode='Full track · Audius';MU.st.duration=f.dur||MU.st.duration}
-        else if(t.preview){url=t.preview;MU.st.mode='30s preview · Deezer';MU.st.duration=30000;
-          if(!MU.previewSaid){MU.previewSaid=true;note('Deezer only shares 30-second previews. Full songs play when they are also on Audius.')}}
-        else{note('No audio is available for that song.');skipSoon();return}
-      }
-      barUpdate();aud.src=url;aud.volume=MU.vol/100;await aud.play();
-    }
-  }catch(e){
-    if(id!==MU.playId)return;
-    if(e&&e.name==='NotAllowedError'){MU.st.paused=true;note('Press play to start.')}
-    else if(e&&e.name==='AbortError'){}
-    else{note('Could not play that song.');skipSoon()}
-  }
-  barUpdate();
+  await playFrom(0);
 }
-aud.addEventListener('playing',()=>{if(MU.st&&MU.st.eng==='audio'){MU.st.paused=false;MU.errs=0;barUpdate()}});
+async function playFrom(i){
+  const s=MU.st,a=++attempt,steps=PLAY[s.t.src]||[];clearTimeout(stallT);
+  for(;i<steps.length;i++){
+    let r=null;try{r=await steps[i](s.t)}catch(e){}
+    if(a!==attempt)return;
+    if(!r||!r.url)continue;
+    s.step=i;s.mode=r.mode;s.duration=r.dur||s.t.dur||0;
+    if(r.preview&&!MU.previewSaid){MU.previewSaid=true;note('Deezer only shares 30-second previews. Full songs play when they are also on Audius.')}
+    barUpdate();aud.src=r.url;aud.volume=MU.vol/100;
+    /* a source that never starts gives way to the next one */
+    stallT=setTimeout(()=>{if(a===attempt&&!s.held&&!aud.currentTime)failStep()},15000);
+    if(s.held)return;
+    try{await aud.play()}catch(e){
+      if(a!==attempt)return;
+      if(e&&e.name==='NotAllowedError'){s.held=s.paused=true;note('Press play to start.')}
+      else if(!e||e.name!=='AbortError')failStep();
+    }
+    barUpdate();return;
+  }
+  clearTimeout(stallT);s.mode='';s.paused=true;barUpdate();note('That song could not be played. Skipping.');skipSoon();
+}
+function failStep(){if(!MU.st)return;aud.removeAttribute('src');playFrom(MU.st.step+1)}
+aud.addEventListener('playing',()=>{if(MU.st&&MU.st.eng==='audio'){clearTimeout(stallT);MU.st.paused=false;MU.st.held=false;MU.errs=0;barUpdate()}});
 aud.addEventListener('pause',()=>{if(MU.st&&MU.st.eng==='audio'&&!aud.ended){MU.st.paused=true;barUpdate()}});
 aud.addEventListener('loadedmetadata',()=>{if(MU.st&&MU.st.eng==='audio'&&isFinite(aud.duration)&&aud.duration>1){MU.st.duration=aud.duration*1000;barUpdate()}});
 aud.addEventListener('ended',()=>advance(false));
-aud.addEventListener('error',()=>{if(MU.st&&MU.st.eng==='audio'&&aud.getAttribute('src')){note('That track could not be loaded. Skipping.');skipSoon()}});
+aud.addEventListener('error',()=>{if(MU.st&&MU.st.eng==='audio'&&aud.getAttribute('src'))failStep()});
 function playList(list,i){const l=list.slice(0,300);if(!l.length)return;const idx=Math.max(0,Math.min(i,l.length-1));MU.q={list:l,i:idx,hist:[]};startTrack(l[idx])}
 function curPos(){return MU.st?aud.currentTime*1000:0}
 function curDur(){const s=MU.st;return s?s.duration||0:0}
 function seekTo(ms){if(!MU.st)return;try{aud.currentTime=ms/1000}catch(e){}}
 function togglePlay(){
   const s=MU.st;if(!s){note('Pick a song to start playing.');return}
+  s.held=!s.paused;
+  if(!aud.getAttribute('src')){s.paused=s.held;barUpdate();if(!s.held)playFrom(s.step);return}
   try{s.paused?aud.play().catch(()=>{}):aud.pause()}catch(e){}
 }
 function advance(manual){
@@ -3470,7 +3483,7 @@ function heartSync(){const s=MU.st;if(!s)return;const l=isLiked(s.t);$$('.heart[
 function onTrack(){MU.ly=null;rpRender();lyLoad();markPlaying()}
 function markPlaying(){const u=MU.st&&MU.st.uri;$$('.trow',muMain).forEach(r=>r.classList.toggle('on',r.dataset.u===u))}
 
-/* ---- lyrics (LRCLIB) ---- */
+/* ---- lyrics (LRCLIB, then NetEase) ---- */
 function parseLrc(t){
   const out=[];
   String(t).split(/\r?\n/).forEach(l=>{
@@ -3484,6 +3497,16 @@ function lyQuery(s){
   let n=s.name||'',a=(s.artists[0]||{}).name||'';
   n=n.replace(/\s*[\(\[][^\)\]]*(official|video|audio|lyric|visuali[sz]er|remaster|hd|4k|prod\.?|feat\.?|ft\.?)[^\)\]]*[\)\]]/ig,'');
   return{n:n.trim(),a:a.trim()};
+}
+/* second opinion from NetEase, through our server; null means it could not be asked */
+async function neLyrics(n,a,ms){
+  if(!RELAY)return[];
+  try{
+    const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);
+    const r=await fetch(RELAY+'/nlyr?'+new URLSearchParams({track:n,artist:a,dur:Math.round((ms||0)/1000)}),{signal:c.signal});
+    clearTimeout(tm);if(!r.ok)return null;
+    return parseLrc((await r.json()).lrc||'').filter(x=>!/^(作词|作曲|编曲|制作人)\s*[:：]/.test(x.s));
+  }catch(e){return null}
 }
 async function lyFetch(s){
   if(MU.lc.has(s.uri))return MU.lc.get(s.uri);
@@ -3500,6 +3523,7 @@ async function lyFetch(s){
   if(d){if(d.syncedLyrics){const l=parseLrc(d.syncedLyrics);if(l.length)out={sync:l}}
     if(out.none&&d.plainLyrics)out={plain:String(d.plainLyrics).split(/\r?\n/)};
     if(out.none&&d.instrumental)out={inst:true}}
+  if(!out.sync&&!out.inst){const ne=await neLyrics(n,a,s.duration);if(ne===null)okk=false;else if(ne.length)out={sync:ne}}
   if(okk)MU.lc.set(s.uri,out);
   return out;
 }
@@ -3614,7 +3638,11 @@ muRight.addEventListener('click',e=>{
 });
 muRight.addEventListener('wheel',e=>{if(e.target.closest('.ly'))MU.scrollPause=Date.now()+3500},{passive:true});
 muRight.addEventListener('touchmove',e=>{if(e.target.closest('.ly'))MU.scrollPause=Date.now()+3500},{passive:true});
-$('#mbL').addEventListener('click',e=>{if(e.target.closest('#mbHeart')&&MU.st)toggleLike(MU.st.t)});
+$('#mbL').addEventListener('click',e=>{
+  if(!MU.st)return;
+  if(e.target.closest('#mbHeart'))toggleLike(MU.st.t);
+  else if(matchMedia('(max-width:760px)').matches)setPanel('lyrics'); /* phones have no lyrics button */
+});
 $('#mbPlay').addEventListener('click',togglePlay);
 $('#mbNext').addEventListener('click',()=>advance(true));
 $('#mbPrev').addEventListener('click',prevTrack);

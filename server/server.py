@@ -25,6 +25,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 import chat
+import music
 
 UPSTREAMS = {
     "crax": os.environ.get("UP_CRAX", "https://gpt.crax.lol").rstrip("/"),
@@ -120,6 +121,14 @@ class Handler(BaseHTTPRequestHandler):
             if not self._origin_ok():
                 return self._send(403, b"origin not allowed")
             return self._lyrics(l.group(1))
+        if path == "/nlyr":
+            if not self._origin_ok():
+                return self._send(403, b"origin not allowed")
+            # counted apart from AI requests, so playing music cannot use those up
+            if too_many("lyrics:" + self._ip()):
+                return self._send(429, b'{"error":"too many requests"}', "application/json")
+            status, data = music.serve(self.path.partition("?")[2])
+            return self._send(status, json.dumps(data).encode(), "application/json")
         m = ROUTE.match(path)
         if m:
             self._proxy(m, None)
