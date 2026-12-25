@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Zynthra server: AI relay, lyrics and the Haven chat. Standard library only.
+"""Zynthra server: AI relay, lyrics, the YouTube Music catalog and the Haven chat.
+Standard library only, except ytmusicapi for the catalog (see requirements.txt).
 
 Locally:   python server.py   (listens on http://127.0.0.1:8787)
 On Render: see ../render.yaml
@@ -26,6 +27,7 @@ from urllib.parse import urlparse
 
 import chat
 import music
+import ytm
 
 UPSTREAMS = {
     "crax": os.environ.get("UP_CRAX", "https://gpt.crax.lol").rstrip("/"),
@@ -128,6 +130,13 @@ class Handler(BaseHTTPRequestHandler):
             if too_many("lyrics:" + self._ip()):
                 return self._send(429, b'{"error":"too many requests"}', "application/json")
             status, data = music.serve(self.path.partition("?")[2])
+            return self._send(status, json.dumps(data).encode(), "application/json")
+        if path.startswith("/yt/"):
+            if not self._origin_ok():
+                return self._send(403, b"origin not allowed")
+            if too_many("ytm:" + self._ip()):
+                return self._send(429, b'{"error":"too many requests"}', "application/json")
+            status, data = ytm.serve(path, self.path.partition("?")[2])
             return self._send(status, json.dumps(data).encode(), "application/json")
         m = ROUTE.match(path)
         if m:
