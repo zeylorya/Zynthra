@@ -18,7 +18,7 @@ Edit `src/zynthra.html`, then:
 That rewrites `index.html` and `zynthra.html`.
 
 ## YouTube Music
-Search results, albums, artists, playlists and lyrics come from the server (`server/ytm.py`, using the unofficial `ytmusicapi` library, no Google sign-in). Songs play from Audius or NetEase when either has them. Otherwise they play in YouTube's own embedded player, which stays visible while it plays and does not work from the downloaded file. No audio is downloaded or relayed.
+Search results, albums, artists, playlists and lyrics come from the server (`server/ytm.py`, using the unofficial `ytmusicapi` library, no Google sign-in). Songs play from Audius or NetEase. A song neither has is skipped with a note. There is no YouTube player, and no YouTube audio is downloaded or relayed.
 
 ## Chat server (Zynthra Haven and the AI relay)
 The server is in `server/` and needs Python. Run `pip install -r requirements.txt` for YouTube Music. On Render: **New > Blueprint**, pick this repo, and it reads `render.yaml`. `KEY_CRAX` and `KEY_HMS` are only for AI; chat works with them empty.

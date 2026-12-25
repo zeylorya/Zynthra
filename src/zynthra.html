@@ -584,9 +584,6 @@ h1{
 .mode{color:var(--a2)!important}
 .bdg{font-style:normal;font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;margin-right:6px;border-radius:5px;border:1px solid var(--line);color:var(--muted);vertical-align:1px}
 .mu-chips+.mu-h2{margin-top:14px}
-#ytBox{position:fixed;right:14px;bottom:112px;z-index:18;width:200px;height:202px;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
-#ytBox>*{display:block;width:100%;height:100%;border:0}
-@media (max-width:760px){#ytBox{right:10px;bottom:150px;width:200px;height:202px}}
 .bdg.full{color:var(--a2);border-color:rgba(var(--a2-rgb),.5)}
 
 .ai-note{margin:8px 0 0;text-align:center;color:var(--ink-3);font-size:.76rem}
@@ -3191,7 +3188,7 @@ DRX.test={S:()=>S,hist:()=>hist.length,hi:()=>hi,setTool};
 
 const MUX={};
 (function(){
-/* ================= Music: Audius + NetEase (full tracks) + Deezer (catalog, previews) + YouTube Music (catalog, YouTube player) ================= */
+/* ================= Music: Audius + NetEase (full tracks) + Deezer (catalog, previews) + YouTube Music (catalog only) ================= */
 const mu=$('#mu'),muMain=$('#muMain'),muRight=$('#muRight'),muNote=$('#muNote');
 const MU_KEY='raccoon.mu';
 const AU='https://api.audius.co/v1',AU_APP='selyra';
@@ -3469,53 +3466,8 @@ async function playCtx(s){
 
 /* ---- playback engine: one audio element for every source ---- */
 const aud=new Audio();aud.preload='auto';
-function stopAll(){try{aud.pause()}catch(e){}ytPause()}
+function stopAll(){try{aud.pause()}catch(e){}}
 
-/* YouTube songs play in YouTube's embedded player, which has to stay visible while it plays */
-const ytBox=document.createElement('div');ytBox.id='ytBox';ytBox.hidden=true;ytBox.innerHTML='<div></div>';document.body.appendChild(ytBox);
-const YTP={p:null,load:null};
-function ytPlayer(){
-  if(YTP.load)return YTP.load;
-  YTP.load=new Promise((ok,no)=>{
-    const tm=setTimeout(()=>fail(),12000);
-    const fail=()=>{clearTimeout(tm);YTP.load=null;ytBox.innerHTML='<div></div>';no(new Error('youtube player'))};
-    const make=()=>{const p=new YT.Player(ytBox.firstChild,{width:'100%',height:'100%',
-      playerVars:Object.assign({playsinline:1,rel:0},/^https?:/.test(location.protocol)?{origin:location.origin}:{}),
-      events:{onReady:()=>{clearTimeout(tm);YTP.p=p;ok(p)},onStateChange:ytState,onError:()=>{if(ytCurrent())failStep()},onAutoplayBlocked:ytHeld}})};
-    if(window.YT&&YT.Player){make();return}
-    window.onYouTubeIframeAPIReady=make;
-    const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();fail()};document.head.appendChild(s);
-  });
-  return YTP.load;
-}
-const ytCurrent=()=>!!(MU.st&&MU.st.eng==='yt'&&YTP.p&&YTP.want===MU.st.id);
-function ytPause(){try{YTP.p&&YTP.p.pauseVideo()}catch(e){}}
-function ytOff(){ytPause();ytBox.hidden=true;YTP.want=''}
-function ytHeld(){if(!ytCurrent())return;clearTimeout(stallT);MU.st.held=MU.st.paused=true;note('Press play to start.');barUpdate()}
-function ytState(e){
-  if(!ytCurrent())return;
-  const d=e.target.getVideoData&&e.target.getVideoData();if(d&&d.video_id&&d.video_id!==MU.st.id)return;
-  if(e.data===1){
-    if(MU.st.held){ytPause();return} /* paused while it was still loading */
-    clearTimeout(stallT);MU.st.paused=false;MU.errs=0;const len=e.target.getDuration();if(len>1)MU.st.duration=len*1000;barUpdate();
-  }else if(e.data===2){MU.st.paused=true;barUpdate()}
-  else if(e.data===0)advance(false);
-}
-async function ytStart(s,a){
-  ytBox.hidden=false;
-  clearTimeout(stallT);
-  stallT=setTimeout(()=>{if(a!==attempt||s.held)return;let st;try{st=YTP.p&&YTP.p.getPlayerState()}catch(e){}
-    if(st===-1||st===5)ytHeld();else if(st!==1&&st!==3)failStep()},15000);
-  let p;try{p=await ytPlayer()}catch(e){if(a===attempt)failStep();return}
-  if(a!==attempt)return;
-  YTP.want=s.id;p.setVolume(MU.vol);
-  if(s.held)p.cueVideoById(s.id);else p.loadVideoById(s.id);
-}
-const fromYt=async t=>{
-  if(t.play===false)return null;
-  if(location.protocol==='file:'){if(!MU.fileSaid){MU.fileSaid=true;note('YouTube only plays on the Zynthra website, not from the downloaded file.')}return null}
-  return{yt:true,mode:'YouTube player',dur:t.dur};
-};
 let skipT=0;
 function skipSoon(){clearTimeout(skipT);if(++MU.errs>4){note('Playback keeps failing. Check your connection.');MU.errs=0;if(MU.st){MU.st.paused=true;barUpdate()}return}skipT=setTimeout(()=>advance(true),700)}
 const auStream=id=>`${AU}/tracks/${encodeURIComponent(id)}/stream?app_name=${AU_APP}`;
@@ -3536,9 +3488,8 @@ const fromNe=id=>({url:metUrl('url',id),mode:'Full track · NetEase',ne:true});
 const PLAY={
   au:[async t=>({url:auStream(t.id),mode:'Full track · Audius'})],
   ne:[async t=>fromNe(t.id),fromAu],
-  yt:[fromAu, /* plain audio first; the YouTube video player is the last resort */
-      async t=>{const m=await metFor(t);return m?fromNe(m.id):null},
-      fromYt],
+  yt:[fromAu, /* YouTube Music is the catalog only: the audio comes from Audius or NetEase */
+      async t=>{const m=await metFor(t);return m?fromNe(m.id):null}],
   dz:[fromAu,
       async t=>{const m=await metFor(t);return m?fromNe(m.id):null},
       async t=>t.preview?{url:t.preview,mode:'30s preview · Deezer',dur:30000,preview:true}:null]
@@ -3546,7 +3497,7 @@ const PLAY={
 let attempt=0,stallT=0;
 async function startTrack(t){
   ++MU.playId;stopAll();aud.removeAttribute('src');clearTimeout(skipT);
-  MU.st={t,uri:key(t),id:t.id,name:t.name,artists:t.artists,album:t.album||{},img:t.img,duration:t.dur||0,paused:false,held:false,step:0,eng:'audio',mode:'Loading…',position:0,at:performance.now()};
+  MU.st={t,uri:key(t),id:t.id,name:t.name,artists:t.artists,album:t.album||{},img:t.img,duration:t.dur||0,paused:false,held:false,step:0,mode:'Loading…',position:0,at:performance.now()};
   addRecent(t);onTrack();barUpdate();
   await playFrom(0);
 }
@@ -3555,12 +3506,10 @@ async function playFrom(i){
   for(;i<steps.length;i++){
     let r=null;try{r=await steps[i](s.t)}catch(e){}
     if(a!==attempt)return;
-    if(!r||!(r.url||r.yt))continue;
-    s.eng=r.yt?'yt':'audio';
+    if(!r||!r.url)continue;
     s.step=i;s.ne=!!r.ne;s.mode=r.mode;s.duration=r.dur||s.t.dur||0;
     if(r.preview&&!MU.previewSaid){MU.previewSaid=true;note('Deezer only shares 30-second previews. Full songs play when they are also on Audius or NetEase.')}
-    if(r.yt){barUpdate();ytStart(s,a);return}
-    ytOff();barUpdate();aud.src=r.url;aud.volume=MU.vol/100;
+    barUpdate();aud.src=r.url;aud.volume=MU.vol/100;
     /* a source that never starts gives way to the next one */
     stallT=setTimeout(()=>{if(a===attempt&&!s.held&&!aud.currentTime)failStep()},15000);
     if(s.held)return;
@@ -3571,30 +3520,29 @@ async function playFrom(i){
     }
     barUpdate();return;
   }
-  clearTimeout(stallT);ytOff();s.eng='audio';s.mode='';s.paused=true;barUpdate();note('That song could not be played. Skipping.');skipSoon();
+  clearTimeout(stallT);s.mode='';s.paused=true;barUpdate();note(s.t.src==='yt'?'Audius and NetEase do not have that song. Skipping.':'That song could not be played. Skipping.');skipSoon();
 }
-function failStep(){if(!MU.st)return;aud.removeAttribute('src');ytOff();playFrom(MU.st.step+1)}
-aud.addEventListener('playing',()=>{if(MU.st&&MU.st.eng==='audio'){clearTimeout(stallT);MU.st.paused=false;MU.st.held=false;MU.errs=0;barUpdate()}});
-aud.addEventListener('pause',()=>{if(MU.st&&MU.st.eng==='audio'&&!aud.ended){MU.st.paused=true;barUpdate()}});
+function failStep(){if(!MU.st)return;aud.removeAttribute('src');playFrom(MU.st.step+1)}
+aud.addEventListener('playing',()=>{if(MU.st){clearTimeout(stallT);MU.st.paused=false;MU.st.held=false;MU.errs=0;barUpdate()}});
+aud.addEventListener('pause',()=>{if(MU.st&&!aud.ended){MU.st.paused=true;barUpdate()}});
 aud.addEventListener('loadedmetadata',()=>{/* NetEase gives only a short clip of some paid songs: move on to the next source */
   if(MU.st&&MU.st.ne&&aud.duration<=45&&!(MU.st.t.dur&&MU.st.t.dur<=60000)){failStep();return}
-  if(MU.st&&MU.st.eng==='audio'&&isFinite(aud.duration)&&aud.duration>1){MU.st.duration=aud.duration*1000;barUpdate()}});
+  if(MU.st&&isFinite(aud.duration)&&aud.duration>1){MU.st.duration=aud.duration*1000;barUpdate()}});
 aud.addEventListener('ended',()=>advance(false));
-aud.addEventListener('error',()=>{if(MU.st&&MU.st.eng==='audio'&&aud.getAttribute('src'))failStep()});
+aud.addEventListener('error',()=>{if(MU.st&&aud.getAttribute('src'))failStep()});
 function playList(list,i){const l=list.slice(0,300);if(!l.length)return;const idx=Math.max(0,Math.min(i,l.length-1));MU.q={list:l,i:idx,hist:[]};startTrack(l[idx])}
-function curPos(){if(!MU.st)return 0;if(MU.st.eng!=='yt')return aud.currentTime*1000;try{return ytCurrent()?(YTP.p.getCurrentTime()||0)*1000:0}catch(e){return 0}}
+function curPos(){return MU.st?aud.currentTime*1000:0}
 function curDur(){const s=MU.st;return s?s.duration||0:0}
-function seekTo(ms){if(!MU.st)return;if(MU.st.eng==='yt'){try{if(ytCurrent())YTP.p.seekTo(ms/1000,true)}catch(e){}return}try{aud.currentTime=ms/1000}catch(e){}}
+function seekTo(ms){if(!MU.st)return;try{aud.currentTime=ms/1000}catch(e){}}
 function togglePlay(){
   const s=MU.st;if(!s){note('Pick a song to start playing.');return}
   s.held=!s.paused;
-  if(s.eng==='yt'){s.paused=s.held;barUpdate();try{if(ytCurrent())s.held?YTP.p.pauseVideo():YTP.p.playVideo()}catch(e){}return}
   if(!aud.getAttribute('src')){s.paused=s.held;barUpdate();if(!s.held)playFrom(s.step);return}
   try{s.paused?aud.play().catch(()=>{}):aud.pause()}catch(e){}
 }
 function advance(manual){
   const q=MU.q;if(!q.list.length)return;
-  if(!manual&&MU.repeat===2){seekTo(0);if(MU.st&&MU.st.eng==='yt'){try{YTP.p.playVideo()}catch(e){}}else aud.play().catch(()=>{});return}
+  if(!manual&&MU.repeat===2){seekTo(0);aud.play().catch(()=>{});return}
   let i;
   if(MU.shuffle&&q.list.length>1){do{i=Math.floor(Math.random()*q.list.length)}while(i===q.i)}else i=q.i+1;
   if(i>=q.list.length){if(MU.repeat===1||MU.shuffle)i=0;else{stopAll();if(MU.st){MU.st.paused=true;barUpdate()}return}}
@@ -3604,12 +3552,12 @@ function prevTrack(){
   if(curPos()>3000){seekTo(0);return}
   const q=MU.q;if(!q.list.length)return;let i=q.hist.length?q.hist.pop():q.i-1;if(i<0)i=0;q.i=i;startTrack(q.list[i]);
 }
-function setVol(v){MU.vol=v;MU.cfg.vol=v;muSave();aud.volume=v/100;try{YTP.p&&YTP.p.setVolume(v)}catch(e){}}
+function setVol(v){MU.vol=v;MU.cfg.vol=v;muSave();aud.volume=v/100}
 
 /* stop for good and put the mini player away */
 function closePlayer(){
   ++attempt;++MU.playId;clearTimeout(stallT);clearTimeout(skipT);
-  aud.pause();aud.removeAttribute('src');aud.load();ytOff();try{YTP.p&&YTP.p.stopVideo()}catch(e){}
+  aud.pause();aud.removeAttribute('src');aud.load();
   MU.st=null;MU.q={list:[],i:0,hist:[]};MU.ly=null;MU.errs=0;
   barUpdate();rpRender();markPlaying();
 }
@@ -3618,7 +3566,6 @@ $('#npX').addEventListener('click',e=>{e.stopPropagation();closePlayer()});
 /* ---- bottom bar + ticking ---- */
 function npUpdate(){
   const s=MU.st,el=$('#np');
-  if(s&&s.eng==='yt')ytBox.hidden=s.paused&&!mu.classList.contains('open'); /* a paused video leaves with the music view */
   el.hidden=!(s&&s.name)||mu.classList.contains('open');if(el.hidden)return;
   const img=$('#npArt');if(s.img){if(img.getAttribute('src')!==s.img)img.src=s.img}else img.removeAttribute('src');
   img.hidden=!s.img;$('#npName').textContent=s.name;$('#npBy').textContent=artistsTxt(s);$('#npPlay').innerHTML=s.paused?MI.play:MI.pause;
