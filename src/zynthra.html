@@ -1161,6 +1161,8 @@ body.set-on .shell{opacity:0;pointer-events:none}
 .hv-ic{width:32px;height:32px;border-radius:8px;font-size:1.15rem}
 .hv-ic:hover{background:var(--glass)}
 .hv-menu{display:none}
+.hv-reqs{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);max-height:35%;overflow-y:auto}
+.hv-reqs[hidden]{display:none}
 .hv-body{flex:1;min-height:0;overflow-y:auto;padding:14px}
 .hv-msg{display:flex;gap:10px;padding:3px 0}
 .hv-msg.more{padding-left:38px}
@@ -1438,6 +1440,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
       <b id="hvHead"># general</b><span id="hvState"></span>
       <button type="button" class="hv-ic" id="hvClose" aria-label="Close chat">&times;</button>
     </header>
+    <div class="hv-reqs" id="hvReqs" hidden></div>
     <div class="hv-body" id="hvBody" aria-live="polite"></div>
     <form class="hv-comp" id="hvForm" autocomplete="off">
       <input id="hvText" maxlength="2000" aria-label="Message">
@@ -2123,6 +2126,7 @@ const RELAY=(()=>{let u='';try{u=localStorage.getItem('raccoon.relay')||''}catch
 /* the free host sleeps when idle; a tiny ping on load and on opening the AI wakes it early */
 let wakeT=0;function wakeRelay(){if(!RELAY||RELAY===location.origin||Date.now()-wakeT<240000||navigator.onLine===false)return;wakeT=Date.now();try{fetch(RELAY+'/healthz',{mode:'no-cors',cache:'no-store',keepalive:true}).catch(()=>{})}catch(e){}}
 setTimeout(wakeRelay,1500);
+setInterval(wakeRelay,300000);
 const baseFor=n=>RELAY?`${RELAY}/p/${n}/v1`:PROV[n].base;
 const apiKey=n=>{
   const b64=PROV[n]&&PROV[n].key;if(!b64)return '';
@@ -4014,7 +4018,7 @@ const HV=(()=>{
   const profileForm=first=>`<div class="hv-pane">${first?'<b>Join Zynthra Haven</b><p>Pick a name. Your friend code is made for you.</p>':''}
     <label for="hvName">Display name</label><input id="hvName" maxlength="24" value="${esc(S.name||(typeof account==='object'&&account&&account.name)||'')}">
     <label>Color</label><div class="hv-sw">${COLORS.map(c=>`<button type="button" data-color="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${(S.color||COLORS[0])===c}"></button>`).join('')}</div>
-    ${first&&CHAT_DEFAULT?'':'<label for="hvUrl">Server address</label>'}<input id="hvUrl" type="${first&&CHAT_DEFAULT?'hidden':'text'}" placeholder="https://your-service.onrender.com" value="${esc(S.url||CHAT_DEFAULT)}">
+    <input id="hvUrl" type="hidden" value="${esc(S.url||CHAT_DEFAULT)}">
     <div class="hv-line"><button type="button" class="btn" data-act="save">${first?'Join':'Save'}</button></div></div>`;
   function friendsPane(){
     const person=(id,u,btns)=>`<div class="hv-line">${av(u,online.has(id))}<b>${esc(u.name)}</b>${btns}</div>`;
@@ -4027,6 +4031,10 @@ const HV=(()=>{
       ${sect('Friends',S.friends,i=>person(i,S.friends[i],`<button type="button" class="btn ghost" data-view="dm:${esc(i)}">Message</button>`+b('remove',i,'Remove')+b('block',i,'Block')))}
       ${sect('Sent, waiting for an answer',S.outgoing,i=>person(i,S.outgoing[i],b('remove',i,'Cancel')))}
       ${sect('Blocked',S.blocked,i=>person(i,{name:S.blocked[i],color:'#777777'},b('unblock',i,'Unblock')))}</div>`;
+  }
+  function paintReqs(){
+    const box=$('#hvReqs'),ids=ready()?Object.keys(S.incoming):[];box.hidden=!ids.length;
+    box.innerHTML=ids.map(i=>`<div class="hv-line">${av(S.incoming[i],online.has(i))}<b>${esc(S.incoming[i].name)} wants to be friends</b><button type="button" class="btn" data-act="yes" data-id="${esc(i)}">Accept</button><button type="button" class="btn ghost" data-act="no" data-id="${esc(i)}">Decline</button></div>`).join('');
   }
   function paintBody(){
     const form=$('#hvForm'),setup=!ready();
@@ -4047,7 +4055,7 @@ const HV=(()=>{
   }
   function paint(){
     if(isOpen()&&!document.hidden&&S.unread[view]){delete S.unread[view];keep()}
-    paintState();paintNav();if(isOpen())paintBody();
+    paintState();paintNav();paintReqs();if(isOpen())paintBody();
   }
   const go=v=>{view=v;card.hidden=true;el.classList.remove('nav');if(v==='friends')delete S.unread.friends;if(document.activeElement&&body.contains(document.activeElement))document.activeElement.blur();paint();if(v.startsWith('ch:')||v.startsWith('dm:'))text.focus()};
 

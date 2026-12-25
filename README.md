@@ -23,7 +23,7 @@ Search results, albums, artists, playlists and lyrics come from the server (`ser
 ## Chat server (Zynthra Haven and the AI relay)
 The server is in `server/` and needs Python. Run `pip install -r requirements.txt` for YouTube Music. On Render: **New > Blueprint**, pick this repo, and it reads `render.yaml`. `KEY_CRAX` and `KEY_HMS` are only for AI; chat works with them empty.
 
-Then open Chat in Zynthra, pick a name and paste the service address (`https://....onrender.com`).
+Set `CHAT_DEFAULT` and `RELAY_DEFAULT` in `src/zynthra.html` to the service address, then open Chat and pick a name. An open Zynthra pings the server every 5 minutes so it stays awake.
 
 - Anyone who has the server address can join Haven and read it.
 - Direct messages pass through the server and are not end-to-end encrypted.
