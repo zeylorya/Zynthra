@@ -1303,11 +1303,41 @@ body.tint #vYt{--ink:var(--logo);--ink-2:var(--logo);--ink-3:var(--logo);color:v
   .yt-grid{grid-template-columns:1fr}
   .yt-row .yt-th{width:140px}
 }
+.sb-x{flex:none;width:36px;height:30px;margin:0 auto 4px;display:grid;place-items:center;border-radius:var(--rb);color:var(--ink-3)}
+.sb-x:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.sb-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
+.sb-sc{display:grid;gap:6px;justify-content:center;align-content:start;flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.sb-sc[hidden]{display:none}
+.sb-sc button{position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:var(--rb);background:rgba(255,255,255,.06);color:var(--ink-2);font-size:1.1rem}
+.sb-sc button:hover{background:rgba(255,255,255,.13)}
+.sb-sc img{position:absolute;inset:0;margin:auto;width:20px;height:20px}
+.sb-sc b:has(+img){visibility:hidden}
+.sb-add{display:flex;gap:8px;margin-top:10px}
+.sb-add input{flex:1;min-width:0;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--rb);color:inherit;font:inherit;outline:0}
+#sbChips img{width:16px;height:16px}
+body.sb-short .side .sb-nav{flex:1 1 0;min-height:120px;overflow-y:auto;scrollbar-width:none;padding-bottom:0;margin-bottom:32px}
+@media (min-width:761px){
+  body.sb-wide:not(.rail-off){--sbw:200px}
+  body.sb-wide .side{width:200px}
+  body.sb-wide .side .sb-logo{margin-left:auto;margin-right:auto}
+  body.sb-wide .sb-x{margin:0 8px 6px auto}
+  body.sb-wide .sb-sc{grid-template-columns:repeat(3,1fr);width:calc(100% - 16px);margin-left:8px;justify-content:stretch}
+  body.sb-wide .sb-sc button{width:100%;height:44px}
+  body.sb-wide .side .sb-nav .sb-i,body.sb-wide .side .sb-nav #tileSettings{width:calc(100% - 16px);justify-content:flex-start;gap:12px;padding:0 10px}
+  body.sb-wide .side .sb-nav .sb-i span{display:inline}
+}
+@media (min-width:761px) and (max-height:700px){
+  body.sb-short .side{overflow-y:auto;scrollbar-width:none;bottom:34px}
+  body.sb-short .side>*{flex-shrink:0}
+  body.sb-short .side .sb-sc{overflow:visible}
+  body.sb-short .side .sb-nav{flex:1 0 auto;min-height:auto;overflow:visible;margin-bottom:0}
+}
+@media (max-width:760px){.sb-x,.side .sb-sc{display:none}body.sb-short .side .sb-nav{min-height:0;margin-bottom:0}}
 </style>
 
 <div id="wall" aria-hidden="true"></div><video id="wallv" muted loop playsinline aria-hidden="true" hidden></video><div id="wallo" aria-hidden="true"></div><canvas id="fx" aria-hidden="true" hidden></canvas>
 
-<header class="side" id="side" aria-label="Main"><span class="sb-logo" id="miniLogo"></span><nav class="sb-nav" id="sbNav"><button title="Home" class="sb-i on" type="button" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><button title="Games" class="sb-i" type="button" data-nav="games"><svg viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-3a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg><span>Games</span></button><button title="Apps" class="sb-i" type="button" data-nav="apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>Apps</span></button><button title="Music" class="sb-i" type="button" id="tileMu" data-nav="mu"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></button><button title="Chat" class="sb-i" type="button" data-nav="hv"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg><span>Chat</span></button><button title="AI" class="sb-i" type="button" id="tileAI" data-nav="ai"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.3h5"/></svg><span>AI</span></button><i class="nv-sep"></i><button title="Settings" class="sb-i" type="button" id="tileSettings" data-nav="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button><button title="Full screen" class="sb-i" type="button" id="fsBtn" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></nav></header><button class="rail-t" id="railT" type="button" aria-label="Hide sidebar" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<header class="side" id="side" aria-label="Main"><span class="sb-logo" id="miniLogo"></span><button class="sb-x" id="sbWideBtn" type="button" aria-label="Expand sidebar" title="Expand sidebar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><div class="sb-sc" id="sbShortcuts" hidden></div><nav class="sb-nav" id="sbNav"><button title="Home" class="sb-i on" type="button" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><button title="Games" class="sb-i" type="button" data-nav="games"><svg viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-3a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg><span>Games</span></button><button title="Apps" class="sb-i" type="button" data-nav="apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>Apps</span></button><button title="Music" class="sb-i" type="button" id="tileMu" data-nav="mu"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></button><button title="Chat" class="sb-i" type="button" data-nav="hv"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg><span>Chat</span></button><button title="AI" class="sb-i" type="button" id="tileAI" data-nav="ai"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.3h5"/></svg><span>AI</span></button><i class="nv-sep"></i><button title="Settings" class="sb-i" type="button" id="tileSettings" data-nav="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button><button title="Full screen" class="sb-i" type="button" id="fsBtn" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button></nav></header><button class="rail-t" id="railT" type="button" aria-label="Hide sidebar" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 
 <div class="shell" id="shell">
   <div class="wrap">
@@ -1346,7 +1376,7 @@ body.tint #vYt{--ink:var(--logo);--ink-2:var(--logo);--ink-3:var(--logo);color:v
             <div class="row" style="margin-top:10px"><button class="btn" id="iconPick">Icon from file…</button><button class="btn ghost" id="iconClear" hidden>Remove icon</button></div>
             <input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,.ico" hidden>
             <p class="hint">Pick the site's logo image (png, jpg, svg, webp or ico). It is shrunk to 64 px and stays on this device.</p>
-          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
+          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Sidebar</h3><p class="sub">Shows on wide screens: a computer, or a phone turned sideways.</p><div class="line"><div><b>Show names (expanded)</b></div><button type="button" class="tg" role="switch" data-t="sbWide" aria-label="Expanded sidebar"></button></div><div class="line" style="margin-top:12px"><div><b>Shortcuts at the top</b></div><button type="button" class="tg" role="switch" data-t="sbShort" aria-label="Sidebar shortcuts"></button></div><div class="chips" id="sbChips" style="margin-top:12px"></div><form class="sb-add" id="sbAdd" autocomplete="off"><input id="sbUrl" type="text" placeholder="Add a site, like reddit.com" aria-label="Add a sidebar shortcut" autocapitalize="off"><button type="submit" class="chip">Add</button></form></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
             <canvas id="ringL" width="480" height="480" aria-hidden="true"></canvas>
             <div class="sv" id="svL"><i id="svKL" tabindex="0" role="slider" aria-label="Saturation and brightness. Use the arrow keys."></i></div>
             <i id="hueKL" tabindex="0" role="slider" aria-label="Hue. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="360"></i>
@@ -1600,7 +1630,7 @@ const moon=()=>`<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d
 const moonIcon=c=>svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0d0d14"/><path transform="translate(3.6 3.6) scale(.7)" d="${MOON_D}" fill="${c}"/>${tabHalo()}</svg>`);
 
 /* ================= preferences ================= */
-const DEF={seek:'google',engine:'scramjet',wp:'none',fx:'none',corners:'circle',panic:'`',panicUrl:'about:blank',warnClose:false,coverLaunch:false,logoOutline:false,logo:'#ffffff',halo:'#ffd86b',tint:false,wdim:35,wblur:0,acc:'#ffffff',font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',v:0,zv:0};
+const DEF={seek:'google',engine:'scramjet',wp:'none',fx:'none',corners:'circle',panic:'`',panicUrl:'about:blank',warnClose:false,coverLaunch:false,logoOutline:false,logo:'#ffffff',halo:'#ffd86b',tint:false,wdim:35,wblur:0,acc:'#ffffff',font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',sbWide:false,sbShort:false,sbLinks:['https://youtube.com/','https://discord.com/','https://google.com/','https://tiktok.com/','https://twitch.tv/'],v:0,zv:0};
 let prefs={...DEF};
 try{const raw=localStorage.getItem('raccoon.prefs');if(raw){const o=JSON.parse(raw);prefs={...DEF,...o};if(o&&o.color==='custom'&&!o.acc&&/^#[0-9a-f]{6}$/i.test(o.c1))prefs.acc=o.c1}}catch(e){}
 (function sanitize(){
@@ -1613,6 +1643,7 @@ try{const raw=localStorage.getItem('raccoon.prefs');if(raw){const o=JSON.parse(r
   if(!['boxed','pill','circle'].includes(prefs.corners))prefs.corners='circle';
   if(typeof prefs.wp!=='string')prefs.wp='moon';
   if(typeof prefs.cloakTitle!=='string')prefs.cloakTitle='';
+  prefs.sbLinks=(Array.isArray(prefs.sbLinks)?prefs.sbLinks:DEF.sbLinks).filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u)).slice(0,9);
 })();
 let saveT=0;
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('raccoon.prefs',JSON.stringify(prefs))}catch(e){}},120)};
@@ -4205,6 +4236,7 @@ function syncSettings(){
   if(document.activeElement!==$('#panicUrl'))$('#panicUrl').value=prefs.panicUrl;
   $('#fxNote').textContent=prefs.wp==='none'?'Pick None to save battery.':'Effects are off while a wallpaper is on. Pick an effect to turn the wallpaper off.';
   paintTiles();
+  drawRail();
 }
 $('#swRow').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;prefs.acc=b.dataset.acc;save();applyColors();syncUI();applyFx()});
 $('#cornSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prefs.corners=b.dataset.c;save();applyCorners();syncSettings()});
@@ -4214,7 +4246,7 @@ function findWall(){const q=$('#wpFind').value.trim().toLowerCase();$$('#wpGrid 
 $('#wpFind').addEventListener('input',findWall);
 $('#cloakChips').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;prefs.cloak=b.dataset.cl;save();applyCloak();syncUI();if(prefs.cloak==='custom')$('#customTitle').focus()});
 $('#fxGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;prefs.fx=b.dataset.fx;prefs.wp='none';save();applyWall();syncUI()});
-$$('.tg[data-t]').forEach(b=>b.addEventListener('click',()=>{prefs[b.dataset.t]=!prefs[b.dataset.t];save();syncSettings();paintOutline()}));
+$$('.tg[data-t]').forEach(b=>b.addEventListener('click',()=>{prefs[b.dataset.t]=!prefs[b.dataset.t];save();syncSettings();paintOutline();drawRail()}));
 
 $('#logoReset').addEventListener('click',()=>logoWheel.reset());
 $('#fsBtn').addEventListener('click',()=>{
@@ -4263,6 +4295,30 @@ function drawLinks(){$('#myLinks').innerHTML=['youtube.com','tiktok.com','discor
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.open).click()));
 $$('[data-view-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.viewGo)));
 $('#gmChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#gmChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+
+/* sidebar: expand or minimize, and the shortcut tiles at the top */
+const scHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const scIcon=u=>{const d=scHost(u);return`<img src="${DOM_ART[d]?svgUrl(ART[DOM_ART[d]]):`https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=64`}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`};
+function drawRail(){
+  const wide=!!prefs.sbWide,on=!!prefs.sbShort,box=$('#sbShortcuts'),b=$('#sbWideBtn');
+  document.body.classList.toggle('sb-wide',wide);document.body.classList.toggle('sb-short',on);
+  b.title=wide?'Minimize sidebar':'Expand sidebar';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',wide);
+  box.hidden=!on;
+  box.innerHTML=on?prefs.sbLinks.map((u,i)=>`<button type="button" data-i="${i}" title="${esc(scHost(u))}" aria-label="${esc(scHost(u))}"><b>${esc(scHost(u)[0]||'?').toUpperCase()}</b>${scIcon(u)}</button>`).join('')+(prefs.sbLinks.length<9?'<button type="button" data-add title="Add shortcut" aria-label="Add shortcut">+</button>':''):'';
+  $('#sbChips').innerHTML=prefs.sbLinks.map((u,i)=>`<button type="button" class="chip" data-rm="${i}" aria-label="Remove ${esc(scHost(u))}">${scIcon(u)}${esc(scHost(u))} ×</button>`).join('');
+}
+$('#sbWideBtn').addEventListener('click',()=>{prefs.sbWide=!prefs.sbWide;save();syncSettings()});
+$('#sbShortcuts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-add')){openM(b);$('#tab-look').click();setTimeout(()=>{$('#sbUrl').scrollIntoView({block:'center'});$('#sbUrl').focus()},60);return}
+  const u=prefs.sbLinks[+b.dataset.i];if(!u)return;
+  if(modal.classList.contains('open'))closeM();closeOverlays();
+  if(scHost(u)==='youtube.com'&&new URL(u).pathname==='/')showView('yt');else bwOpen(u)});
+$('#sbChips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;prefs.sbLinks=prefs.sbLinks.filter((u,i)=>i!==+b.dataset.rm);save();drawRail()});
+$('#sbAdd').addEventListener('submit',e=>{e.preventDefault();let v=$('#sbUrl').value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v='https://'+v;
+  let u;try{u=new URL(v)}catch(x){toast('That is not a web address');return}
+  if(!u.hostname.includes('.')){toast('That is not a web address');return}
+  if(prefs.sbLinks.length>=9){toast('Nine shortcuts is the most');return}
+  prefs.sbLinks=[...prefs.sbLinks,u.href];prefs.sbShort=true;$('#sbUrl').value='';save();syncSettings()});
 
 /* sidebar hide */
 const setRail=off=>{document.body.classList.toggle('rail-off',off);$('#railT').setAttribute('aria-expanded',!off);try{localStorage.setItem('raccoon.sb',off?'1':'')}catch(e){}};
