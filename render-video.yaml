@@ -9,8 +9,12 @@ services:
     repo: https://github.com/tglsc/tglsc-yt-api
     branch: main
     autoDeploy: false
-    healthCheckPath: /healthz
+    # /healthz fails when yt-dlp is slow to start, so Render checks a page that only needs the server itself.
+    healthCheckPath: /config.json
     envVars:
+      # Skip yt-dlp, which did not start in time on the free plan.
+      - key: WATCH_PLAYBACK_RESOLVER
+        value: youtubei
       - key: TRUST_PROXY
         value: "true"
       - key: CORS_ORIGIN
