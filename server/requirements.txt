@@ -1,2 +1,1 @@
-# Everything else is the Python standard library.
-ytmusicapi==1.12.5
+# The server uses only the Python standard library.

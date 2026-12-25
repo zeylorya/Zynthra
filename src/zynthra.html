@@ -583,10 +583,6 @@ h1{
 .mu-sub{color:var(--muted);font-size:.74rem;margin:-4px 16px 8px}
 .mode{color:var(--a2)!important}
 .bdg{font-style:normal;font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;margin-right:6px;border-radius:5px;border:1px solid var(--line);color:var(--muted);vertical-align:1px}
-.mu-chips+.mu-h2{margin-top:14px}
-#ytBox{position:fixed;right:14px;bottom:112px;z-index:18;width:320px;height:202px;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
-#ytBox>*{display:block;width:100%;height:100%;border:0}
-@media (max-width:760px){#ytBox{right:10px;bottom:150px;width:240px;height:202px}}
 .bdg.full{color:var(--a2);border-color:rgba(var(--a2-rgb),.5)}
 
 .ai-note{margin:8px 0 0;text-align:center;color:var(--ink-3);font-size:.76rem}
@@ -1104,10 +1100,6 @@ body.set-on .shell{opacity:0;pointer-events:none}
 #muExit b{text-transform:lowercase}
 .np{top:10px}
 
-#boot{position:fixed;inset:0;z-index:60;background:#000;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .35s}
-#boot i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:var(--a1);animation:spin .7s linear infinite}
-#boot b{font:900 2rem var(--f-d);letter-spacing:-.04em}
-#boot.out{opacity:0;pointer-events:none}
 
 @media (max-width:760px){
   :root{--sbw:0px;--sbb:56px}
@@ -1250,7 +1242,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
   </div>
 </div>
 
-<div class="np" id="np" hidden><img id="npArt" alt=""><div class="np-t"><b id="npName"></b><small id="npBy"></small></div><button type="button" data-np="mbPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5.5v13L9.5 12z"/></svg></button><button type="button" data-np="mbPlay" id="npPlay" aria-label="Play or pause"></button><button type="button" data-np="mbNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5.5v13L14.5 12z"/></svg></button></div>
+<div class="np" id="np" hidden><img id="npArt" alt=""><div class="np-t"><b id="npName"></b><small id="npBy"></small></div><button type="button" data-np="mbPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5.5v13L9.5 12z"/></svg></button><button type="button" data-np="mbPlay" id="npPlay" aria-label="Play or pause"></button><button type="button" data-np="mbNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5.5v13L14.5 12z"/></svg></button><button type="button" id="npX" aria-label="Stop and close player"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
 <div class="scrim" id="scrim"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sTitle" aria-hidden="true">
   <div class="sheet">
@@ -1270,7 +1262,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
             <div class="row" style="margin-top:10px"><button class="btn" id="iconPick">Icon from file…</button><button class="btn ghost" id="iconClear" hidden>Remove icon</button></div>
             <input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,.ico" hidden>
             <p class="hint">Pick the site's logo image (png, jpg, svg, webp or ico). It is shrunk to 64 px and stays on this device.</p>
-          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Loading screen</b></div><button type="button" class="tg" role="switch" data-t="loader" aria-label="Loading screen"></button></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
+          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
             <canvas id="ringL" width="480" height="480" aria-hidden="true"></canvas>
             <div class="sv" id="svL"><i id="svKL" tabindex="0" role="slider" aria-label="Saturation and brightness. Use the arrow keys."></i></div>
             <i id="hueKL" tabindex="0" role="slider" aria-label="Hue. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="360"></i>
@@ -1289,7 +1281,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
         </div><div class="card">
           <h3>Preview</h3>
           <div class="sample"><div class="s1">The quick moonrise</div><p>Games, apps and music, all in one tab.</p><code>0123456789 {} [] () =&gt; &amp;&amp; //</code></div>
-        </div></section><section class="pane" id="pane-privacy" role="tabpanel" aria-labelledby="tab-privacy" hidden><div class="card"><h3>Search engine</h3><p class="sub">Used by the home search and the address bar. Some engines block the proxy server.</p><div class="chips" id="searchSeg"><button type="button" class="chip" data-se="duckduckgo"><img src="https://www.google.com/s2/favicons?sz=64&domain=duckduckgo.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">DuckDuckGo</button><button type="button" class="chip" data-se="ddgnoai"><img src="https://www.google.com/s2/favicons?sz=64&domain=duckduckgo.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">DuckDuckGo No AI</button><button type="button" class="chip" data-se="google"><img src="https://www.google.com/s2/favicons?sz=64&domain=google.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Google</button><button type="button" class="chip" data-se="brave"><img src="https://www.google.com/s2/favicons?sz=64&domain=search.brave.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Brave</button><button type="button" class="chip" data-se="ecosia"><img src="https://www.google.com/s2/favicons?sz=64&domain=ecosia.org" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Ecosia</button><button type="button" class="chip" data-se="startpage"><img src="https://www.google.com/s2/favicons?sz=64&domain=startpage.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Startpage</button></div></div><div class="card"><h3>Proxy engine</h3><p class="sub">If a site breaks on one, try the other. Applies to the next page you open.</p><div class="chips" id="engineSeg"><button type="button" class="chip" data-pe="scramjet">Scramjet</button><button type="button" class="chip" data-pe="uv">Ultraviolet</button></div></div><div class="card"><h3>Panic key</h3><p class="sub">Leaves this tab right away.</p><div class="line"><div><b>Key</b></div><div class="row"><span class="kbdk" id="panicK"></span><button type="button" class="btn" id="panicBind">Rebind</button><button type="button" class="btn ghost" id="panicOff">Unbind</button></div></div><div class="line"><div><b>Go to</b></div><input class="field" id="panicUrl" type="text" aria-label="Panic key destination"></div><div class="row" id="panicPick" style="margin-top:8px"><button type="button" class="chip" data-u="https://classroom.google.com">Classroom</button><button type="button" class="chip" data-u="https://www.google.com">Google</button><button type="button" class="chip" data-u="about:blank">Empty page</button></div></div><div class="card"><h3>Tab</h3><div class="line"><div><b>Warn before closing</b></div><button type="button" class="tg" role="switch" data-t="warnClose" aria-label="Warn before closing"></button></div><div class="line"><div><b>Open in a cover tab on launch</b><small>Allow pop-ups and it opens right away. Otherwise it opens on your first click.</small></div><button type="button" class="tg" role="switch" data-t="coverLaunch" aria-label="Open in a cover tab on launch"></button></div><div class="line"><div><b>Cover tab now</b></div><button class="btn" id="blankGo" type="button">Open cover tab</button></div></div></section><section class="pane" id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" hidden><div class="card">
+        </div></section><section class="pane" id="pane-privacy" role="tabpanel" aria-labelledby="tab-privacy" hidden><div class="card"><h3>Search engine</h3><p class="sub">Used by the home search and the address bar. Some engines block the proxy server.</p><div class="chips" id="searchSeg"><button type="button" class="chip" data-se="google"><img src="https://www.google.com/s2/favicons?sz=64&domain=google.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Google</button><button type="button" class="chip" data-se="ecosia"><img src="https://www.google.com/s2/favicons?sz=64&domain=ecosia.org" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Ecosia</button><button type="button" class="chip" data-se="startpage"><img src="https://www.google.com/s2/favicons?sz=64&domain=startpage.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Startpage</button></div></div><div class="card"><h3>Proxy engine</h3><p class="sub">If a site breaks on one, try the other. Applies to the next page you open.</p><div class="chips" id="engineSeg"><button type="button" class="chip" data-pe="scramjet">Scramjet</button><button type="button" class="chip" data-pe="uv">Ultraviolet</button></div></div><div class="card"><h3>Panic key</h3><p class="sub">Leaves this tab right away.</p><div class="line"><div><b>Key</b></div><div class="row"><span class="kbdk" id="panicK"></span><button type="button" class="btn" id="panicBind">Rebind</button><button type="button" class="btn ghost" id="panicOff">Unbind</button></div></div><div class="line"><div><b>Go to</b></div><input class="field" id="panicUrl" type="text" aria-label="Panic key destination"></div><div class="row" id="panicPick" style="margin-top:8px"><button type="button" class="chip" data-u="https://classroom.google.com">Classroom</button><button type="button" class="chip" data-u="https://www.google.com">Google</button><button type="button" class="chip" data-u="about:blank">Empty page</button></div></div><div class="card"><h3>Tab</h3><div class="line"><div><b>Warn before closing</b></div><button type="button" class="tg" role="switch" data-t="warnClose" aria-label="Warn before closing"></button></div><div class="line"><div><b>Open in a cover tab on launch</b><small>Allow pop-ups and it opens right away. Otherwise it opens on your first click.</small></div><button type="button" class="tg" role="switch" data-t="coverLaunch" aria-label="Open in a cover tab on launch"></button></div><div class="line"><div><b>Cover tab now</b></div><button class="btn" id="blankGo" type="button">Open cover tab</button></div></div></section><section class="pane" id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" hidden><div class="card">
           <h3>Zynthra</h3>
           <p class="ab">A quiet start page for games, apps, music and AI, over a wallpaper you choose. This is a front-end preview, so some sections are still on the way.</p>
           <p class="hint">Your settings are saved in this browser, on this device.</p>
@@ -1490,7 +1482,6 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
   <div class="mu-note" id="muNote" hidden></div>
 </div>
 
-<script>function showBoot(){const b=document.createElement("div");b.id="boot";b.innerHTML="<b>zynthra</b><i></i>";document.body.appendChild(b);const go=()=>setTimeout(()=>{b.className="out";setTimeout(()=>b.remove(),400)},1200);document.readyState==="complete"?go():addEventListener("load",go)}try{if(JSON.parse(localStorage.getItem("raccoon.prefs")).loader)showBoot()}catch(e){}</script>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1525,7 +1516,7 @@ const moon=()=>`<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d
 const moonIcon=c=>svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0d0d14"/><path transform="translate(3.6 3.6) scale(.7)" d="${MOON_D}" fill="${c}"/>${tabHalo()}</svg>`);
 
 /* ================= preferences ================= */
-const DEF={seek:'google',engine:'scramjet',wp:'none',fx:'none',corners:'circle',panic:'`',panicUrl:'about:blank',warnClose:false,coverLaunch:false,loader:false,logoOutline:false,logo:'#ffffff',halo:'#ffd86b',tint:false,wdim:35,wblur:0,acc:'#ffffff',font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',v:0,zv:0};
+const DEF={seek:'google',engine:'scramjet',wp:'none',fx:'none',corners:'circle',panic:'`',panicUrl:'about:blank',warnClose:false,coverLaunch:false,logoOutline:false,logo:'#ffffff',halo:'#ffd86b',tint:false,wdim:35,wblur:0,acc:'#ffffff',font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',v:0,zv:0};
 let prefs={...DEF};
 try{const raw=localStorage.getItem('raccoon.prefs');if(raw){const o=JSON.parse(raw);prefs={...DEF,...o};if(o&&o.color==='custom'&&!o.acc&&/^#[0-9a-f]{6}$/i.test(o.c1))prefs.acc=o.c1}}catch(e){}
 (function sanitize(){
@@ -3200,7 +3191,7 @@ DRX.test={S:()=>S,hist:()=>hist.length,hi:()=>hi,setTool};
 
 const MUX={};
 (function(){
-/* ================= Music: Audius + NetEase (full tracks) + Deezer (catalog, previews) + YouTube Music (catalog, YouTube player) ================= */
+/* ================= Music: Audius + NetEase (full tracks) + Deezer (catalog, previews) ================= */
 const mu=$('#mu'),muMain=$('#muMain'),muRight=$('#muRight'),muNote=$('#muNote');
 const MU_KEY='raccoon.mu';
 const AU='https://api.audius.co/v1',AU_APP='selyra';
@@ -3230,7 +3221,7 @@ const artistsTxt=t=>(t.artists||[]).map(a=>a.name).filter(Boolean).join(', ');
 const key=t=>t.src+':'+t.id;
 const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'');
 const normT=s=>norm(String(s||'').replace(/[\(\[][^\)\]]*[\)\]]/g,'').replace(/\s-\s.*$/,''));
-const slim=t=>({id:t.id,src:t.src,name:t.name,artists:t.artists,album:t.album,img:t.img,dur:t.dur,preview:t.preview,play:t.play});
+const slim=t=>({id:t.id,src:t.src,name:t.name,artists:t.artists,album:t.album,img:t.img,dur:t.dur,preview:t.preview});
 
 /* ---- normalizers ---- */
 const auImg=o=>(o&&(o['480x480']||o['1000x1000']||o['150x150']))||'';
@@ -3289,13 +3280,6 @@ function dz(path,q={}){
     document.head.appendChild(s);
   });
 }
-/* YouTube Music catalog, through our server, which already answers in Zynthra's song shape */
-async function ytm(path,q){
-  if(!RELAY)throw new Error('no server');
-  const c=new AbortController(),tm=setTimeout(()=>c.abort(),70000); /* a sleeping free server takes about a minute */
-  try{const r=await fetch(RELAY+'/yt/'+path+'?'+new URLSearchParams(q),{signal:c.signal});if(!r.ok)throw new Error('youtube music '+r.status);return await r.json()}
-  finally{clearTimeout(tm)}
-}
 function note(msg,keep){muNote.textContent=msg;muNote.hidden=!msg;clearTimeout(note.t);if(msg&&!keep)note.t=setTimeout(()=>{muNote.hidden=true},6000)}
 
 /* ---- library (liked + recent are stored in this browser) ---- */
@@ -3323,7 +3307,7 @@ function go(v){
   Promise.resolve(f(v,n)).catch(e=>{if(n===MU.nav){muMain.innerHTML='<div class="mu-ph">Could not load this. Try again in a moment.</div>'}});
 }
 const live=n=>n===MU.nav;
-const badge=t=>t.src==='dz'?'<i class="bdg">30s</i>':t.src==='au'?'<i class="bdg full">Full</i>':t.src==='ne'?'<i class="bdg">NetEase</i>':t.src==='yt'?(t.play===false?'<i class="bdg">Catalog only</i>':'<i class="bdg">YouTube</i>'):'';
+const badge=t=>t.src==='dz'?'<i class="bdg">30s</i>':t.src==='au'?'<i class="bdg full">Full</i>':t.src==='ne'?'<i class="bdg">NetEase</i>':'';
 const trow=(t,i,o={})=>`<div class="trow${o.noalb?' nocol':''}${MU.st&&MU.st.uri===key(t)?' on':''}" data-i="${i}" data-u="${esc(key(t))}" role="button" tabindex="0"><span class="ix"><span>${o.num===false?'':i+1}</span>${MI.play}</span><span class="ti">${o.noart?'':cv(t.img)}<div><span class="nm">${esc(t.name)}</span><span class="ar">${badge(t)}${esc(artistsTxt(t))}</span></div></span>${o.noalb?'':`<span class="al">${esc((t.album&&t.album.name)||'')}</span>`}<span class="du">${t.dur?fmt(t.dur):''}</span></div>`;
 const tcard=(t,list)=>`<div class="mcard" role="button" tabindex="0" data-trk="${esc(key(t))}" data-src="${list}">${cv(t.img)}<b>${esc(t.name)}</b><small>${esc(artistsTxt(t))}${t.src==='dz'?' · preview':''}</small><button type="button" class="cp" data-trk="${esc(key(t))}" data-src="${list}" aria-label="Play ${esc(t.name)}">${MI.play}</button></div>`;
 const card=(kind,src,x,play=true)=>`<div class="mcard" role="link" tabindex="0" data-go="${kind}:${src}:${esc(x.id)}">${cv(x.img,kind==='artist'?'r':'')}<b>${esc(x.name)}</b><small>${esc(x.sub||'')}</small>${play?`<button type="button" class="cp" data-ctx="${kind}:${src}:${esc(x.id)}" aria-label="Play ${esc(x.name)}">${MI.play}</button>`:''}</div>`;
@@ -3350,15 +3334,21 @@ async function vHome(v,n){
   muMain.innerHTML=html;
 }
 let sTimer=0;
+/* Search shows one list: full songs (the sources take turns, so each one's best match is near the top),
+   then anything short, then the 30-second Deezer previews that have no full copy above. */
+function oneList(lead,previews){
+  const words=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,'');
+  const who=t=>words((t.artists[0]||{}).name),seen=new Set(),full=[],weak=[];
+  const add=t=>{const k=words(t.name)+'|'+who(t);if(seen.has(k))return;seen.add(k);(t.dur&&t.dur<=45000?weak:full).push(t)};
+  for(let i=0;i<Math.max(0,...lead.map(l=>l.length));i++)lead.forEach(l=>{if(l[i])add(l[i])});
+  const covered=p=>full.some(t=>{const a=who(t),b=who(p);return normU(t.name)===normU(p.name)&&a&&b&&(a.includes(b)||b.includes(a))});
+  return full.concat(weak,previews.filter(p=>!covered(p)));
+}
 async function vSearch(v,n){
   const q=(v.q||'').trim(),f=v.f||'all';
-  const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['ne','NetEase'],['dz','Deezer'],['yt','YouTube Music']].map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
+  const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['ne','NetEase'],['dz','Deezer']].map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
   if(!q){muMain.innerHTML='<div class="mu-ph">Search for songs, artists, albums and playlists.</div>';return}
   const want=s=>f==='all'||f===s;
-  MU.more=null;
-  /* asked separately, so a slow or sleeping server never holds back the other sources */
-  const types=f==='yt'?'songs,videos,artists,albums,playlists':'songs,artists,albums,playlists';
-  const ytAsk=want('yt')?ytm('search',{q,types}).catch(()=>({error:true})):null;
   const R=await Promise.allSettled([
     want('au')?au('/tracks/search',{query:q,limit:12}):null,want('au')?au('/users/search',{query:q,limit:6}):null,want('au')?au('/playlists/search',{query:q,limit:6}):null,
     want('dz')?dz('/search',{q,limit:12}):null,want('dz')?dz('/search/artist',{q,limit:6}):null,want('dz')?dz('/search/album',{q,limit:6}):null,want('dz')?dz('/search/playlist',{q,limit:6}):null,
@@ -3368,64 +3358,28 @@ async function vSearch(v,n){
   const aT=(ok(R[0])||[]).map(nAu).filter(Boolean),aU=(ok(R[1])||[]).map(colAuAr),aP=(ok(R[2])||[]).map(colAu);
   const dT=lst(ok(R[3])).map(t=>nDz(t)).filter(Boolean),dA=lst(ok(R[4])).map(colDzAr),dB=lst(ok(R[5])).map(colDzAl),dP=lst(ok(R[6])).map(colDzPl);
   const nT=(ok(R[7])||[]).slice(0,12);
-  let Y=null,off=0;
-  const render=()=>{
-  const part=k=>(Y&&Y[k]&&Y[k].items)||[],yS=part('songs'),yV=part('videos');
-  MU.rows=[].concat(aT,nT,dT,yS,yV);off=0;
-  const yCards=(kind,k)=>part(k).map(x=>card(kind,'yt',x)).join('');
-  const more=k=>Y&&Y[k]&&Y[k].more?`<div class="mu-chips" style="padding-top:8px"><button type="button" data-more="${k}">Show more ${k==='videos'?'videos':'songs'} from YouTube Music</button></div>`:'';
-  const list=(title,arr,sub)=>{if(!arr.length)return'';const h=`<h2 class="mu-h2">${title}</h2>${sub?`<div class="mu-sub">${sub}</div>`:''}<div class="tl">${arr.map((t,i)=>trow(t,off+i)).join('')}</div>`;off+=arr.length;return h};
-  let html=chips+list('Songs on Audius',aT,'Full length')+list('Songs on NetEase',nT,'Full length for most songs')+list('Songs on Deezer',dT,'30-second previews')
-    +list('Songs on YouTube Music',yS,'Plays in the YouTube player')+more('songs')+list('Music videos on YouTube Music',yV)+more('videos')
-    +sec('Artists',aU.map(a=>card('artist','au',a)).join('')+dA.map(a=>card('artist','dz',a)).join('')+yCards('artist','artists'))
-    +sec('Albums',dB.map(a=>card('album','dz',a)).join('')+yCards('album','albums'))+sec('Playlists',aP.map(p=>card('playlist','au',p)).join('')+dP.map(p=>card('playlist','dz',p)).join('')+yCards('playlist','playlists'));
-  const empty=html===chips;
-  if(want('yt')&&!Y)html+='<div class="mu-sub">Searching YouTube Music…</div>';
-  else if(Y&&(Y.error||(Y.failed&&Y.failed.length)))html+=`<div class="mu-sub">${Y.error?'YouTube Music did not answer.':'Some YouTube Music results could not be loaded.'} Search again in a moment.</div>`;
-  else if(empty)html+=`<div class="mu-ph">No results for “${esc(q)}”.</div>`;
+  const songs=oneList([nT,aT],dT);
+  MU.rows=songs;
+  const cards=(kind,src,arr,label)=>arr.map(x=>card(kind,src,label?Object.assign({},x,{sub:label+' · '+x.sub}):x)).join('');
+  const top=cards('artist','dz',dA)+cards('artist','au',aU)+cards('album','dz',dB,'Album')
+    +cards('playlist','au',aP,'Playlist')+cards('playlist','dz',dP,'Playlist');
+  let html=chips+(top?rowOf(top):'')+(songs.length?`<div class="tl">${songs.map((t,i)=>trow(t,i)).join('')}</div>`:'');
+  if(html===chips)html+=`<div class="mu-ph">No results for “${esc(q)}”.</div>`;
   muMain.innerHTML=html;
-  markPlaying();
-  };
-  render();
-  if(!ytAsk)return;
-  Y=await ytAsk;if(!live(n))return;
-  let loading=false;
-  MU.more=async(k,btn)=>{
-    if(loading)return;loading=true;btn.textContent='Loading…';
-    try{
-      const got=(await ytm('search',{q,types:k,offset:(Y[k].next||0)+20}))[k];if(!live(n))return;
-      const seen=new Set(Y[k].items.map(x=>x.id));
-      Y[k]={items:Y[k].items.concat(got.items.filter(x=>!seen.has(x.id))),more:got.more,next:(Y[k].next||0)+20};
-    }catch(e){if(!live(n))return;note('Could not load more. Try again in a moment.')}
-    finally{loading=false}
-    render();
-  };
-  render();
 }
 async function vPlaylist(v,n){
   let title='',sub='',img='',tr=[];
   if(v.s==='au'){const [p,t]=await Promise.all([au('/playlists/'+encodeURIComponent(v.id)),au('/playlists/'+encodeURIComponent(v.id)+'/tracks')]);const pl=(Array.isArray(p)?p[0]:p)||{};tr=(t||[]).map(nAu).filter(Boolean);title=pl.playlist_name||'Playlist';img=auImg(pl.artwork);sub=esc((pl.user&&pl.user.name)||'Audius')+' • '+tr.length+' songs'}
   else if(v.s==='dz'){const p=await dz('/playlist/'+encodeURIComponent(v.id));tr=((p.tracks&&p.tracks.data)||[]).map(t=>nDz(t)).filter(Boolean);title=p.title||'Playlist';img=p.picture_big||'';sub=esc((p.creator&&p.creator.name)||'Deezer')+' • '+tr.length+' songs'}
-  else if(v.s==='yt'){const p=await ytm('playlist',{id:v.id});tr=p.tracks;title=p.title;img=p.img;sub=esc(p.by||'YouTube Music')+' • '+tr.length+' songs'}
   if(!live(n))return;MU.rows=tr;
   muMain.innerHTML=hero('Playlist',title,sub,img)+bigplay(tr[0])+`<div class="tl">${tr.map((t,i)=>trow(t,i)).join('')||'<div class="mu-ph">This playlist is empty.</div>'}</div>`;
 }
 async function vAlbum(v,n){
-  if(v.s==='yt'){
-    const a=await ytm('album',{id:v.id});if(!live(n))return;MU.rows=a.tracks;
-    muMain.innerHTML=hero('Album',a.title,esc(a.by)+' • '+esc(a.year)+' • '+a.tracks.length+' songs',a.img)+bigplay(a.tracks[0])+`<div class="tl">${a.tracks.map((t,i)=>trow(t,i,{noart:true,noalb:true})).join('')||'<div class="mu-ph">No songs available.</div>'}</div>`;
-    return;
-  }
   const a=await dz('/album/'+encodeURIComponent(v.id));if(!live(n))return;
   const tr=((a.tracks&&a.tracks.data)||[]).map(t=>nDz(t,a)).filter(Boolean);MU.rows=tr;
   muMain.innerHTML=hero('Album',a.title||'Album',esc((a.artist&&a.artist.name)||'')+' • '+esc((a.release_date||'').slice(0,4))+' • '+tr.length+' songs',a.cover_big)+bigplay(tr[0])+`<div class="tl">${tr.map((t,i)=>trow(t,i,{noart:true,noalb:true})).join('')}</div>`;
 }
 async function vArtist(v,n){
-  if(v.s==='yt'){
-    const a=await ytm('artist',{id:v.id});if(!live(n))return;const tr=a.tracks;MU.rows=tr;
-    muMain.innerHTML=hero('Artist',a.name,esc(a.subscribers?a.subscribers+' subscribers on YouTube':'YouTube Music'),a.img,true)+bigplay(tr[0])+(tr.length?`<h2 class="mu-h2">Popular</h2><div class="tl">${tr.map((t,i)=>trow(t,i)).join('')}</div>`:'<div class="mu-ph">No tracks yet.</div>')+sec('Albums',a.albums.map(x=>card('album','yt',x)).join(''));
-    return;
-  }
   if(v.s==='au'){
     const [u,t]=await Promise.all([au('/users/'+encodeURIComponent(v.id)),au('/users/'+encodeURIComponent(v.id)+'/tracks',{sort:'plays',limit:20})]);if(!live(n))return;
     const tr=(t||[]).map(nAu).filter(Boolean);MU.rows=tr;
@@ -3443,7 +3397,6 @@ function vLiked(v,n){const tr=MU.cfg.liked;MU.rows=tr;
 function vRecent(v,n){const tr=MU.cfg.recent;MU.rows=tr;
   muMain.innerHTML=hero('Playlist','Recently played',tr.length+' songs',null)+bigplay(tr[0])+`<div class="tl">${tr.map((t,i)=>trow(t,i)).join('')||'<div class="mu-ph">Songs you play will show up here.</div>'}</div>`}
 async function ctxTracks(kind,src,id){
-  if(src==='yt')return(await ytm(kind,{id})).tracks;
   if(kind==='playlist'){
     if(src==='au')return((await au('/playlists/'+encodeURIComponent(id)+'/tracks'))||[]).map(nAu).filter(Boolean);
     if(src==='dz'){const p=await dz('/playlist/'+encodeURIComponent(id));return((p.tracks&&p.tracks.data)||[]).map(t=>nDz(t)).filter(Boolean)}
@@ -3464,53 +3417,7 @@ async function playCtx(s){
 
 /* ---- playback engine: one audio element for every source ---- */
 const aud=new Audio();aud.preload='auto';
-function stopAll(){try{aud.pause()}catch(e){}ytPause()}
-
-/* YouTube songs play in YouTube's embedded player, which has to stay visible while it plays */
-const ytBox=document.createElement('div');ytBox.id='ytBox';ytBox.hidden=true;ytBox.innerHTML='<div></div>';document.body.appendChild(ytBox);
-const YTP={p:null,load:null};
-function ytPlayer(){
-  if(YTP.load)return YTP.load;
-  YTP.load=new Promise((ok,no)=>{
-    const tm=setTimeout(()=>fail(),12000);
-    const fail=()=>{clearTimeout(tm);YTP.load=null;ytBox.innerHTML='<div></div>';no(new Error('youtube player'))};
-    const make=()=>{const p=new YT.Player(ytBox.firstChild,{width:'100%',height:'100%',
-      playerVars:Object.assign({playsinline:1,rel:0},/^https?:/.test(location.protocol)?{origin:location.origin}:{}),
-      events:{onReady:()=>{clearTimeout(tm);YTP.p=p;ok(p)},onStateChange:ytState,onError:()=>{if(ytCurrent())failStep()},onAutoplayBlocked:ytHeld}})};
-    if(window.YT&&YT.Player){make();return}
-    window.onYouTubeIframeAPIReady=make;
-    const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();fail()};document.head.appendChild(s);
-  });
-  return YTP.load;
-}
-const ytCurrent=()=>!!(MU.st&&MU.st.eng==='yt'&&YTP.p&&YTP.want===MU.st.id);
-function ytPause(){try{YTP.p&&YTP.p.pauseVideo()}catch(e){}}
-function ytOff(){ytPause();ytBox.hidden=true;YTP.want=''}
-function ytHeld(){if(!ytCurrent())return;clearTimeout(stallT);MU.st.held=MU.st.paused=true;note('Press play to start.');barUpdate()}
-function ytState(e){
-  if(!ytCurrent())return;
-  const d=e.target.getVideoData&&e.target.getVideoData();if(d&&d.video_id&&d.video_id!==MU.st.id)return;
-  if(e.data===1){
-    if(MU.st.held){ytPause();return} /* paused while it was still loading */
-    clearTimeout(stallT);MU.st.paused=false;MU.errs=0;const len=e.target.getDuration();if(len>1)MU.st.duration=len*1000;barUpdate();
-  }else if(e.data===2){MU.st.paused=true;barUpdate()}
-  else if(e.data===0)advance(false);
-}
-async function ytStart(s,a){
-  ytBox.hidden=false;
-  clearTimeout(stallT);
-  stallT=setTimeout(()=>{if(a!==attempt||s.held)return;let st;try{st=YTP.p&&YTP.p.getPlayerState()}catch(e){}
-    if(st===-1||st===5)ytHeld();else if(st!==1&&st!==3)failStep()},15000);
-  let p;try{p=await ytPlayer()}catch(e){if(a===attempt)failStep();return}
-  if(a!==attempt)return;
-  YTP.want=s.id;p.setVolume(MU.vol);
-  if(s.held)p.cueVideoById(s.id);else p.loadVideoById(s.id);
-}
-const fromYt=async t=>{
-  if(t.play===false)return null;
-  if(location.protocol==='file:'){if(!MU.fileSaid){MU.fileSaid=true;note('YouTube only plays on the Zynthra website, not from the downloaded file. Trying other sources.')}return null}
-  return{yt:true,mode:'YouTube player',dur:t.dur};
-};
+function stopAll(){try{aud.pause()}catch(e){}}
 let skipT=0;
 function skipSoon(){clearTimeout(skipT);if(++MU.errs>4){note('Playback keeps failing. Check your connection.');MU.errs=0;if(MU.st){MU.st.paused=true;barUpdate()}return}skipT=setTimeout(()=>advance(true),700)}
 const auStream=id=>`${AU}/tracks/${encodeURIComponent(id)}/stream?app_name=${AU_APP}`;
@@ -3531,8 +3438,6 @@ const fromNe=id=>({url:metUrl('url',id),mode:'Full track · NetEase',ne:true});
 const PLAY={
   au:[async t=>({url:auStream(t.id),mode:'Full track · Audius'})],
   ne:[async t=>fromNe(t.id),fromAu],
-  yt:[fromYt,fromAu,
-      async t=>{const m=await metFor(t);return m?fromNe(m.id):null}],
   dz:[fromAu,
       async t=>{const m=await metFor(t);return m?fromNe(m.id):null},
       async t=>t.preview?{url:t.preview,mode:'30s preview · Deezer',dur:30000,preview:true}:null]
@@ -3549,12 +3454,10 @@ async function playFrom(i){
   for(;i<steps.length;i++){
     let r=null;try{r=await steps[i](s.t)}catch(e){}
     if(a!==attempt)return;
-    if(!r||!(r.url||r.yt))continue;
-    s.eng=r.yt?'yt':'audio';
+    if(!r||!r.url)continue;
     s.step=i;s.ne=!!r.ne;s.mode=r.mode;s.duration=r.dur||s.t.dur||0;
     if(r.preview&&!MU.previewSaid){MU.previewSaid=true;note('Deezer only shares 30-second previews. Full songs play when they are also on Audius or NetEase.')}
-    if(r.yt){barUpdate();ytStart(s,a);return}
-    ytOff();barUpdate();aud.src=r.url;aud.volume=MU.vol/100;
+    barUpdate();aud.src=r.url;aud.volume=MU.vol/100;
     /* a source that never starts gives way to the next one */
     stallT=setTimeout(()=>{if(a===attempt&&!s.held&&!aud.currentTime)failStep()},15000);
     if(s.held)return;
@@ -3565,9 +3468,9 @@ async function playFrom(i){
     }
     barUpdate();return;
   }
-  clearTimeout(stallT);ytOff();s.eng='audio';s.mode='';s.paused=true;barUpdate();note('That song could not be played. Skipping.');skipSoon();
+  clearTimeout(stallT);s.mode='';s.paused=true;barUpdate();note('That song could not be played. Skipping.');skipSoon();
 }
-function failStep(){if(!MU.st)return;aud.removeAttribute('src');ytOff();playFrom(MU.st.step+1)}
+function failStep(){if(!MU.st)return;aud.removeAttribute('src');playFrom(MU.st.step+1)}
 aud.addEventListener('playing',()=>{if(MU.st&&MU.st.eng==='audio'){clearTimeout(stallT);MU.st.paused=false;MU.st.held=false;MU.errs=0;barUpdate()}});
 aud.addEventListener('pause',()=>{if(MU.st&&MU.st.eng==='audio'&&!aud.ended){MU.st.paused=true;barUpdate()}});
 aud.addEventListener('loadedmetadata',()=>{/* NetEase gives only a short clip of some paid songs: move on to the next source */
@@ -3576,19 +3479,18 @@ aud.addEventListener('loadedmetadata',()=>{/* NetEase gives only a short clip of
 aud.addEventListener('ended',()=>advance(false));
 aud.addEventListener('error',()=>{if(MU.st&&MU.st.eng==='audio'&&aud.getAttribute('src'))failStep()});
 function playList(list,i){const l=list.slice(0,300);if(!l.length)return;const idx=Math.max(0,Math.min(i,l.length-1));MU.q={list:l,i:idx,hist:[]};startTrack(l[idx])}
-function curPos(){if(!MU.st)return 0;if(MU.st.eng!=='yt')return aud.currentTime*1000;try{return ytCurrent()?(YTP.p.getCurrentTime()||0)*1000:0}catch(e){return 0}}
+function curPos(){return MU.st?aud.currentTime*1000:0}
 function curDur(){const s=MU.st;return s?s.duration||0:0}
-function seekTo(ms){if(!MU.st)return;if(MU.st.eng==='yt'){try{if(ytCurrent())YTP.p.seekTo(ms/1000,true)}catch(e){}return}try{aud.currentTime=ms/1000}catch(e){}}
+function seekTo(ms){if(!MU.st)return;try{aud.currentTime=ms/1000}catch(e){}}
 function togglePlay(){
   const s=MU.st;if(!s){note('Pick a song to start playing.');return}
   s.held=!s.paused;
-  if(s.eng==='yt'){s.paused=s.held;barUpdate();try{if(ytCurrent())s.held?YTP.p.pauseVideo():YTP.p.playVideo()}catch(e){}return}
   if(!aud.getAttribute('src')){s.paused=s.held;barUpdate();if(!s.held)playFrom(s.step);return}
   try{s.paused?aud.play().catch(()=>{}):aud.pause()}catch(e){}
 }
 function advance(manual){
   const q=MU.q;if(!q.list.length)return;
-  if(!manual&&MU.repeat===2){seekTo(0);if(MU.st&&MU.st.eng==='yt'){try{YTP.p.playVideo()}catch(e){}}else aud.play().catch(()=>{});return}
+  if(!manual&&MU.repeat===2){seekTo(0);aud.play().catch(()=>{});return}
   let i;
   if(MU.shuffle&&q.list.length>1){do{i=Math.floor(Math.random()*q.list.length)}while(i===q.i)}else i=q.i+1;
   if(i>=q.list.length){if(MU.repeat===1||MU.shuffle)i=0;else{stopAll();if(MU.st){MU.st.paused=true;barUpdate()}return}}
@@ -3598,13 +3500,20 @@ function prevTrack(){
   if(curPos()>3000){seekTo(0);return}
   const q=MU.q;if(!q.list.length)return;let i=q.hist.length?q.hist.pop():q.i-1;if(i<0)i=0;q.i=i;startTrack(q.list[i]);
 }
-function setVol(v){MU.vol=v;MU.cfg.vol=v;muSave();aud.volume=v/100;try{YTP.p&&YTP.p.setVolume(v)}catch(e){}}
+function setVol(v){MU.vol=v;MU.cfg.vol=v;muSave();aud.volume=v/100}
+
+/* stop for good and put the mini player away */
+function closePlayer(){
+  ++attempt;++MU.playId;clearTimeout(stallT);clearTimeout(skipT);
+  aud.pause();aud.removeAttribute('src');aud.load();
+  MU.st=null;MU.q={list:[],i:0,hist:[]};MU.ly=null;MU.errs=0;
+  barUpdate();rpRender();markPlaying();
+}
+$('#npX').addEventListener('click',e=>{e.stopPropagation();closePlayer()});
 
 /* ---- bottom bar + ticking ---- */
 function npUpdate(){
-  const s=MU.st,el=$('#np');
-  if(s&&s.eng==='yt')ytBox.hidden=s.paused&&!mu.classList.contains('open'); /* a paused video leaves with the music view */
-  el.hidden=!(s&&s.name)||mu.classList.contains('open');if(el.hidden)return;
+  const s=MU.st,el=$('#np');el.hidden=!(s&&s.name)||mu.classList.contains('open');if(el.hidden)return;
   const img=$('#npArt');if(s.img){if(img.getAttribute('src')!==s.img)img.src=s.img}else img.removeAttribute('src');
   img.hidden=!s.img;$('#npName').textContent=s.name;$('#npBy').textContent=artistsTxt(s);$('#npPlay').innerHTML=s.paused?MI.play:MI.pause;
 }
@@ -3674,12 +3583,6 @@ async function lyFetch(s){
     if(out.none&&d.plainLyrics)out={plain:String(d.plainLyrics).split(/\r?\n/)};
     if(out.none&&d.instrumental)out={inst:true}}
   if(!out.sync&&!out.inst){const ne=await neLyrics(n,a,s.duration);if(ne===null)okk=false;else if(ne.length)out={sync:ne}}
-  if(s.t.src==='yt'&&!out.sync&&!out.inst){
-    try{const y=await ytm('lyrics',{id:s.t.id});
-      if(y.lines&&y.lines.length)out={sync:y.lines};
-      else if(y.plain&&out.none)out={plain:String(y.plain).split(/\r?\n/).concat(y.source?['',y.source]:[])};
-    }catch(e){okk=false}
-  }
   if(okk)MU.lc.set(s.uri,out);
   return out;
 }
@@ -3710,7 +3613,6 @@ async function artistInfo(t){
   try{
     if(t.src==='au'){const u=await au('/users/'+encodeURIComponent(a.id));o={id:u.id,src:'au',name:u.name,img:auImg(u.profile_picture),sub:(u.follower_count||0).toLocaleString()+' followers on Audius'}}
     else if(t.src==='dz'){const u=await dz('/artist/'+encodeURIComponent(a.id));o={id:String(u.id),src:'dz',name:u.name,img:u.picture_big,sub:(u.nb_fan||0).toLocaleString()+' fans on Deezer'}}
-    else if(t.src==='yt'){const u=await ytm('artist',{id:a.id});o={id:a.id,src:'yt',name:u.name,img:u.img,sub:u.subscribers?u.subscribers+' subscribers on YouTube':'YouTube Music'}}
   }catch(e){o=null}
   MU.info.set(k,o);return o;
 }
@@ -3771,7 +3673,6 @@ $('#muMe').addEventListener('click',()=>{closeOverlays();openM($('#tileSettings'
 $('#muLibQ').addEventListener('input',e=>{MU.libQ=e.target.value;libRender()});
 function nav(e){
   const t=e.target;
-  const m=t.closest('[data-more]');if(m&&muMain.contains(m)){if(MU.more)MU.more(m.dataset.more,m);return}
   const f=t.closest('[data-f]');if(f&&muMain.contains(f)){go({t:'search',q:$('#muQ').value,f:f.dataset.f});return}
   const g=t.closest('[data-go]');
   const c=t.closest('[data-ctx]');if(c){e.stopPropagation();playCtx(c.dataset.ctx);return}
@@ -3831,7 +3732,7 @@ $$('[data-soon]').forEach(b=>b.addEventListener('click',()=>toast(`${b.dataset.s
 
 /* ---- browser: pages load through the proxy server, shown inside Zynthra ---- */
 const PROXY='https://zynthra-scram2.onrender.com';
-const SEARCH={duckduckgo:'https://duckduckgo.com/?q=',ddgnoai:'https://noai.duckduckgo.com/?q=',ecosia:'https://www.ecosia.org/search?q=',brave:'https://search.brave.com/search?q=',google:'https://www.google.com/search?q=',startpage:'https://www.startpage.com/sp/search?query='};
+const SEARCH={ecosia:'https://www.ecosia.org/search?q=',google:'https://www.google.com/search?q=',startpage:'https://www.startpage.com/sp/search?query='};
 const BW={ready:false,url:'',queued:false,t:0};
 const bwFrame=$('#bwFrame'),bwUrl=$('#bwUrl');
 function toAddress(v){
@@ -4225,7 +4126,7 @@ function findWall(){const q=$('#wpFind').value.trim().toLowerCase();$$('#wpGrid 
 $('#wpFind').addEventListener('input',findWall);
 $('#cloakChips').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;prefs.cloak=b.dataset.cl;save();applyCloak();syncUI();if(prefs.cloak==='custom')$('#customTitle').focus()});
 $('#fxGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;prefs.fx=b.dataset.fx;prefs.wp='none';save();applyWall();syncUI()});
-$$('.tg[data-t]').forEach(b=>b.addEventListener('click',()=>{prefs[b.dataset.t]=!prefs[b.dataset.t];save();syncSettings();paintOutline();if(b.dataset.t==='loader'&&prefs.loader)showBoot()}));
+$$('.tg[data-t]').forEach(b=>b.addEventListener('click',()=>{prefs[b.dataset.t]=!prefs[b.dataset.t];save();syncSettings();paintOutline()}));
 
 $('#logoReset').addEventListener('click',()=>logoWheel.reset());
 $('#fsBtn').addEventListener('click',()=>{
