@@ -1,7 +1,7 @@
 # Zynthra
 
 ## Download (one file, works offline)
-Open [`zynthra.html`](zynthra.html) and press **Download raw file**. All wallpapers are inside it (about 85 MB).
+Open [`zynthra.html`](zynthra.html) and press **Download raw file**. The still wallpapers are inside it (about 10 MB). Animated wallpapers are on the website only.
 
 On the website, **Settings > Data > Download Zynthra** builds the same file.
 
