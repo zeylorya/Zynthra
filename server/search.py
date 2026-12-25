@@ -3,6 +3,7 @@
 This is not an official API: DuckDuckGo can change the page or refuse a hosting
 provider's address at any time.
 """
+import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -66,10 +67,15 @@ def serve(query):
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             status, page = r.status, r.read(2_000_000).decode("utf-8", "replace")
-    except Exception:
-        return 502, {"error": "The server could not reach DuckDuckGo."}
+    except urllib.error.HTTPError as e:
+        print("search: DuckDuckGo answered", e.code, flush=True)
+        return 502, {"error": "DuckDuckGo refused the server's request (HTTP %d)." % e.code}
+    except Exception as e:
+        why = getattr(e, "reason", e)
+        print("search: request failed:", repr(why), flush=True)
+        return 502, {"error": "The server could not reach DuckDuckGo (%s)." % type(why).__name__}
     items = parse(page)
     # a bot check comes back as status 202 or a page with a challenge and no results
     if status != 200 or (not items and ("anomaly" in page or "challenge" in page)):
-        return 502, {"error": "DuckDuckGo refused the server's request."}
+        return 502, {"error": "DuckDuckGo showed the server a bot check (HTTP %d)." % status}
     return 200, {"results": items}
