@@ -1270,6 +1270,9 @@ body.tint #vYt{--ink:var(--logo);--ink-2:var(--logo);--ink-3:var(--logo);color:v
 .yt-time{font-size:.8rem;font-variant-numeric:tabular-nums;margin:0 6px}
 .yt-gap{flex:1}
 .yt-load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;pointer-events:none}
+.yt-load.fail{z-index:2;align-content:center;gap:10px;background:rgba(0,0,0,.85)}
+.yt-load.fail button,.yt-load.fail a{pointer-events:auto}
+.yt-p iframe{width:100%;height:100%;border:0;display:block}
 .yt-title{font:800 1.3rem var(--f-d);margin:12px 0 8px}
 .yt-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .yt-acts .who{display:flex;gap:10px;align-items:center;margin-right:auto}
@@ -4351,17 +4354,29 @@ const YT=(()=>{
     if(document.fullscreenElement&&root.contains(document.fullscreenElement))document.exitFullscreen();
   }
   const loadDash=()=>window.dashjs?Promise.resolve():(dashLoad||=new Promise((ok,no)=>{const s=document.createElement('script');s.src=base()+'/engine.js';s.onload=ok;s.onerror=()=>{s.remove();dashLoad=null;no()};document.head.appendChild(s)}));
-  const status=t=>{const l=box&&$('.yt-load',box);if(l)l.textContent=t};
+  const status=t=>{const l=box&&$('.yt-load',box);if(l){l.classList.remove('fail');l.textContent=t}};
+  /* The server could not get the video: offer YouTube's own player, which plays over the viewer's connection */
+  const failed=t=>{const l=box&&$('.yt-load',box);if(!l)return;l.classList.add('fail');
+    l.innerHTML=`<span>${esc(t)}</span><button type="button" class="yt-b on" data-act="embed">Play with YouTube's player</button>`};
+  function embed(){
+    const id=cur.id;destroy();video=null;
+    if(keyH){removeEventListener('keydown',keyH);keyH=null}
+    dispatchEvent(new Event('zyn-video'));
+    box.classList.remove('idle');clearTimeout(idleT);
+    box.innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1" title="YouTube player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  }
+  /* an embedded player cannot be paused from here, so it is closed */
+  const closeEmbed=()=>{if(box&&$('iframe',box))box.innerHTML='<div class="yt-load fail"><button type="button" class="yt-b on" data-act="embed">Play again</button></div>'};
 
   /* quality is 'auto', a DASH track id, or 'mp4:<n>' for a plain file */
   async function source(pb,quality,at){
     destroy();const v=video,n=seq;status('Loading…');
     const resume=()=>{if(at>0)v.currentTime=at};
     const mp4=i=>{
-      const s=pb.sources[i];if(!s){status('No playable stream was found for this video.');return}
+      const s=pb.sources[i];if(!s){failed('No playable stream was found for this video.');return}
       if(player){try{player.destroy()}catch(e){}player=null}
       v.addEventListener('loadedmetadata',resume,{once:true});
-      v.onerror=()=>status('This stream would not load.');
+      v.onerror=()=>failed('This stream would not load.');
       v.src=abs(s.src);v.playbackRate=S.rate;v.play().catch(()=>{});
       $('#ytQual',box).value='mp4:'+i;
     };
@@ -4451,7 +4466,7 @@ const YT=(()=>{
       cap.innerHTML='<option value="-1">CC off</option>'+pb.captions.map((c,i)=>`<option value="${i}">${esc(c.label)}</option>`).join('');
       wire(pb,nextId);
       return source(pb,'auto',0);
-    }).catch(e=>{if(n===seq)status(e.message)});
+    }).catch(e=>{if(n===seq)failed(e.message)});
 
     try{
       const d=await api('/videos/'+id);if(n!==seq)return;
@@ -4498,6 +4513,7 @@ const YT=(()=>{
     const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
     if(k==='retry')again();
     else if(k==='setup')setup();
+    else if(k==='embed'){if(cur)embed()}
     else if(k==='com')comments(a.dataset.sort);
     else if(k==='desc'){const d=$('.yt-desc',main);a.textContent=d.classList.toggle('open')?'Show less':'Show more'}
     else if(k==='copy')navigator.clipboard?.writeText('https://youtu.be/'+cur.id).then(()=>toast('Link copied'),()=>toast('Could not copy'));
@@ -4505,11 +4521,11 @@ const YT=(()=>{
     else if(k==='wide'){S.wide=!S.wide;keep();a.classList.toggle('on',S.wide);$('.yt-watch',main).classList.toggle('wide',S.wide)}
     else if(k==='save'){const has=S.saved.some(x=>x.id===cur.id);S.saved=has?S.saved.filter(x=>x.id!==cur.id):[cur,...S.saved].slice(0,200);keep();a.classList.toggle('on',!has);a.textContent=has?'Save':'Saved'}
   });
-  addEventListener('zyn-music',()=>video&&video.pause());
+  addEventListener('zyn-music',()=>{video&&video.pause();closeEmbed()});
 
   return{view(v){
     if(v==='yt'){if(!started){started=true;home()}}
-    else if(video)video.pause();
+    else{video&&video.pause();closeEmbed()}
   }};
 })();
 window.__zynYT=YT;
