@@ -584,9 +584,9 @@ h1{
 .mode{color:var(--a2)!important}
 .bdg{font-style:normal;font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;margin-right:6px;border-radius:5px;border:1px solid var(--line);color:var(--muted);vertical-align:1px}
 .mu-chips+.mu-h2{margin-top:14px}
-#ytBox{position:fixed;right:14px;bottom:112px;z-index:18;width:320px;height:202px;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
+#ytBox{position:fixed;right:14px;bottom:112px;z-index:18;width:200px;height:202px;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
 #ytBox>*{display:block;width:100%;height:100%;border:0}
-@media (max-width:760px){#ytBox{right:10px;bottom:150px;width:240px;height:202px}}
+@media (max-width:760px){#ytBox{right:10px;bottom:150px;width:200px;height:202px}}
 .bdg.full{color:var(--a2);border-color:rgba(var(--a2-rgb),.5)}
 
 .ai-note{margin:8px 0 0;text-align:center;color:var(--ink-3);font-size:.76rem}
@@ -3513,7 +3513,7 @@ async function ytStart(s,a){
 }
 const fromYt=async t=>{
   if(t.play===false)return null;
-  if(location.protocol==='file:'){if(!MU.fileSaid){MU.fileSaid=true;note('YouTube only plays on the Zynthra website, not from the downloaded file. Trying other sources.')}return null}
+  if(location.protocol==='file:'){if(!MU.fileSaid){MU.fileSaid=true;note('YouTube only plays on the Zynthra website, not from the downloaded file.')}return null}
   return{yt:true,mode:'YouTube player',dur:t.dur};
 };
 let skipT=0;
@@ -3536,8 +3536,9 @@ const fromNe=id=>({url:metUrl('url',id),mode:'Full track · NetEase',ne:true});
 const PLAY={
   au:[async t=>({url:auStream(t.id),mode:'Full track · Audius'})],
   ne:[async t=>fromNe(t.id),fromAu],
-  yt:[fromYt,fromAu,
-      async t=>{const m=await metFor(t);return m?fromNe(m.id):null}],
+  yt:[fromAu, /* plain audio first; the YouTube video player is the last resort */
+      async t=>{const m=await metFor(t);return m?fromNe(m.id):null},
+      fromYt],
   dz:[fromAu,
       async t=>{const m=await metFor(t);return m?fromNe(m.id):null},
       async t=>t.preview?{url:t.preview,mode:'30s preview · Deezer',dur:30000,preview:true}:null]
