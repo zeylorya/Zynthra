@@ -27,3 +27,11 @@ Set `CHAT_DEFAULT` and `RELAY_DEFAULT` in `src/zynthra.html` to the service addr
 - Nothing is stored on the server for good. Friends and direct messages are saved in each browser. Haven history is cleared when the server restarts.
 - A free server sleeps when unused, so the first connection takes about a minute.
 - A direct message to someone offline is sent when you are both online.
+
+## YouTube player
+The YouTube page needs a [tglsc-yt-api](https://github.com/tglsc/tglsc-yt-api) server. Open YouTube, press **Server** and enter its address.
+
+- On your computer: clone that repo, run `npm install`, `npm run setup:yt-dlp`, `npm start`, then use `http://localhost:5010`.
+- On Render: **New > Blueprint** with Blueprint Path `render-video.yaml`. All video goes through this server, so it uses bandwidth quickly. YouTube also often blocks hosting providers.
+- That server has no password here, so anyone who knows its address can use it.
+- It takes video streams straight from YouTube, which YouTube's terms do not allow. It can stop working at any time.

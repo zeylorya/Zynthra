@@ -1,0 +1,17 @@
+# Optional second service: the video server for Zynthra's YouTube player.
+# On Render: New > Blueprint, pick this repo, set Blueprint Path to render-video.yaml.
+# It builds https://github.com/tglsc/tglsc-yt-api (not Zynthra's own code).
+services:
+  - type: web
+    name: zynthra-video
+    runtime: docker
+    plan: free
+    repo: https://github.com/tglsc/tglsc-yt-api
+    branch: main
+    autoDeploy: false
+    healthCheckPath: /healthz
+    envVars:
+      - key: TRUST_PROXY
+        value: "true"
+      - key: CORS_ORIGIN
+        value: "*"
