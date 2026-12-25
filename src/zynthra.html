@@ -1104,10 +1104,6 @@ body.set-on .shell{opacity:0;pointer-events:none}
 #muExit b{text-transform:lowercase}
 .np{top:10px}
 
-#boot{position:fixed;inset:0;z-index:60;background:#000;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .35s}
-#boot i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:var(--a1);animation:spin .7s linear infinite}
-#boot b{font:900 2rem var(--f-d);letter-spacing:-.04em}
-#boot.out{opacity:0;pointer-events:none}
 
 @media (max-width:760px){
   :root{--sbw:0px;--sbb:56px}
@@ -1248,7 +1244,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
   </div>
 </div>
 
-<div class="np" id="np" hidden><img id="npArt" alt=""><div class="np-t"><b id="npName"></b><small id="npBy"></small></div><button type="button" data-np="mbPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5.5v13L9.5 12z"/></svg></button><button type="button" data-np="mbPlay" id="npPlay" aria-label="Play or pause"></button><button type="button" data-np="mbNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5.5v13L14.5 12z"/></svg></button></div>
+<div class="np" id="np" hidden><img id="npArt" alt=""><div class="np-t"><b id="npName"></b><small id="npBy"></small></div><button type="button" data-np="mbPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5.5v13L9.5 12z"/></svg></button><button type="button" data-np="mbPlay" id="npPlay" aria-label="Play or pause"></button><button type="button" data-np="mbNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5.5v13L14.5 12z"/></svg></button><button type="button" id="npX" aria-label="Stop and close player"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
 <div class="scrim" id="scrim"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sTitle" aria-hidden="true">
   <div class="sheet">
@@ -1268,7 +1264,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
             <div class="row" style="margin-top:10px"><button class="btn" id="iconPick">Icon from file…</button><button class="btn ghost" id="iconClear" hidden>Remove icon</button></div>
             <input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,.ico" hidden>
             <p class="hint">Pick the site's logo image (png, jpg, svg, webp or ico). It is shrunk to 64 px and stays on this device.</p>
-          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Loading screen</b></div><button type="button" class="tg" role="switch" data-t="loader" aria-label="Loading screen"></button></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
+          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
             <canvas id="ringL" width="480" height="480" aria-hidden="true"></canvas>
             <div class="sv" id="svL"><i id="svKL" tabindex="0" role="slider" aria-label="Saturation and brightness. Use the arrow keys."></i></div>
             <i id="hueKL" tabindex="0" role="slider" aria-label="Hue. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="360"></i>
@@ -1287,7 +1283,7 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
         </div><div class="card">
           <h3>Preview</h3>
           <div class="sample"><div class="s1">The quick moonrise</div><p>Games, apps and music, all in one tab.</p><code>0123456789 {} [] () =&gt; &amp;&amp; //</code></div>
-        </div></section><section class="pane" id="pane-privacy" role="tabpanel" aria-labelledby="tab-privacy" hidden><div class="card"><h3>Search engine</h3><p class="sub">Used by the home search and the address bar. Some engines block the proxy server.</p><div class="chips" id="searchSeg"><button type="button" class="chip" data-se="duckduckgo"><img src="https://www.google.com/s2/favicons?sz=64&domain=duckduckgo.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">DuckDuckGo</button><button type="button" class="chip" data-se="ddgnoai"><img src="https://www.google.com/s2/favicons?sz=64&domain=duckduckgo.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">DuckDuckGo No AI</button><button type="button" class="chip" data-se="google"><img src="https://www.google.com/s2/favicons?sz=64&domain=google.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Google</button><button type="button" class="chip" data-se="brave"><img src="https://www.google.com/s2/favicons?sz=64&domain=search.brave.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Brave</button><button type="button" class="chip" data-se="ecosia"><img src="https://www.google.com/s2/favicons?sz=64&domain=ecosia.org" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Ecosia</button><button type="button" class="chip" data-se="startpage"><img src="https://www.google.com/s2/favicons?sz=64&domain=startpage.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Startpage</button></div></div><div class="card"><h3>Proxy engine</h3><p class="sub">If a site breaks on one, try the other. Applies to the next page you open.</p><div class="chips" id="engineSeg"><button type="button" class="chip" data-pe="scramjet">Scramjet</button><button type="button" class="chip" data-pe="uv">Ultraviolet</button></div></div><div class="card"><h3>Panic key</h3><p class="sub">Leaves this tab right away.</p><div class="line"><div><b>Key</b></div><div class="row"><span class="kbdk" id="panicK"></span><button type="button" class="btn" id="panicBind">Rebind</button><button type="button" class="btn ghost" id="panicOff">Unbind</button></div></div><div class="line"><div><b>Go to</b></div><input class="field" id="panicUrl" type="text" aria-label="Panic key destination"></div><div class="row" id="panicPick" style="margin-top:8px"><button type="button" class="chip" data-u="https://classroom.google.com">Classroom</button><button type="button" class="chip" data-u="https://www.google.com">Google</button><button type="button" class="chip" data-u="about:blank">Empty page</button></div></div><div class="card"><h3>Tab</h3><div class="line"><div><b>Warn before closing</b></div><button type="button" class="tg" role="switch" data-t="warnClose" aria-label="Warn before closing"></button></div><div class="line"><div><b>Open in a cover tab on launch</b><small>Allow pop-ups and it opens right away. Otherwise it opens on your first click.</small></div><button type="button" class="tg" role="switch" data-t="coverLaunch" aria-label="Open in a cover tab on launch"></button></div><div class="line"><div><b>Cover tab now</b></div><button class="btn" id="blankGo" type="button">Open cover tab</button></div></div></section><section class="pane" id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" hidden><div class="card">
+        </div></section><section class="pane" id="pane-privacy" role="tabpanel" aria-labelledby="tab-privacy" hidden><div class="card"><h3>Search engine</h3><p class="sub">Used by the home search and the address bar. Some engines block the proxy server.</p><div class="chips" id="searchSeg"><button type="button" class="chip" data-se="google"><img src="https://www.google.com/s2/favicons?sz=64&domain=google.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Google</button><button type="button" class="chip" data-se="ecosia"><img src="https://www.google.com/s2/favicons?sz=64&domain=ecosia.org" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Ecosia</button><button type="button" class="chip" data-se="startpage"><img src="https://www.google.com/s2/favicons?sz=64&domain=startpage.com" alt="" width="16" height="16" referrerpolicy="no-referrer" onerror="this.remove()">Startpage</button></div></div><div class="card"><h3>Proxy engine</h3><p class="sub">If a site breaks on one, try the other. Applies to the next page you open.</p><div class="chips" id="engineSeg"><button type="button" class="chip" data-pe="scramjet">Scramjet</button><button type="button" class="chip" data-pe="uv">Ultraviolet</button></div></div><div class="card"><h3>Panic key</h3><p class="sub">Leaves this tab right away.</p><div class="line"><div><b>Key</b></div><div class="row"><span class="kbdk" id="panicK"></span><button type="button" class="btn" id="panicBind">Rebind</button><button type="button" class="btn ghost" id="panicOff">Unbind</button></div></div><div class="line"><div><b>Go to</b></div><input class="field" id="panicUrl" type="text" aria-label="Panic key destination"></div><div class="row" id="panicPick" style="margin-top:8px"><button type="button" class="chip" data-u="https://classroom.google.com">Classroom</button><button type="button" class="chip" data-u="https://www.google.com">Google</button><button type="button" class="chip" data-u="about:blank">Empty page</button></div></div><div class="card"><h3>Tab</h3><div class="line"><div><b>Warn before closing</b></div><button type="button" class="tg" role="switch" data-t="warnClose" aria-label="Warn before closing"></button></div><div class="line"><div><b>Open in a cover tab on launch</b><small>Allow pop-ups and it opens right away. Otherwise it opens on your first click.</small></div><button type="button" class="tg" role="switch" data-t="coverLaunch" aria-label="Open in a cover tab on launch"></button></div><div class="line"><div><b>Cover tab now</b></div><button class="btn" id="blankGo" type="button">Open cover tab</button></div></div></section><section class="pane" id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" hidden><div class="card">
           <h3>Zynthra</h3>
           <p class="ab">A quiet start page for games, apps, music and AI, over a wallpaper you choose. This is a front-end preview, so some sections are still on the way.</p>
           <p class="hint">Your settings are saved in this browser, on this device.</p>
@@ -1487,7 +1483,6 @@ body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
   <div class="mu-note" id="muNote" hidden></div>
 </div>
 
-<script>function showBoot(){const b=document.createElement("div");b.id="boot";b.innerHTML="<b>zynthra</b><i></i>";document.body.appendChild(b);const go=()=>setTimeout(()=>{b.className="out";setTimeout(()=>b.remove(),400)},1200);document.readyState==="complete"?go():addEventListener("load",go)}try{if(JSON.parse(localStorage.getItem("raccoon.prefs")).loader)showBoot()}catch(e){}</script>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1522,7 +1517,7 @@ const moon=()=>`<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d
 const moonIcon=c=>svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0d0d14"/><path transform="translate(3.6 3.6) scale(.7)" d="${MOON_D}" fill="${c}"/>${tabHalo()}</svg>`);
 
 /* ================= preferences ================= */
-const DEF={seek:'google',engine:'scramjet',wp:'none',fx:'none',corners:'circle',panic:'`',panicUrl:'about:blank',warnClose:false,coverLaunch:false,loader:false,logoOutline:false,logo:'#ffffff',halo:'#ffd86b',tint:false,wdim:35,wblur:0,acc:'#ffffff',font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',v:0,zv:0};
+const DEF={seek:'google',engine:'scramjet',wp:'none',fx:'none',corners:'circle',panic:'`',panicUrl:'about:blank',warnClose:false,coverLaunch:false,logoOutline:false,logo:'#ffffff',halo:'#ffd86b',tint:false,wdim:35,wblur:0,acc:'#ffffff',font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',v:0,zv:0};
 let prefs={...DEF};
 try{const raw=localStorage.getItem('raccoon.prefs');if(raw){const o=JSON.parse(raw);prefs={...DEF,...o};if(o&&o.color==='custom'&&!o.acc&&/^#[0-9a-f]{6}$/i.test(o.c1))prefs.acc=o.c1}}catch(e){}
 (function sanitize(){
@@ -3346,6 +3341,18 @@ async function vHome(v,n){
   muMain.innerHTML=html;
 }
 let sTimer=0;
+/* Search shows one list: full songs (the sources take turns, so each one's best match is near the top),
+   then anything short or unplayable, then the 30-second Deezer previews that have no full copy above. */
+function oneList(lead,extra,previews){
+  const words=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,'');
+  const who=t=>words((t.artists[0]||{}).name),seen=new Set(),full=[],weak=[];
+  const add=t=>{const k=words(t.name)+'|'+who(t);if(seen.has(k))return;seen.add(k);
+    (t.play===false||(t.dur&&t.dur<=45000)?weak:full).push(t)};
+  for(let i=0;i<Math.max(0,...lead.map(l=>l.length));i++)lead.forEach(l=>{if(l[i])add(l[i])});
+  extra.forEach(add);
+  const covered=p=>full.some(t=>{const a=who(t),b=who(p);return normU(t.name)===normU(p.name)&&a&&b&&(a.includes(b)||b.includes(a))});
+  return full.concat(weak,previews.filter(p=>!covered(p)));
+}
 async function vSearch(v,n){
   const q=(v.q||'').trim(),f=v.f||'all';
   const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['ne','NetEase'],['dz','Deezer'],['yt','YouTube Music']].map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
@@ -3367,14 +3374,14 @@ async function vSearch(v,n){
   let Y=null,off=0;
   const render=()=>{
   const part=k=>(Y&&Y[k]&&Y[k].items)||[],yS=part('songs'),yV=part('videos');
-  MU.rows=[].concat(aT,nT,dT,yS,yV);off=0;
-  const yCards=(kind,k)=>part(k).map(x=>card(kind,'yt',x)).join('');
-  const more=k=>Y&&Y[k]&&Y[k].more?`<div class="mu-chips" style="padding-top:8px"><button type="button" data-more="${k}">Show more ${k==='videos'?'videos':'songs'} from YouTube Music</button></div>`:'';
-  const list=(title,arr,sub)=>{if(!arr.length)return'';const h=`<h2 class="mu-h2">${title}</h2>${sub?`<div class="mu-sub">${sub}</div>`:''}<div class="tl">${arr.map((t,i)=>trow(t,off+i)).join('')}</div>`;off+=arr.length;return h};
-  let html=chips+list('Songs on Audius',aT,'Full length')+list('Songs on NetEase',nT,'Full length for most songs')+list('Songs on Deezer',dT,'30-second previews')
-    +list('Songs on YouTube Music',yS,'Plays in the YouTube player')+more('songs')+list('Music videos on YouTube Music',yV)+more('videos')
-    +sec('Artists',aU.map(a=>card('artist','au',a)).join('')+dA.map(a=>card('artist','dz',a)).join('')+yCards('artist','artists'))
-    +sec('Albums',dB.map(a=>card('album','dz',a)).join('')+yCards('album','albums'))+sec('Playlists',aP.map(p=>card('playlist','au',p)).join('')+dP.map(p=>card('playlist','dz',p)).join('')+yCards('playlist','playlists'));
+  const songs=oneList([yS,nT,aT],yV,dT);
+  MU.rows=songs;
+  const cards=(kind,src,arr,label)=>arr.map(x=>card(kind,src,label?Object.assign({},x,{sub:label+' · '+x.sub}):x)).join('');
+  const top=cards('artist','yt',part('artists'))+cards('artist','dz',dA)+cards('artist','au',aU)
+    +cards('album','yt',part('albums'),'Album')+cards('album','dz',dB,'Album')
+    +cards('playlist','yt',part('playlists'),'Playlist')+cards('playlist','au',aP,'Playlist')+cards('playlist','dz',dP,'Playlist');
+  let html=chips+(top?rowOf(top):'')+(songs.length?`<div class="tl">${songs.map((t,i)=>trow(t,i)).join('')}</div>`:'');
+  if((Y&&Y.songs&&Y.songs.more)||(Y&&Y.videos&&Y.videos.more))html+='<div class="mu-chips" style="padding-top:8px"><button type="button" data-more="songs">Show more songs</button></div>';
   const empty=html===chips;
   if(want('yt')&&!Y)html+='<div class="mu-sub">Searching YouTube Music…</div>';
   else if(Y&&(Y.error||(Y.failed&&Y.failed.length)))html+=`<div class="mu-sub">${Y.error?'YouTube Music did not answer.':'Some YouTube Music results could not be loaded.'} Search again in a moment.</div>`;
@@ -3386,15 +3393,17 @@ async function vSearch(v,n){
   if(!ytAsk)return;
   Y=await ytAsk;if(!live(n))return;
   let loading=false;
-  MU.more=async(k,btn)=>{
+  MU.more=async(_,btn)=>{
     if(loading)return;loading=true;btn.textContent='Loading…';
     try{
-      const got=(await ytm('search',{q,types:k,offset:(Y[k].next||0)+20}))[k];if(!live(n))return;
-      const seen=new Set(Y[k].items.map(x=>x.id));
-      Y[k]={items:Y[k].items.concat(got.items.filter(x=>!seen.has(x.id))),more:got.more,next:(Y[k].next||0)+20};
-    }catch(e){if(!live(n))return;note('Could not load more. Try again in a moment.')}
+      await Promise.all(['songs','videos'].filter(k=>Y[k]&&Y[k].more).map(async k=>{
+        const next=(Y[k].next||0)+20,got=(await ytm('search',{q,types:k,offset:next}))[k];
+        const seen=new Set(Y[k].items.map(x=>x.id));
+        Y[k]={items:Y[k].items.concat(got.items.filter(x=>!seen.has(x.id))),more:got.more,next};
+      }));
+    }catch(e){if(live(n))note('Could not load more. Try again in a moment.')}
     finally{loading=false}
-    render();
+    if(live(n))render();
   };
   render();
 }
@@ -3595,6 +3604,15 @@ function prevTrack(){
   const q=MU.q;if(!q.list.length)return;let i=q.hist.length?q.hist.pop():q.i-1;if(i<0)i=0;q.i=i;startTrack(q.list[i]);
 }
 function setVol(v){MU.vol=v;MU.cfg.vol=v;muSave();aud.volume=v/100;try{YTP.p&&YTP.p.setVolume(v)}catch(e){}}
+
+/* stop for good and put the mini player away */
+function closePlayer(){
+  ++attempt;++MU.playId;clearTimeout(stallT);clearTimeout(skipT);
+  aud.pause();aud.removeAttribute('src');aud.load();ytOff();try{YTP.p&&YTP.p.stopVideo()}catch(e){}
+  MU.st=null;MU.q={list:[],i:0,hist:[]};MU.ly=null;MU.errs=0;
+  barUpdate();rpRender();markPlaying();
+}
+$('#npX').addEventListener('click',e=>{e.stopPropagation();closePlayer()});
 
 /* ---- bottom bar + ticking ---- */
 function npUpdate(){
@@ -3827,7 +3845,7 @@ $$('[data-soon]').forEach(b=>b.addEventListener('click',()=>toast(`${b.dataset.s
 
 /* ---- browser: pages load through the proxy server, shown inside Zynthra ---- */
 const PROXY='https://zynthra-scram2.onrender.com';
-const SEARCH={duckduckgo:'https://duckduckgo.com/?q=',ddgnoai:'https://noai.duckduckgo.com/?q=',ecosia:'https://www.ecosia.org/search?q=',brave:'https://search.brave.com/search?q=',google:'https://www.google.com/search?q=',startpage:'https://www.startpage.com/sp/search?query='};
+const SEARCH={ecosia:'https://www.ecosia.org/search?q=',google:'https://www.google.com/search?q=',startpage:'https://www.startpage.com/sp/search?query='};
 const BW={ready:false,url:'',queued:false,t:0};
 const bwFrame=$('#bwFrame'),bwUrl=$('#bwUrl');
 function toAddress(v){
@@ -4217,7 +4235,7 @@ function findWall(){const q=$('#wpFind').value.trim().toLowerCase();$$('#wpGrid 
 $('#wpFind').addEventListener('input',findWall);
 $('#cloakChips').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;prefs.cloak=b.dataset.cl;save();applyCloak();syncUI();if(prefs.cloak==='custom')$('#customTitle').focus()});
 $('#fxGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;prefs.fx=b.dataset.fx;prefs.wp='none';save();applyWall();syncUI()});
-$$('.tg[data-t]').forEach(b=>b.addEventListener('click',()=>{prefs[b.dataset.t]=!prefs[b.dataset.t];save();syncSettings();paintOutline();if(b.dataset.t==='loader'&&prefs.loader)showBoot()}));
+$$('.tg[data-t]').forEach(b=>b.addEventListener('click',()=>{prefs[b.dataset.t]=!prefs[b.dataset.t];save();syncSettings();paintOutline()}));
 
 $('#logoReset').addEventListener('click',()=>logoWheel.reset());
 $('#fsBtn').addEventListener('click',()=>{
