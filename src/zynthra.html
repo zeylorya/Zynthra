@@ -4275,9 +4275,10 @@ setInterval(()=>{if(!ai.classList.contains('open')||aiIn.value||calm.matches)ret
    your watch history and saved videos stay in this browser. */
 const YT=(()=>{
   const root=$('#vYt'),main=$('#ytMain'),q=$('#ytQ'),chips=$('#ytChips');
-  const KEY='zynthra.yt';
+  const KEY='zynthra.yt',YT_DEFAULT='https://zynthra-video.onrender.com';
   let S={url:'',hist:[],saved:[],vol:1,rate:1,auto:true,wide:false};
   try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+  if(!S.url)S.url=YT_DEFAULT;
   const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
   const CHIPS=['All','Gaming','Music','Minecraft','Comedy','Tech','Live concerts','Chill'];
   let seq=0,started=false,cur=null,player=null,video=null,box=null,dashLoad=null,idleT=0,keyH=null;
@@ -4308,7 +4309,7 @@ const YT=(()=>{
 
   function setup(){
     stop();chips.hidden=true;
-    main.innerHTML=`<form class="yt-setup" id="ytSetup"><b>Video server address</b><p>The address of your tglsc-yt-api server, for example http://localhost:5010</p><input type="url" id="ytUrl" value="${esc(S.url)}" placeholder="https://your-video-server.onrender.com" required><button class="yt-b on">Save</button></form>`;
+    main.innerHTML=`<form class="yt-setup" id="ytSetup"><b>Video server address</b><p>The address of your tglsc-yt-api server, for example http://localhost:5010</p><input type="url" id="ytUrl" value="${esc(S.url)}" placeholder="${YT_DEFAULT}" required><button class="yt-b on">Save</button></form>`;
     $('#ytSetup').addEventListener('submit',e=>{e.preventDefault();let u;try{u=new URL($('#ytUrl').value.trim())}catch(x){return}
       if(!/^https?:$/.test(u.protocol))return;S.url=u.origin;keep();dashLoad=null;home()});
   }
