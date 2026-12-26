@@ -125,7 +125,9 @@ def serve(path, query):
         return 502, {"error": "TikTok list service said: %s" % e}
     except Exception as e:
         print("tiktok error", type(e).__name__, e)
-        return 502, {"error": "the TikTok list service did not answer"}
+        # show the cause on the page, so it can be fixed without digging through server logs
+        why = "HTTP %s" % e.code if hasattr(e, "code") else type(getattr(e, "reason", e)).__name__
+        return 502, {"error": "the TikTok list service did not answer (%s)" % why}
 
 
 class _Checked(urllib.request.HTTPRedirectHandler):
