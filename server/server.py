@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zynthra server: AI relay, lyrics and the Haven chat. Standard library only.
+"""Zynthra server: AI relay, lyrics, the Haven chat and TikTok. Standard library only.
 
 Locally:   python server.py   (listens on http://127.0.0.1:8787)
 On Render: see ../render.yaml
@@ -26,6 +26,7 @@ from urllib.parse import urlparse
 
 import chat
 import music
+import tiktok
 
 UPSTREAMS = {
     "crax": os.environ.get("UP_CRAX", "https://gpt.crax.lol").rstrip("/"),
@@ -65,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "ZynthraServer"
 
     def log_message(self, fmt, *args):
-        print("%s  %s" % (self.command, self.path))
+        print("%s  %s" % (self.command, self.path[:120]))
 
     def _origin_ok(self):
         """True when there is no Origin header, it is this server itself, or it is on the allow list."""
@@ -128,6 +129,16 @@ class Handler(BaseHTTPRequestHandler):
             if too_many("lyrics:" + self._ip()):
                 return self._send(429, b'{"error":"too many requests"}', "application/json")
             status, data = music.serve(self.path.partition("?")[2])
+            return self._send(status, json.dumps(data).encode(), "application/json")
+        if path.startswith("/tt/"):
+            if not self._origin_ok():
+                return self._send(403, b"origin not allowed")
+            query = self.path.partition("?")[2]
+            if path == "/tt/media":
+                return tiktok.media(self, query)
+            if too_many("tiktok:" + self._ip()):
+                return self._send(429, b'{"error":"too many requests, wait a minute"}', "application/json")
+            status, data = tiktok.serve(path, query)
             return self._send(status, json.dumps(data).encode(), "application/json")
         m = ROUTE.match(path)
         if m:
