@@ -4399,7 +4399,8 @@ const GM=(()=>{
     close();playing=address(g.u);
     recent=[g.u,...recent.filter(u=>u!==g.u)].slice(0,30);try{localStorage.setItem(KEY,JSON.stringify(recent))}catch(e){}
     $('#gmName').textContent=g.t;note.textContent='Starting the proxy…';
-    stage.innerHTML=`<iframe src="${PROXY}/?embed=1" title="${esc(g.t)}" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe>`;
+    /* no allow-popups and no allow-top-navigation: a game cannot open tabs or send the site somewhere else */
+    stage.innerHTML=`<iframe sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-modals allow-orientation-lock" src="${PROXY}/?embed=1" title="${esc(g.t)}" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe>`;
     timer=setTimeout(()=>{note.textContent='The proxy has not answered. It may still be waking up.'},60000);
     showView('play');dispatchEvent(new Event('zyn-video'));
   }

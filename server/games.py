@@ -30,6 +30,17 @@ def with_base(page, url):
     return page[:at] + tag + page[at:]
 
 
+def without_ads(page):
+    """The bestsabplayerox games carry the same two ad side panels and an obfuscated script that fills them."""
+    at = page.find(b'id="sidebarad1">')
+    if at < 0:
+        return page
+    def keep(m):
+        return b"" if m.start() > at and len(re.findall(rb"_0x[0-9a-f]{4}", m[0])) > 20 else m[0]
+    page = re.sub(rb"<script[^>]*>.*?</script>", keep, page, flags=re.S | re.I)
+    return page + b"<style>#sidebarad1,#sidebarad2{display:none!important}</style>"
+
+
 def serve(query):
     """(status, body, content type) for /game?u=..."""
     url = dict(urllib.parse.parse_qsl(query)).get("u", "")
@@ -44,4 +55,4 @@ def serve(query):
         return 502, b"could not load that game", "text/plain"
     if len(page) > LIMIT:
         return 502, b"that game is too big", "text/plain"
-    return 200, with_base(page, url), "text/html; charset=utf-8"
+    return 200, with_base(without_ads(page), url), "text/html; charset=utf-8"
