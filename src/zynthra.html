@@ -1234,7 +1234,8 @@ html.frost body:not(.wp-none) .dr{background:rgba(0,0,0,.2)}
 body:not(.wp-none) :is(#vApps,#vGames) h2,body:not(.wp-none) :is(#vApps,#vGames) h1{text-shadow:0 1px 8px rgba(0,0,0,.9)}
 body:not(.wp-none) .side{background:rgba(8,8,10,.72)}
 /* ================= YouTube player ================= */
-#vYt{position:fixed;top:0;right:0;bottom:0;left:var(--sbw);width:auto;max-width:none;margin:0;z-index:2;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 40px}
+.yt-via{position:absolute;top:8px;right:8px;display:flex;gap:8px;align-items:center;color:#fff;font-size:.75rem;z-index:3}.yt-via i{font-style:normal;text-shadow:0 1px 4px #000}.yt-via .yt-b{background:rgba(0,0,0,.7);color:#fff;font-size:.72rem}
+#vYt{potion:fixed;top:0;right:0;bottom:0;left:var(--sbw);width:auto;max-width:none;margin:0;z-index:2;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 40px}
 body.rail-off #vYt{left:0}
 html.frost body:not(.wp-none) #vYt{background:rgba(8,8,10,.4);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
 body:not(.wp-none) #vYt{text-shadow:0 1px 6px rgba(0,0,0,.85)}
@@ -4507,13 +4508,25 @@ const YT=(()=>{
   /* The server could not get the video: offer YouTube's own player, which plays over the viewer's connection */
   const failed=t=>{const l=box&&$('.yt-load',box);if(!l)return;l.classList.add('fail');
     l.innerHTML=`<span>${esc(t)}</span><button type="button" class="yt-b on" data-act="embed">Play with YouTube's player</button>`};
-  function embed(){
+  const embedUrl=id=>`https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1`;
+  /* YouTube's player is loaded inside the Zynthra proxy; "direct" skips the proxy if it will not play there */
+  function embed(direct){
     const id=cur.id;destroy();video=null;
     if(keyH){removeEventListener('keydown',keyH);keyH=null}
     dispatchEvent(new Event('zyn-video'));
     box.classList.remove('idle');clearTimeout(idleT);
-    box.innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1" title="YouTube player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const allow='allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen';
+    box.innerHTML=direct
+      ?`<iframe src="${embedUrl(id)}" title="YouTube player" ${allow} referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+      :`<iframe src="${PROXY}/?embed=1" data-proxy="${esc(id)}" title="YouTube player through the proxy" ${allow}></iframe><span class="yt-via"><i>Starting the proxy…</i><button type="button" class="yt-b" data-act="direct">Play without proxy</button></span>`;
   }
+  addEventListener('message',e=>{
+    const f=box&&$('iframe[data-proxy]',box),m=e.data;
+    if(!f||e.origin!==PROXY||e.source!==f.contentWindow||!m||m.zyn!==1)return;
+    const note=$('.yt-via i',box);
+    if(m.type==='ready'){note.textContent='';f.contentWindow.postMessage({zyn:1,type:'go',url:embedUrl(f.dataset.proxy),engine:prefs.engine},PROXY)}
+    else if(m.type==='error')note.textContent='The proxy could not run here.';
+  });
   /* an embedded player cannot be paused from here, so it is closed */
   const closeEmbed=()=>{if(box&&$('iframe',box))box.innerHTML='<div class="yt-load fail"><button type="button" class="yt-b on" data-act="embed">Play again</button></div>'};
 
@@ -4663,6 +4676,7 @@ const YT=(()=>{
     if(k==='retry')again();
     else if(k==='setup')setup();
     else if(k==='embed'){if(cur)embed()}
+    else if(k==='direct'){if(cur)embed(true)}
     else if(k==='com')comments(a.dataset.sort);
     else if(k==='desc'){const d=$('.yt-desc',main);a.textContent=d.classList.toggle('open')?'Show less':'Show more'}
     else if(k==='copy')navigator.clipboard?.writeText('https://youtu.be/'+cur.id).then(()=>toast('Link copied'),()=>toast('Could not copy'));
