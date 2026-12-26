@@ -9,7 +9,8 @@ import urllib.parse
 import urllib.request
 
 ALLOWED = ("https://cdn.jsdelivr.net/gh/bestsabplayerox/html@",
-           "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/")
+           "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/",
+           "https://cdn.jsdelivr.net/gh/gn-math/html@")
 LIMIT = 30 * 1024 * 1024
 
 
@@ -41,6 +42,16 @@ def without_ads(page):
     return page + b"<style>#sidebarad1,#sidebarad2{display:none!important}</style>"
 
 
+def without_loader(page):
+    """The gn-math games start with an obfuscated ad loader in <script data-r> tags, and a few add AdSense."""
+    def keep(m):
+        tag, body = m[1], m[2]
+        loader = b"data-r=" in tag and (len(re.findall(rb"_0x[0-9a-f]{4}", body)) > 20
+                                        or re.match(rb'\s*window\["x[0-9a-f]+"\]\("', body))
+        return b"" if loader or b"pagead2.googlesyndication.com" in tag else m[0]
+    return re.sub(rb"<script\b([^>]*)>(.*?)</script>", keep, page, flags=re.S | re.I)
+
+
 def serve(query):
     """(status, body, content type) for /game?u=..."""
     url = dict(urllib.parse.parse_qsl(query)).get("u", "")
@@ -55,4 +66,5 @@ def serve(query):
         return 502, b"could not load that game", "text/plain"
     if len(page) > LIMIT:
         return 502, b"that game is too big", "text/plain"
-    return 200, with_base(without_ads(page), url), "text/html; charset=utf-8"
+    page = without_loader(page) if "/gh/gn-math/" in url else without_ads(page)
+    return 200, with_base(page, url), "text/html; charset=utf-8"
