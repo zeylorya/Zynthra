@@ -1206,6 +1206,11 @@ html.frost body:not(.wp-none) :is(.hv-side,.hv-main,.hv-online){background:rgba(
 .tp-bar{height:12px;background:#35363a;border-radius:0 0 var(--rb) var(--rb)}
 #cloakFind,#wpFind{width:100%;margin-bottom:10px;padding:9px 12px;border-radius:var(--rb);border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit}
 .tintg{display:none}
+.sb-sc .tintg{width:20px;height:20px}#sbPresets img,#sbPresets .tintg{width:16px;height:16px;fill:currentColor}
+body.tint .sb-sc button{color:var(--logo)}
+body.tint :is(.sb-sc button,#sbPresets .chip,#sbChips .chip) .tintg{display:block;fill:currentColor;stroke:none}
+body.tint :is(.sb-sc button,#sbPresets .chip,#sbChips .chip):has(.tintg) :is(img,b){display:none}
+body.tint :is(.sb-sc,#sbPresets,#sbChips,.dot-b) img{filter:url(#zynTint)}
 .dot-b .tintg{width:17px;height:17px;fill:currentColor;stroke:none}
 body.tint .dot-b .tintg{display:block}
 body.tint .dot-b:has(.tintg) :is(img,b){display:none}
@@ -1376,7 +1381,7 @@ body.sb-short .side .sb-nav{flex:1 1 0;min-height:120px;overflow-y:auto;scrollba
             <div class="row" style="margin-top:10px"><button class="btn" id="iconPick">Icon from file…</button><button class="btn ghost" id="iconClear" hidden>Remove icon</button></div>
             <input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,.ico" hidden>
             <p class="hint">Pick the site's logo image (png, jpg, svg, webp or ico). It is shrunk to 64 px and stays on this device.</p>
-          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Sidebar</h3><p class="sub">Shows on wide screens: a computer, or a phone turned sideways.</p><div class="line"><div><b>Show names (expanded)</b></div><button type="button" class="tg" role="switch" data-t="sbWide" aria-label="Expanded sidebar"></button></div><div class="line" style="margin-top:12px"><div><b>Shortcuts at the top</b></div><button type="button" class="tg" role="switch" data-t="sbShort" aria-label="Sidebar shortcuts"></button></div><div class="chips" id="sbChips" style="margin-top:12px"></div><form class="sb-add" id="sbAdd" autocomplete="off"><input id="sbUrl" type="text" placeholder="Add a site, like reddit.com" aria-label="Add a sidebar shortcut" autocapitalize="off"><button type="submit" class="chip">Add</button></form></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
+          </div><div class="tabprev"><p>Preview</p><div class="tp-strip"><div class="tp-tab"><img id="tpIcon" alt=""><span id="tpTitle"></span><i aria-hidden="true">×</i></div><b aria-hidden="true">+</b></div><div class="tp-bar" aria-hidden="true"></div></div></div><div class="card"><h3>Sidebar</h3><p class="sub">Shows on wide screens: a computer, or a phone turned sideways.</p><div class="line"><div><b>Show names (expanded)</b></div><button type="button" class="tg" role="switch" data-t="sbWide" aria-label="Expanded sidebar"></button></div><div class="line" style="margin-top:12px"><div><b>Shortcuts at the top</b></div><button type="button" class="tg" role="switch" data-t="sbShort" aria-label="Sidebar shortcuts"></button></div><div class="chips" id="sbPresets" style="margin-top:12px"></div><div class="chips" id="sbChips" style="margin-top:8px"></div><form class="sb-add" id="sbAdd" autocomplete="off"><input id="sbUrl" type="text" placeholder="Add a site, like reddit.com" aria-label="Add a sidebar shortcut" autocapitalize="off"><button type="submit" class="chip">Add</button></form></div><div class="card"><h3>Background</h3><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
             <canvas id="ringL" width="480" height="480" aria-hidden="true"></canvas>
             <div class="sv" id="svL"><i id="svKL" tabindex="0" role="slider" aria-label="Saturation and brightness. Use the arrow keys."></i></div>
             <i id="hueKL" tabindex="0" role="slider" aria-label="Hue. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="360"></i>
@@ -1630,7 +1635,8 @@ const moon=()=>`<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d
 const moonIcon=c=>svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0d0d14"/><path transform="translate(3.6 3.6) scale(.7)" d="${MOON_D}" fill="${c}"/>${tabHalo()}</svg>`);
 
 /* ================= preferences ================= */
-const DEF={seek:'google',engine:'scramjet',wp:'none',fx:'none',corners:'circle',panic:'`',panicUrl:'about:blank',warnClose:false,coverLaunch:false,logoOutline:false,logo:'#ffffff',halo:'#ffd86b',tint:false,wdim:35,wblur:0,acc:'#ffffff',font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',sbWide:false,sbShort:false,sbLinks:['https://youtube.com/','https://discord.com/','https://google.com/','https://tiktok.com/','https://twitch.tv/'],v:0,zv:0};
+const SC_MAX=12;
+const DEF={seek:'google',engine:'scramjet',wp:'none',fx:'none',corners:'circle',panic:'`',panicUrl:'about:blank',warnClose:false,coverLaunch:false,logoOutline:false,logo:'#ffffff',halo:'#ffd86b',tint:false,wdim:35,wblur:0,acc:'#ffffff',font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',sbWide:false,sbShort:false,sbV:0,sbLinks:['https://youtube.com/','https://discord.com/','https://search.zynthra/','https://tiktok.com/','https://twitch.tv/','https://x.com/'],v:0,zv:0};
 let prefs={...DEF};
 try{const raw=localStorage.getItem('raccoon.prefs');if(raw){const o=JSON.parse(raw);prefs={...DEF,...o};if(o&&o.color==='custom'&&!o.acc&&/^#[0-9a-f]{6}$/i.test(o.c1))prefs.acc=o.c1}}catch(e){}
 (function sanitize(){
@@ -1643,7 +1649,11 @@ try{const raw=localStorage.getItem('raccoon.prefs');if(raw){const o=JSON.parse(r
   if(!['boxed','pill','circle'].includes(prefs.corners))prefs.corners='circle';
   if(typeof prefs.wp!=='string')prefs.wp='moon';
   if(typeof prefs.cloakTitle!=='string')prefs.cloakTitle='';
-  prefs.sbLinks=(Array.isArray(prefs.sbLinks)?prefs.sbLinks:DEF.sbLinks).filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u)).slice(0,9);
+  prefs.sbLinks=(Array.isArray(prefs.sbLinks)?prefs.sbLinks:DEF.sbLinks).filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u)).slice(0,SC_MAX);
+  if(!prefs.sbV){prefs.sbV=1;
+    prefs.sbLinks=prefs.sbLinks.map(u=>/^https?:\/\/(www\.)?google\.com\/?$/i.test(u)?'https://search.zynthra/':u);
+    if(prefs.sbLinks.length<SC_MAX&&!prefs.sbLinks.some(u=>/^https?:\/\/(www\.)?(x|twitter)\.com\/?$/i.test(u)))prefs.sbLinks=[...prefs.sbLinks,'https://x.com/'];
+  }
 })();
 let saveT=0;
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('raccoon.prefs',JSON.stringify(prefs))}catch(e){}},120)};
@@ -3862,6 +3872,23 @@ function toAddress(v){
 }
 const bwSay=text=>{$('#bwText').textContent=text;$('#bwMsg').hidden=!text};
 const bwSend=m=>{if(BW.ready)bwFrame.contentWindow.postMessage({zyn:1,...m},PROXY)};
+/* Sites Zynthra has its own version of. The "search" one follows the chosen search engine. */
+const SEEK_SITE={google:['Google','google.com'],ecosia:['Ecosia','ecosia.org'],startpage:['Startpage','startpage.com']};
+const seekSite=()=>SEEK_SITE[prefs.seek]||SEEK_SITE.google;
+const PRESETS=[['youtube','YouTube','https://youtube.com/',['youtube.com','youtu.be']],['discord','Discord','https://discord.com/',['discord.com']],['search','Search','https://search.zynthra/',['search.zynthra','google.com']],['tiktok','TikTok','https://tiktok.com/',['tiktok.com']],['twitch','Twitch','https://twitch.tv/',['twitch.tv']],['x','X','https://x.com/',['x.com','twitter.com']]];
+/* a preset matches its front page only, so links deeper into a site stay what they are */
+function presetOf(url){
+  try{const u=new URL(url),h=u.hostname.replace(/^(www|m)\./,'');
+    return u.pathname==='/'&&!u.search&&!u.hash?PRESETS.find(p=>p[3].includes(h)):undefined}catch(e){}
+}
+function openSite(url){
+  let h='';try{h=new URL(url).hostname.replace(/^(www|m)\./,'')}catch(e){}
+  if(modal.classList.contains('open'))closeM();closeOverlays();
+  if(h==='discord.com'||h==='ptb.discord.com'||h==='canary.discord.com'){HV.open();return}
+  if(h==='youtube.com'||h==='youtu.be'){if(window.__zynYT.open(url))return;if(presetOf(url)){showView('yt');return}}
+  if(h==='search.zynthra')url='https://www.'+seekSite()[1]+'/';
+  bwOpen(url);
+}
 function bwOpen(url){
   BW.url=url;bwUrl.value=url;showView('web');
   if(BW.ready){bwSay('');bwSend({type:'go',url,engine:prefs.engine});return}
@@ -3880,9 +3907,9 @@ addEventListener('message',e=>{
 });
 for(const[form,input]of[['#searchForm','#q'],['#bwForm','#bwUrl']])$(form).addEventListener('submit',e=>{
   e.preventDefault();const box=$(input),v=box.value.trim();if(!v){box.focus();return}
-  box.blur();bwOpen(toAddress(v));if(input==='#q')box.value='';
+  box.blur();openSite(toAddress(v));if(input==='#q')box.value='';
 });
-$('#myLinks').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();if(a.dataset.d==='youtube.com')showView('yt');else bwOpen(a.href)}});
+$('#myLinks').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();openSite(a.href)}});
 $('#bwBack').disabled=$('#bwFwd').disabled=true;
 $('#bwBack').addEventListener('click',()=>bwSend({type:'back'}));
 $('#bwFwd').addEventListener('click',()=>bwSend({type:'forward'}));
@@ -3890,7 +3917,7 @@ $('#bwReload').addEventListener('click',()=>BW.ready?bwSend({type:'refresh'}):BW
 $('#bwHome').addEventListener('click',()=>showView('home'));
 $('#bwTab').addEventListener('click',()=>open(PROXY+'/#go='+encodeURIComponent(BW.url)+'&engine='+prefs.engine,'_blank','noopener'));
 const bwPick=()=>{$$('#searchSeg .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.se===(SEARCH[prefs.seek]?prefs.seek:'google')));$$('#engineSeg .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.pe===prefs.engine))};
-$('#searchSeg').addEventListener('click',e=>{const b=e.target.closest('[data-se]');if(!b)return;prefs.seek=b.dataset.se;save();bwPick()});
+$('#searchSeg').addEventListener('click',e=>{const b=e.target.closest('[data-se]');if(!b)return;prefs.seek=b.dataset.se;save();bwPick();drawRail()});
 $('#engineSeg').addEventListener('click',e=>{const b=e.target.closest('[data-pe]');if(!b)return;prefs.engine=b.dataset.pe;save();bwPick()});
 
 /* ================= sidebar ================= */
@@ -4135,7 +4162,7 @@ const HV=(()=>{
   return{open(){el.classList.add('open');if(ready()&&!ws){retry=0;connect()}paint()},paint};
 })();
 $('#sbNav [data-nav="hv"]').addEventListener('click',()=>HV.open());
-document.addEventListener('click',e=>{if(!e.target.closest('a[data-d="discord.com"],a.app[href="https://discord.com"]'))return;e.preventDefault();HV.open()});
+document.addEventListener('click',e=>{if(!e.target.closest('a.app[href="https://discord.com"]'))return;e.preventDefault();HV.open()});
 /* mini player */
 $('#np').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(b){$('#'+b.dataset.np).click();return}$('#tileMu').click()});
 syncNav();
@@ -4165,7 +4192,7 @@ function behindLum(){
 }
 const ring=(r,c)=>Array.from({length:32},(_,i)=>`${(Math.cos(i*Math.PI/16)*r).toFixed(2)}px ${(Math.sin(i*Math.PI/16)*r).toFixed(2)}px 0 ${c}`).join();
 function paintOutline(){
-  const m=$('#wm'),root=document.documentElement.style;root.setProperty('--halo',haloColor());root.setProperty('--logo',/^#[0-9a-f]{6}$/i.test(prefs.logo)?prefs.logo:'#ffffff');
+  const m=$('#wm'),root=document.documentElement.style;root.setProperty('--halo',haloColor());root.setProperty('--logo',/^#[0-9a-f]{6}$/i.test(prefs.logo)?prefs.logo:'#ffffff');paintTint(/^#[0-9a-f]{6}$/i.test(prefs.logo)?prefs.logo:'#ffffff');
   document.body.classList.toggle('tint',!!prefs.tint);
   if(!prefs.logoOutline){m.style.textShadow='';root.removeProperty('--hat-ol');return}
   let l=null;try{l=behindLum()}catch(e){l=0}if(l===null)return;
@@ -4293,34 +4320,54 @@ const saveLinks=()=>{try{localStorage.setItem('zynthra.links',JSON.stringify(lin
 const DOM_ART={'youtube.com':'youtube','tiktok.com':'tiktok','discord.com':'discord','twitch.tv':'twitch'};
 const DOTG={"youtube.com":"<svg class=\"tintg\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z\"/></svg>","tiktok.com":"<svg class=\"tintg\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07\"/></svg>","discord.com":"<svg class=\"tintg\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M20.317 4.37a19.8 19.8 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.3 18.3 0 0 0-5.487 0a13 13 0 0 0-.617-1.25a.08.08 0 0 0-.079-.037A19.7 19.7 0 0 0 3.677 4.37a.1.1 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.08.08 0 0 0 .084-.028a14 14 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13 13 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10 10 0 0 0 .372-.292a.07.07 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.07.07 0 0 1 .078.01q.181.149.373.292a.077.077 0 0 1-.006.127a12.3 12.3 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.08.08 0 0 0 .084.028a19.8 19.8 0 0 0 6.002-3.03a.08.08 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03M8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418m7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418\"/></svg>","twitch.tv":"<svg class=\"tintg\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z\"/></svg>"};
 const favA=d=>`<a class="dot-b" href="https://${esc(d)}" target="_blank" rel="noopener noreferrer" title="${esc(d)}" data-d="${esc(d)}"><img src="${DOM_ART[d]?svgUrl(ART[DOM_ART[d]]):`https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=64`}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><b>${esc(d[0].toUpperCase())}</b>${DOTG[d]||''}</a>`;
-function drawLinks(){$('#myLinks').innerHTML=['youtube.com','tiktok.com','discord.com','twitch.tv'].map(favA).join('')}
+function drawLinks(){$('#myLinks').innerHTML=['youtube.com','tiktok.com','discord.com','twitch.tv','x.com'].map(favA).join('')}
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.open).click()));
 $$('[data-view-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.viewGo)));
 $('#gmChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#gmChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
 
+/* "Color icons and text too": an SVG filter redraws any site's icon in shades of the chosen colour */
+function paintTint(c){
+  let m=$('#zynTint feColorMatrix');
+  if(!m){document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="zynTint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter></svg>');m=$('#zynTint feColorMatrix')}
+  m.setAttribute('values',hex(c).map(v=>[.2126,.7152,.0722].map(l=>(v/255*.55*l).toFixed(4)).join(' ')+' 0 '+(v/255*.45).toFixed(4)).join(' ')+' 0 0 0 1 0');
+}
+
 /* sidebar: expand or minimize, and the shortcut tiles at the top */
 const scHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
-const scIcon=u=>{const d=scHost(u);return`<img src="${DOM_ART[d]?svgUrl(ART[DOM_ART[d]]):`https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=64`}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`};
+const favImg=d=>`<img src="${DOM_ART[d]?svgUrl(ART[DOM_ART[d]]):`https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=64`}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`;
+function scInfo(u){
+  const p=presetOf(u),id=p&&p[0],d=id==='search'?seekSite()[1]:p?p[3][0]:scHost(u);
+  return{d,name:id==='search'?seekSite()[0]:p?p[1]:d};
+}
+const scIcon=u=>{const d=scInfo(u).d;return favImg(d)+(DOTG[d]||'')};
 function drawRail(){
   const wide=!!prefs.sbWide,on=!!prefs.sbShort,box=$('#sbShortcuts'),b=$('#sbWideBtn');
   document.body.classList.toggle('sb-wide',wide);document.body.classList.toggle('sb-short',on);
   b.title=wide?'Minimize sidebar':'Expand sidebar';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',wide);
   box.hidden=!on;
-  box.innerHTML=on?prefs.sbLinks.map((u,i)=>`<button type="button" data-i="${i}" title="${esc(scHost(u))}" aria-label="${esc(scHost(u))}"><b>${esc(scHost(u)[0]||'?').toUpperCase()}</b>${scIcon(u)}</button>`).join('')+(prefs.sbLinks.length<9?'<button type="button" data-add title="Add shortcut" aria-label="Add shortcut">+</button>':''):'';
-  $('#sbChips').innerHTML=prefs.sbLinks.map((u,i)=>`<button type="button" class="chip" data-rm="${i}" aria-label="Remove ${esc(scHost(u))}">${scIcon(u)}${esc(scHost(u))} ×</button>`).join('');
+  box.innerHTML=on?prefs.sbLinks.map((u,i)=>{const n=esc(scInfo(u).name);return`<button type="button" data-i="${i}" title="${n}" aria-label="${n}"><b>${esc(scInfo(u).name[0]||'?').toUpperCase()}</b>${scIcon(u)}</button>`}).join('')+(prefs.sbLinks.length<SC_MAX?'<button type="button" data-add title="Add shortcut" aria-label="Add shortcut">+</button>':''):'';
+  $('#sbPresets').innerHTML=PRESETS.map(p=>`<button type="button" class="chip" data-preset="${p[0]}" aria-pressed="${prefs.sbLinks.some(u=>presetOf(u)===p)}">${scIcon(p[2])}${esc(scInfo(p[2]).name)}</button>`).join('');
+  $('#sbChips').innerHTML=prefs.sbLinks.map((u,i)=>presetOf(u)?'':`<button type="button" class="chip" data-rm="${i}" aria-label="Remove ${esc(scHost(u))}">${scIcon(u)}${esc(scHost(u))} ×</button>`).join('');
 }
 $('#sbWideBtn').addEventListener('click',()=>{prefs.sbWide=!prefs.sbWide;save();syncSettings()});
 $('#sbShortcuts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-add')){openM(b);$('#tab-look').click();setTimeout(()=>{$('#sbUrl').scrollIntoView({block:'center'});$('#sbUrl').focus()},60);return}
   const u=prefs.sbLinks[+b.dataset.i];if(!u)return;
-  if(modal.classList.contains('open'))closeM();closeOverlays();
-  if(scHost(u)==='youtube.com'&&new URL(u).pathname==='/')showView('yt');else bwOpen(u)});
+  openSite(u)});
+function addShortcut(url){
+  if(prefs.sbLinks.length>=SC_MAX){toast('Twelve shortcuts is the most');return false}
+  prefs.sbLinks=[...prefs.sbLinks,url];prefs.sbShort=true;save();syncSettings();return true;
+}
+$('#sbPresets').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;
+  const p=PRESETS.find(x=>x[0]===b.dataset.preset),rest=prefs.sbLinks.filter(u=>presetOf(u)!==p);
+  if(rest.length<prefs.sbLinks.length){prefs.sbLinks=rest;save();drawRail()}else addShortcut(p[2])});
 $('#sbChips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;prefs.sbLinks=prefs.sbLinks.filter((u,i)=>i!==+b.dataset.rm);save();drawRail()});
 $('#sbAdd').addEventListener('submit',e=>{e.preventDefault();let v=$('#sbUrl').value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v='https://'+v;
   let u;try{u=new URL(v)}catch(x){toast('That is not a web address');return}
   if(!u.hostname.includes('.')){toast('That is not a web address');return}
-  if(prefs.sbLinks.length>=9){toast('Nine shortcuts is the most');return}
-  prefs.sbLinks=[...prefs.sbLinks,u.href];prefs.sbShort=true;$('#sbUrl').value='';save();syncSettings()});
+  const p=presetOf(u.href),link=p?p[2]:u.href;
+  if(prefs.sbLinks.some(x=>p?presetOf(x)===p:x===link)){toast((p?scInfo(link).name:'That site')+' is already there');$('#sbUrl').value='';return}
+  if(addShortcut(link))$('#sbUrl').value=''});
 
 /* sidebar hide */
 const setRail=off=>{document.body.classList.toggle('rail-off',off);$('#railT').setAttribute('aria-expanded',!off);try{localStorage.setItem('raccoon.sb',off?'1':'')}catch(e){}};
@@ -4591,7 +4638,7 @@ const YT=(()=>{
   });
   addEventListener('zyn-music',()=>{video&&video.pause();closeEmbed()});
 
-  return{view(v){
+  return{open(url){const id=idFrom(url);if(!id)return false;started=true;showView('yt');watch(id);return true},view(v){
     if(v==='yt'){if(!started){started=true;home()}}
     else{video&&video.pause();closeEmbed()}
   }};
