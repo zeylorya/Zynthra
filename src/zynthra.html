@@ -1365,6 +1365,8 @@ body.rail-off #vTt{left:0}
 .tt-s.broken .tt-info p::after{content:" (this video would not play)"}
 #ttNote{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:20px}
 #ttNote[hidden]{display:none}
+#ttNote{inset:auto 12px;top:40%;margin:0 auto;max-width:420px;background:rgba(0,0,0,.75);border-radius:var(--rb)}
+.tt-top .chip,#ttQ{background-color:rgba(0,0,0,.7)}.tt-top .chip[aria-pressed="true"]{background:var(--a1);color:#000}
 body.tint #vTt{--ink:var(--logo);--ink-2:var(--logo);--ink-3:var(--logo);color:var(--logo)}
 body.tint .tt-rail button:not([aria-pressed="true"]),body.tint .tt-info b{color:var(--logo)}
 @media (max-width:760px){#vTt{left:0;bottom:calc(var(--sbb) + env(safe-area-inset-bottom,0px));padding:6px}.tt-box{max-width:none}}
@@ -4692,7 +4694,29 @@ const TT=(()=>{
   const num=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n|0);
   let tab='feed',words='',cursor=0,more=true,busy=false,seq=0,list=[],seen=new Set(),current=null,started=false,retried=false;
   const say=(text,retry)=>{note.hidden=!text;note.innerHTML=text?`<p>${esc(text)}</p>${retry?'<button type="button" class="chip" data-retry>Try again</button>':''}`:''};
+  /* TikWM refuses some servers. Then this device asks it for the list itself and plays the files directly. */
+  const src=u=>/^https:/.test(u)?u:server()+u;
+  let direct=false;
+  async function ask(path){
+    const u=new URL(path,'https://x.invalid'),g=k=>u.searchParams.get(k),cur=+g('cursor')||0,at='https://www.tikwm.com';
+    const url=u.pathname==='/tt/search'?`${at}/api/feed/search?keywords=${encodeURIComponent(g('q'))}&count=12&cursor=${cur}`
+      :u.pathname==='/tt/video'?`${at}/api/?url=${encodeURIComponent(g('url'))}`:`${at}/api/feed/list?region=US&count=12&page=${cur}`;
+    const j=await(await fetch(url,{referrerPolicy:'no-referrer'})).json();
+    if(j.code!==0)throw 0;
+    const d=j.data,raw=u.pathname==='/tt/search'?d.videos:u.pathname==='/tt/video'?[d]:d;
+    const full=x=>{x=String(x||'');return x.startsWith('/')?at+x:/^https:/.test(x)?x:''};
+    const items=(raw||[]).map(v=>({id:String(v.video_id||v.id||v.aweme_id||''),author:String(v.author?.unique_id||''),avatar:full(v.author?.avatar),
+      title:String(v.title||''),sound:String(v.music_info?.title||''),likes:v.digg_count||0,shares:v.share_count||0,video:full(v.play),cover:full(v.origin_cover||v.cover)}))
+      .filter(v=>/^\d{5,25}$/.test(v.id)&&v.video);
+    return u.pathname==='/tt/search'?{items,cursor:d.cursor||0,more:!!d.hasMore}:{items,cursor:cur+1,more:u.pathname==='/tt/feed'};
+  }
   async function api(path){
+    if(direct)try{return await ask(path)}catch(e){direct=false}
+    try{return await relay(path)}catch(why){
+      try{const d=await ask(path);direct=true;return d}catch(e){throw why+' This device could not get it directly either.'}
+    }
+  }
+  async function relay(path){
     let r;try{r=await fetch(server()+path)}catch(e){throw'Could not reach the Zynthra server. A sleeping one can take a minute to wake.'}
     if(r.status===404)throw'The Zynthra server needs its TikTok update. Redeploy it on Render.';
     let d;try{d=await r.json()}catch(e){throw'The server sent something unexpected.'}
@@ -4704,10 +4728,10 @@ const TT=(()=>{
   const liked=id=>S.saved.some(x=>x.id===id);
   function slide(v){
     const s=document.createElement('article');s.className='tt-s';s.dataset.id=v.id;
-    s.innerHTML=`<div class="tt-box"><video playsinline loop preload="none"${v.cover?` poster="${esc(server()+v.cover)}"`:''}></video>
+    s.innerHTML=`<div class="tt-box"><video playsinline loop preload="none"${v.cover?` poster="${esc(src(v.cover))}"`:''}></video>
       <span class="tt-big" aria-hidden="true">${I.play}</span>
       <div class="tt-info"><b>@${esc(v.author||'tiktok')}</b><p>${esc(v.title)}</p>${v.sound?`<small>♪ ${esc(v.sound)}</small>`:''}</div>
-      <div class="tt-rail">${v.avatar?`<button type="button" data-k="user" title="More from this creator"><img src="${esc(server()+v.avatar)}" alt="Creator"></button>`:''}
+      <div class="tt-rail">${v.avatar?`<button type="button" data-k="user" title="More from this creator"><img src="${esc(src(v.avatar))}" alt="Creator" referrerpolicy="no-referrer"></button>`:''}
         <button type="button" data-k="like" aria-label="Like and save" aria-pressed="${liked(v.id)}">${I.heart}<i>${num(v.likes)}</i></button>
         <button type="button" data-k="copy" aria-label="Copy link">${I.link}<i>${num(v.shares)}</i></button>
         <button type="button" data-k="mute" aria-label="Sound on or off">${S.muted?I.off:I.on}</button></div>
@@ -4726,7 +4750,7 @@ const TT=(()=>{
     return s;
   }
   const load=(s,on)=>{const el=$('video',s),v=s._v;
-    if(on){if(!el.getAttribute('src'))el.src=server()+v.video}
+    if(on){if(!el.getAttribute('src'))el.src=src(v.video)}
     else if(el.getAttribute('src')){el.pause();el.removeAttribute('src');el.load()}};
   function play(s){
     const el=$('video',s);load(s,true);el.muted=S.muted;
