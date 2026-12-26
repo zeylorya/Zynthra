@@ -1,4 +1,4 @@
-"""Serve game pages from a few jsDelivr repos as real web pages.
+"""Serve game pages from a few GitHub repos as real web pages.
 
 jsDelivr sends .html files as plain text, so the Zynthra proxy would show their code.
 Only the repos below are allowed, so this is not an open proxy.
@@ -10,7 +10,7 @@ import urllib.request
 
 ALLOWED = ("https://cdn.jsdelivr.net/gh/bestsabplayerox/html@",
            "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/",
-           "https://cdn.jsdelivr.net/gh/gn-math/html@")
+           "https://raw.githubusercontent.com/gn-math/html/main/")
 LIMIT = 30 * 1024 * 1024
 
 
@@ -66,5 +66,5 @@ def serve(query):
         return 502, b"could not load that game", "text/plain"
     if len(page) > LIMIT:
         return 502, b"that game is too big", "text/plain"
-    page = without_loader(page) if "/gh/gn-math/" in url else without_ads(page)
+    page = without_loader(page) if "/gn-math/" in url else without_ads(page)
     return 200, with_base(page, url), "text/html; charset=utf-8"
