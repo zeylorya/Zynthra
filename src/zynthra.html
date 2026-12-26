@@ -4604,31 +4604,14 @@ const YT=(()=>{
     if(!S.url){setup();return}
     stop();const n=seq;again=()=>watch(id);chips.hidden=true;root.scrollTop=0;
     const opts=[.25,.5,.75,1,1.25,1.5,1.75,2].map(r=>`<option value="${r}">${r}x</option>`).join('');
-    main.innerHTML=`<div class="yt-watch${S.wide?' wide':''}"><div><div class="yt-p"><video playsinline crossorigin="anonymous"></video><div class="yt-load">Loading…</div>
-      <div class="yt-bar"><input type="range" class="yt-seek" id="ytSeek" min="0" max="1000" value="0" aria-label="Seek"><div class="yt-ctl">
-      <button type="button" id="ytPlay" aria-label="Play or pause">${I.play}</button><button type="button" id="ytNext" aria-label="Next video">${I.next}</button>
-      <button type="button" id="ytMute" aria-label="Mute">${I.vol}</button><input type="range" id="ytVol" min="0" max="100" aria-label="Volume"><span class="yt-time" id="ytTime">0:00</span><span class="yt-gap"></span>
-      <select id="ytCap" aria-label="Captions" hidden></select><select id="ytRate" aria-label="Speed">${opts}</select><select id="ytQual" aria-label="Quality" hidden></select>
-      <button type="button" id="ytPip" aria-label="Picture in picture" title="Picture in picture">⧉</button><button type="button" id="ytFull" aria-label="Full screen">${I.full}</button></div></div></div>
+    main.innerHTML=`<div class="yt-watch${S.wide?' wide':''}"><div><div class="yt-p"></div>
       <div id="ytInfo"></div></div><aside id="ytSide"></aside></div>`;
-    box=$('.yt-p',main);video=$('video',box);
-    const nextId=()=>$('#ytSide .yt-row',main)?.dataset.id;
+    box=$('.yt-p',main);video=null;
     const seen=known.get(id)||{id,title:'Video',thumbnail:'',creator:'',avatar:'',published:'',duration:''};
     cur=seen;
 
-    const playback=api('/videos/'+id+'/playback').then(pb=>{
-      if(n!==seq)return;
-      const qual=$('#ytQual',box),tracks=[...(pb.qualities||[])].sort((a,b)=>b.height-a.height||b.fps-a.fps),had=new Set();
-      let o='';
-      if(pb.dash&&window.MediaSource){o='<option value="auto">Auto</option>';for(const t of tracks){const label=t.height+'p'+(t.fps>30?t.fps:'');if(!t.height||had.has(label))continue;had.add(label);o+=`<option value="${esc(t.id)}">${label}</option>`}}
-      o+=pb.sources.map((s,i)=>`<option value="mp4:${i}">${esc(s.label)} MP4</option>`).join('');
-      qual.innerHTML=o;qual.hidden=!o;
-      pb.captions.forEach(c=>{const t=document.createElement('track');t.kind='subtitles';t.label=c.label;t.srclang=c.lang;t.src=abs(c.src);video.appendChild(t)});
-      const cap=$('#ytCap',box);cap.hidden=!pb.captions.length;
-      cap.innerHTML='<option value="-1">CC off</option>'+pb.captions.map((c,i)=>`<option value="${i}">${esc(c.label)}</option>`).join('');
-      wire(pb,nextId);
-      return source(pb,'auto',0);
-    }).catch(e=>{if(n===seq)failed(e.message)});
+    /* videos play in YouTube's own player, loaded through the proxy */
+    embed();
 
     try{
       const d=await api('/videos/'+id);if(n!==seq)return;
@@ -4639,12 +4622,11 @@ const YT=(()=>{
       const saved=S.saved.some(v=>v.id===id);
       $('#ytInfo',main).innerHTML=`<h1 class="yt-title">${esc(cur.title)}</h1><div class="yt-acts"><span class="who">${img(c.avatar,'yt-av')}<span><b>${esc(c.name||'')}</b><br><small>${esc(c.subscribers||'')}</small></span></span>
         ${d.likes!=null?`<span class="yt-b">👍 ${num(d.likes)}</span>`:''}<button type="button" class="yt-b${saved?' on':''}" data-act="save">${saved?'Saved':'Save'}</button>
-        <button type="button" class="yt-b" data-act="copy">Copy link</button><button type="button" class="yt-b${S.auto?' on':''}" data-act="auto">Autoplay</button><button type="button" class="yt-b${S.wide?' on':''}" data-act="wide">Theater</button></div>
+        <button type="button" class="yt-b" data-act="copy">Copy link</button><button type="button" class="yt-b${S.wide?' on':''}" data-act="wide">Theater</button></div>
         <div class="yt-box"><b>${esc([d.views!=null?num(d.views)+' views':'',d.published].filter(Boolean).join(' · '))}</b><div class="yt-desc">${esc(d.description||'')}</div><button type="button" class="yt-link" data-act="desc">Show more</button></div>
         <div class="yt-box"><b>Comments</b> <button type="button" class="yt-b" data-act="com" data-sort="top">Top</button> <button type="button" class="yt-b" data-act="com" data-sort="new">Newest</button><div id="ytCom"></div></div>`;
       $('#ytSide',main).innerHTML=rel.videos.map(row).join('')+moreBtn(rel.next,'row');
     }catch(e){if(n===seq)$('#ytInfo',main).innerHTML=msg(e.message,true)}
-    await playback;
   }
 
   const comment=c=>`<div class="yt-c">${img(c.avatar,'yt-av')}<div><b>${esc(c.name)}</b> <small>${esc(c.age||'')}${c.pinned?' · pinned':''}</small><p>${esc(c.body)}</p><small>👍 ${esc(c.likes||0)}</small>${moreBtn(c.replies,'reply')}</div></div>`;
