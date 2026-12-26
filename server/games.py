@@ -1,0 +1,47 @@
+"""Serve game pages from a few jsDelivr repos as real web pages.
+
+jsDelivr sends .html files as plain text, so the Zynthra proxy would show their code.
+Only the repos below are allowed, so this is not an open proxy.
+"""
+import html
+import re
+import urllib.parse
+import urllib.request
+
+ALLOWED = ("https://cdn.jsdelivr.net/gh/bestsabplayerox/html@",
+           "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/")
+LIMIT = 30 * 1024 * 1024
+
+
+def allowed(url):
+    path = urllib.parse.unquote(urllib.parse.urlparse(url).path)
+    return url.startswith(ALLOWED) and ".." not in path and path.lower().endswith(".html")
+
+
+def with_base(page, url):
+    """Relative links in the game must keep pointing at jsDelivr, not at this server."""
+    if re.search(rb"<base\s[^>]*href", page[:20000], re.I):
+        return page
+    tag = b'<base href="' + html.escape(url.rsplit("/", 1)[0] + "/").encode() + b'">'
+    m = re.search(rb"<head[^>]*>", page, re.I) or re.search(rb"<html[^>]*>", page, re.I)
+    at = m.end() if m else 0
+    if not m and page.lstrip()[:9].lower() == b"<!doctype":
+        at = page.index(b">") + 1
+    return page[:at] + tag + page[at:]
+
+
+def serve(query):
+    """(status, body, content type) for /game?u=..."""
+    url = dict(urllib.parse.parse_qsl(query)).get("u", "")
+    if not allowed(url):
+        return 403, b"that game address is not allowed", "text/plain"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Zynthra"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            page = r.read(LIMIT + 1)
+    except Exception as e:
+        print("game error", type(e).__name__, e)
+        return 502, b"could not load that game", "text/plain"
+    if len(page) > LIMIT:
+        return 502, b"that game is too big", "text/plain"
+    return 200, with_base(page, url), "text/html; charset=utf-8"

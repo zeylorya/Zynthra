@@ -25,6 +25,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 import chat
+import games
 import music
 import tiktok
 
@@ -130,6 +131,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(429, b'{"error":"too many requests"}', "application/json")
             status, data = music.serve(self.path.partition("?")[2])
             return self._send(status, json.dumps(data).encode(), "application/json")
+        # loaded by the proxy, which does not send the site's origin; games.py only allows its own repos
+        if path == "/game":
+            if too_many("game:" + self._ip()):
+                return self._send(429, b"too many requests, wait a minute")
+            return self._send(*games.serve(self.path.partition("?")[2]))
         if path.startswith("/tt/"):
             if not self._origin_ok():
                 return self._send(403, b"origin not allowed")
