@@ -10,7 +10,8 @@ import urllib.request
 
 ALLOWED = ("https://cdn.jsdelivr.net/gh/bestsabplayerox/html@",
            "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/",
-           "https://raw.githubusercontent.com/gn-math/html/main/")
+           "https://raw.githubusercontent.com/gn-math/html/main/",
+           "https://brainworxedu.github.io/games/")
 LIMIT = 30 * 1024 * 1024
 
 
@@ -66,5 +67,5 @@ def serve(query):
         return 502, b"could not load that game", "text/plain"
     if len(page) > LIMIT:
         return 502, b"that game is too big", "text/plain"
-    page = without_loader(page) if "/gn-math/" in url else without_ads(page)
+    page = without_loader(page) if "/gn-math/" in url or "//brainworxedu." in url else without_ads(page)
     return 200, with_base(page, url), "text/html; charset=utf-8"
