@@ -1457,8 +1457,9 @@ html body #fab{left:50%;top:0;bottom:auto;transform:translateX(-50%);z-index:71;
 body.nav-open #fab{visibility:hidden}
 body[data-sec]:not([data-sec=home]) #fab::before,body[data-sec]:not([data-sec=home]) #fab::after{display:none}
 /* the drop-down */
-html body #side.side{position:fixed;left:50%;right:auto;top:0;bottom:auto;transform:translateX(-50%);z-index:72;width:min(390px,calc(100vw - 12px));height:auto;max-height:100dvh;overflow-y:auto;scrollbar-width:none;display:flex !important;flex-direction:column;align-items:stretch;gap:0;padding:0 0 8px;border:1px solid var(--line);border-top:0;border-radius:0 0 24px 24px;background:#000}
-#side .is-h{display:flex;justify-content:center;flex:none;border-bottom:1px solid var(--line)}
+html body #side.side{position:fixed;left:50%;right:auto;top:0;bottom:auto;transform:translateX(-50%);z-index:72;width:min(390px,calc(100vw - 12px));height:auto;max-height:100dvh;overflow-y:auto;scrollbar-width:none;display:flex !important;flex-direction:column;align-items:stretch;gap:0;padding:0 0 8px;border:0;border-radius:0;background:#000}
+#side .is-h{display:flex;justify-content:center;flex:none}
+html body #side svg.is-line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:rgba(255,255,255,.16);stroke-width:1}
 #side .is-brand{display:flex;align-items:center;gap:10px;height:var(--ih);padding:0 20px;font-size:.92rem}
 .is-brand img{height:24px}
 .is-url{display:flex;align-items:center;gap:4px;flex:none;padding:4px 10px;border-bottom:1px solid var(--line)}
@@ -5223,6 +5224,19 @@ function hmShape(){
 new ResizeObserver(hmShape).observe(hmBox);
 $('#hmTabs').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)goNav(b.dataset.goto)});
 fab.addEventListener('click',isPaint);
+/* open: the tab stays as it is and the panel is cut out as one shape with it */
+side.insertAdjacentHTML('beforeend','<svg class="is-line" aria-hidden="true"><path/></svg>');
+const isLine=$('.is-line path',side);
+function isShape(){
+  const top=getComputedStyle(fab).top;side.style.top=top;
+  const W=side.offsetWidth,H=side.offsetHeight;if(!W||!H)return;
+  const h=$('.is-h',side).offsetHeight,s=(W-fab.offsetWidth)/2,e=W-s,c=16,R=24,a=.5;
+  const f=getComputedStyle(fab,'::before').display!=='none'?14:0;/* flares into the screen edge, like the tab */
+  const d=`M${s-f},0H${e+f}${f?`A${f},${f} 0 0 0 ${e},${f}`:''}V${h-c}A${c},${c} 0 0 0 ${e+c},${h}H${W-R}A${R-a},${R} 0 0 1 ${W-a},${h+R}V${H-R}A${R-a},${R-a} 0 0 1 ${W-R},${H-a}H${R}A${R-a},${R-a} 0 0 1 ${a},${H-R}V${h+R}A${R-a},${R} 0 0 1 ${R},${h}H${s-c}A${c},${c} 0 0 0 ${s},${h-c}V${f}${f?`A${f},${f} 0 0 0 ${s-f},0`:''}Z`;
+  side.style.clipPath=`path('${d}')`;isLine.setAttribute('d',d);
+}
+new ResizeObserver(isShape).observe(side);
+fab.addEventListener('click',isShape);
 $('#sbNav [data-nav="browse"]').addEventListener('click',()=>{closeOverlays();showView('web')});
 
 function applyLook(){
