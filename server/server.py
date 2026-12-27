@@ -139,6 +139,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(429, b'{"error":"too many requests"}', "application/json")
             found = crazygames.games()
             return self._send(200 if found else 502, json.dumps({"games": found}).encode(), "application/json")
+        # an <img> sends no origin; only games on the CrazyGames list are looked up
+        if path == "/cgcover":
+            url = crazygames.cover(self.path.partition("?")[2].removeprefix("s="))
+            if not url:
+                return self._send(404, b"no cover")
+            self.send_response(302)
+            self.send_header("Location", url)
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("Content-Length", "0")
+            return self.end_headers()
         # loaded by the proxy, which does not send the site's origin; games.py only allows its own repos
         if path == "/game":
             if too_many("game:" + self._ip()):

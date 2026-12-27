@@ -58,3 +58,39 @@ def games():
         # a partial or failed read is tried again soon
         _until = time.time() + (KEEP if complete else 300)
         return _cache
+
+
+# Covers: each game page names its own image (og:image). Looked up one game at a time, as tiles come into view.
+OG = re.compile(r'<meta\b[^>]*?property="og:image"[^>]*?content="([^"]+)"')
+IMAGES = "https://imgs.crazygames.com/"
+_covers = {}
+_slots = threading.BoundedSemaphore(8)
+
+
+def parse_cover(page):
+    m = OG.search(page)
+    url = html.unescape(m[1]) if m else ""
+    if not url.startswith(IMAGES) or any(c in url for c in "\r\n "):
+        return ""
+    # ask their image server for a small square, the shape of a tile
+    return url.split("?")[0] + "?metadata=none&quality=75&width=300&height=300&fit=crop"
+
+
+def cover(slug):
+    """Address of a listed game's cover image, or an empty string."""
+    if slug in _covers:
+        return _covers[slug]
+    if slug not in {g[1] for g in games()}:
+        return ""
+    with _slots:
+        try:
+            req = urllib.request.Request("https://www.crazygames.com/game/" + slug,
+                                         headers={"User-Agent": "Mozilla/5.0 (compatible; Zynthra)"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                url = parse_cover(r.read(5 * 1024 * 1024).decode("utf-8", "replace"))
+        except Exception as e:
+            print("crazygames cover error", type(e).__name__, e)
+            return ""
+    if url:
+        _covers[slug] = url
+    return url

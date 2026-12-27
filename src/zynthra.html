@@ -4393,7 +4393,7 @@ const GM=(()=>{
       const r=await fetch(RELAY_DEFAULT.replace(/\/+$/,'')+'/crazygames',{signal:AbortSignal.timeout(90000)}),d=await r.json();
       if(!r.ok||!d.games.length)throw 0;
       for(const [t,slug] of d.games){
-        const g={s:'5',t,u:'https://www.crazygames.com/game/'+slug,i:''};all.push(g);
+        const g={s:'5',t,u:'https://www.crazygames.com/game/'+slug,i:RELAY_DEFAULT.replace(/\/+$/,'')+'/cgcover?s='+slug};all.push(g);
         const k=t.toLowerCase().replace(/[^a-z0-9]/g,'')||t;if(!titles.has(k)){titles.add(k);unique.push(g)}
       }
       cg=2;
