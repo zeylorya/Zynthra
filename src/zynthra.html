@@ -4385,6 +4385,12 @@ const GM=(()=>{
   let source='all',shown=[],count=0,playing='',timer=0,current='';
   const SKEY='zynthra.games.saved';let saved=[];try{const v=JSON.parse(localStorage.getItem(SKEY));if(Array.isArray(v))saved=v}catch(e){}
   function mark(){const on=saved.includes(current),b=$('#gmSave');b.textContent=on?'★ Saved':'☆ Save';b.setAttribute('aria-pressed',on)}
+  /* a CrazyGames cover that fails is asked for again, three times, a little later each time */
+  window.__zynCover=el=>{
+    const n=+el.dataset.n||0;if(n>2){el.remove();return}
+    el.dataset.n=n+1;const u=el.src.split('&r=')[0];
+    setTimeout(()=>{if(el.isConnected)el.src=u+'&r='+(n+1)},4000*(n+1));
+  };
   /* CrazyGames is too big to store in the page: the server reads its game list when first needed */
   let cg=0;
   async function loadCG(){
@@ -4404,7 +4410,7 @@ const GM=(()=>{
   const titles=new Set(),unique=all.filter(g=>{const k=g.t.toLowerCase().replace(/[^a-z0-9]/g,'')||g.t;return !titles.has(k)&&titles.add(k)});
   function more(){
     const next=shown.slice(count,count+60),at=count;count+=next.length;
-    grid.insertAdjacentHTML('beforeend',next.map((g,i)=>`<button type="button" class="gm-card" data-n="${at+i}" title="${esc(g.t)}"><span><b>${esc(g.t.charAt(0).toUpperCase())}</b><img src="${esc(g.i)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><i>${esc(g.t)}</i></button>`).join(''));
+    grid.insertAdjacentHTML('beforeend',next.map((g,i)=>`<button type="button" class="gm-card" data-n="${at+i}" title="${esc(g.t)}"><span><b>${esc(g.t.charAt(0).toUpperCase())}</b><img src="${esc(g.i)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${g.s==='5'?'__zynCover(this)':'this.remove()'}"></span><i>${esc(g.t)}</i></button>`).join(''));
     $('#gmMore').hidden=count>=shown.length;
   }
   function draw(){

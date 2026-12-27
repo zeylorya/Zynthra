@@ -141,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200 if found else 502, json.dumps({"games": found}).encode(), "application/json")
         # an <img> sends no origin; only games on the CrazyGames list are looked up
         if path == "/cgcover":
-            url = crazygames.cover(self.path.partition("?")[2].removeprefix("s="))
+            url = crazygames.cover(self.path.partition("?")[2].split("&")[0].removeprefix("s="))
             if not url:
                 return self._send(404, b"no cover")
             self.send_response(302)

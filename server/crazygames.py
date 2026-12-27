@@ -64,7 +64,7 @@ def games():
 OG = re.compile(r'<meta\b[^>]*?property="og:image"[^>]*?content="([^"]+)"')
 IMAGES = "https://imgs.crazygames.com/"
 _covers = {}
-_slots = threading.BoundedSemaphore(8)
+_slots = threading.BoundedSemaphore(4)
 
 
 def parse_cover(page):
@@ -82,15 +82,19 @@ def cover(slug):
         return _covers[slug]
     if slug not in {g[1] for g in games()}:
         return ""
-    with _slots:
-        try:
-            req = urllib.request.Request("https://www.crazygames.com/game/" + slug,
-                                         headers={"User-Agent": "Mozilla/5.0 (compatible; Zynthra)"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                url = parse_cover(r.read(5 * 1024 * 1024).decode("utf-8", "replace"))
-        except Exception as e:
-            print("crazygames cover error", type(e).__name__, e)
-            return ""
+    url = ""
+    for attempt in range(3):
+        if attempt:
+            time.sleep(2 * attempt)  # outside the slot, so other covers carry on
+        with _slots:
+            try:
+                req = urllib.request.Request("https://www.crazygames.com/game/" + slug,
+                                             headers={"User-Agent": "Mozilla/5.0 (compatible; Zynthra)"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    url = parse_cover(r.read(5 * 1024 * 1024).decode("utf-8", "replace"))
+                break
+            except Exception as e:
+                print("crazygames cover error", slug, type(e).__name__, e)
     if url:
         _covers[slug] = url
     return url
