@@ -55,18 +55,42 @@ def without_loader(page):
     return re.sub(rb"<script\b([^>]*)>(.*?)</script>", keep, page, flags=re.S | re.I)
 
 
+def sources(url):
+    """The address, then the same GitHub file through the other host, for when one refuses or is down."""
+    m = re.match(r"https://cdn\.jsdelivr\.net/gh/([^/]+)/([^/@]+)(?:@([^/]+))?/(.+)", url)
+    if m:
+        other = "https://raw.githubusercontent.com/%s/%s/%s/%s" % (m[1], m[2], m[3] or "HEAD", m[4])
+    else:
+        m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)", url)
+        other = m and "https://cdn.jsdelivr.net/gh/%s/%s@%s/%s" % m.groups()
+    return [u for u in (url, other) if u]
+
+
+def fetch(url):
+    """(page, "") or (None, why it failed)"""
+    why = []
+    for source in sources(url):
+        try:
+            # some game file names have spaces, which urllib refuses
+            safe = urllib.parse.quote(source, safe=":/?&=@%+,;!'()*$~#[]-._")
+            req = urllib.request.Request(safe, headers={"User-Agent": "Zynthra"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read(LIMIT + 1), ""
+        except Exception as e:
+            code = getattr(e, "code", None)
+            why.append("%s: %s" % (urllib.parse.urlparse(source).netloc, "HTTP %d" % code if code else type(e).__name__))
+            print("game error", source, type(e).__name__, e)
+    return None, ", ".join(why)
+
+
 def serve(query):
     """(status, body, content type) for /game?u=..."""
     url = dict(urllib.parse.parse_qsl(query)).get("u", "")
     if not allowed(url):
         return 403, b"that game address is not allowed", "text/plain"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Zynthra"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            page = r.read(LIMIT + 1)
-    except Exception as e:
-        print("game error", type(e).__name__, e)
-        return 502, b"could not load that game", "text/plain"
+    page, why = fetch(url)
+    if page is None:
+        return 502, ("could not load that game (%s)" % why).encode(), "text/plain"
     if len(page) > LIMIT:
         return 502, b"that game is too big", "text/plain"
     page = without_loader(page) if "/gn-math/" in url or "//brainworxedu." in url else without_ads(page)
