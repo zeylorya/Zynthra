@@ -1449,13 +1449,9 @@ html body #toast{bottom:calc(var(--fz) + 12px)}
 html body{background:#000}
 html body .ai .ai-pop{padding-bottom:14px}
 /* the tab */
-html body #fab{left:50%;top:0;bottom:auto;transform:translateX(-50%);z-index:71;width:170px;height:var(--ih);display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:0 0 18px 18px;background:#000;color:#fff;font-weight:600;font-size:.92rem;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body #fab{left:50%;top:0;bottom:auto;transform:translateX(-50%);z-index:71;width:202px;height:var(--ih);display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:0 0 18px 18px;background:#000;color:#fff;font-weight:600;font-size:.92rem;backdrop-filter:none;-webkit-backdrop-filter:none}
 #fab img{height:24px;width:auto}
-#fab::before,#fab::after{content:'';position:absolute;top:8px;width:14px;height:14px;pointer-events:none}
-#fab::before{right:100%;background:radial-gradient(circle at 0 100%,transparent 13.500px,#000 14px)}
-#fab::after{left:100%;background:radial-gradient(circle at 100% 100%,transparent 13.500px,#000 14px)}
 body.nav-open #fab{visibility:hidden}
-body[data-sec]:not([data-sec=home]) #fab::before,body[data-sec]:not([data-sec=home]) #fab::after{display:none}
 /* the drop-down */
 html body #side.side{position:fixed;left:50%;right:auto;top:0;bottom:auto;transform:translateX(-50%);z-index:72;width:min(390px,calc(100vw - 12px));height:auto;max-height:100dvh;overflow-y:auto;scrollbar-width:none;display:flex !important;flex-direction:column;align-items:stretch;gap:0;padding:0 0 8px;border:0;border-radius:0;background:#000}
 #side .is-h{display:flex;justify-content:center;flex:none}
@@ -1483,8 +1479,8 @@ html body #side .sb-mini{position:static;flex-direction:row;justify-content:spac
 body:not(.wp-none) #frame{background:transparent}
 html.frost body:not(.wp-none) #frame{background:rgba(8,8,10,.18);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
 html.frost body:not(.wp-none) :is(.hm-box){background:rgba(8,8,10,.45);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
-html.frost body:not(.wp-none) #fab{background:rgba(8,8,10,.45);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb));border:1px solid rgba(255,255,255,.16);border-top:0}
-html.frost body:not(.wp-none) #fab::before,html.frost body:not(.wp-none) #fab::after{display:none}
+html.frost body:not(.wp-none) #fab{background:rgba(8,8,10,.45);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
+html body #fab svg.tb-line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:rgba(255,255,255,.16);stroke-width:1}
 html.frost body:not(.wp-none):is([data-sec=home],:not([data-sec])) #fab{top:8px}
 body:not(.wp-none) #vHome{text-shadow:0 1px 6px rgba(0,0,0,.9)}
 html.frost body:not(.wp-none) .modal{background:rgba(8,8,10,.3);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
@@ -5196,6 +5192,15 @@ $('#nvPanic').addEventListener('click',()=>{leaving=true;try{window.top.location
 /* the drop-down under the Zynthra tab */
 const mascotSrc=$('#vHome .mascot').src;
 $('#fab').innerHTML=`<img alt="" src="${mascotSrc}"><span>Zynthra</span>`;$('.is-pic').src=mascotSrc;
+/* the tab curves out into the edge it hangs from, like the shortcuts into the search bar */
+const TAB_C=16;
+fab.insertAdjacentHTML('beforeend','<svg class="tb-line" aria-hidden="true"><path/></svg>');
+function tabShape(){
+  const W=fab.offsetWidth,H=fab.offsetHeight,c=TAB_C,r=18,a=.5;if(!W||!H)return;
+  const d=`M0,0A${c},${c} 0 0 1 ${c},${c}V${H-r}A${r},${r-a} 0 0 0 ${c+r},${H-a}H${W-c-r}A${r},${r-a} 0 0 0 ${W-c},${H-r}V${c}A${c},${c} 0 0 1 ${W},0`;
+  fab.style.clipPath=`path('${d}Z')`;$('.tb-line path',fab).setAttribute('d',d);
+}
+new ResizeObserver(tabShape).observe(fab,{box:'border-box'});
 let isPg=0;
 function isPaint(){
   let n='';try{n=(JSON.parse(localStorage.getItem('zynthra.chat')||'{}').name||'').trim()}catch(e){}
@@ -5230,8 +5235,8 @@ const isLine=$('.is-line path',side);
 function isShape(){
   const top=getComputedStyle(fab).top;side.style.top=top;
   const W=side.offsetWidth,H=side.offsetHeight;if(!W||!H)return;
-  const h=$('.is-h',side).offsetHeight,s=(W-fab.offsetWidth)/2,e=W-s,c=16,R=24,a=.5;
-  const f=getComputedStyle(fab,'::before').display!=='none'?14:0;/* flares into the screen edge, like the tab */
+  const h=$('.is-h',side).offsetHeight,s=(W-fab.offsetWidth)/2+TAB_C,e=W-s,c=16,R=24,a=.5;
+  const f=TAB_C;
   const d=`M${s-f},0H${e+f}${f?`A${f},${f} 0 0 0 ${e},${f}`:''}V${h-c}A${c},${c} 0 0 0 ${e+c},${h}H${W-R}A${R-a},${R} 0 0 1 ${W-a},${h+R}V${H-R}A${R-a},${R-a} 0 0 1 ${W-R},${H-a}H${R}A${R-a},${R-a} 0 0 1 ${a},${H-R}V${h+R}A${R-a},${R} 0 0 1 ${R},${h}H${s-c}A${c},${c} 0 0 0 ${s},${h-c}V${f}${f?`A${f},${f} 0 0 0 ${s-f},0`:''}Z`;
   side.style.clipPath=`path('${d}')`;isLine.setAttribute('d',d);
 }
