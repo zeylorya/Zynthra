@@ -611,9 +611,9 @@ h1{
 @media (max-width:860px){
   .ai{grid-template-columns:minmax(0,1fr)}
   .ai-side{position:absolute;inset:0 auto 0 0;z-index:5;width:min(300px,86vw);background:var(--panel);transform:translateX(-104%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-top:max(16px,env(safe-area-inset-top,0px))}
-  .ai.side .ai-side{transform:none}
+  .ai.drawer .ai-side{transform:none}
   .ai-shade{display:block;position:absolute;inset:0;z-index:4;background:rgba(var(--bg-rgb),.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-  .ai.side .ai-shade{opacity:1;visibility:visible}
+  .ai.drawer .ai-shade{opacity:1;visibility:visible}
   .ai-burger{display:grid}
   .ai-chips{grid-template-columns:1fr}
   .ai-dock{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
@@ -1402,8 +1402,6 @@ html body .side .nv-sep{display:block;flex:none;width:100%;height:1px;margin:4px
 html body .side .sb-mini .sb-i{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(10,10,14,.75);border:1px solid var(--line)}
 .sb-mini .sb-i span{display:none !important}
 html body .side .sb-sc{flex:none;max-height:20vh;overflow-y:auto}
-.ai-side .ai-foot{padding-left:58px}
-.ai-dock,.mu-bar{padding-left:64px !important}
 /* ---- settings ---- */
 .pane-t{margin:0 0 4px;font-size:1.5rem;font-weight:800}
 .s-brand .mini{display:none}.s-brand h2{font-family:'Dancing Script',cursive;text-transform:lowercase;color:var(--a1);font-size:2rem}
@@ -1431,14 +1429,20 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none !important;tra
 #decoy article{max-width:640px;margin:0 auto;padding:32px 20px}
 #decoyBack{position:fixed;left:0;bottom:0;width:60px;height:60px;opacity:0}
 
-/* the menu button keeps its own strip, so nothing ever sits under it */
-:root{--gl:0px;--gb:calc(68px + env(safe-area-inset-bottom,0px))}
-@media (orientation:landscape){:root{--gl:66px;--gb:0px}}
-html body :is(.ai,.dr,.mu,.hv,.modal,#vWeb,#vYt,#vTt,#vPlay){left:var(--gl);bottom:var(--gb)}
-html body .shell{margin-left:var(--gl);padding-bottom:var(--gb)}
-.ai-side .ai-foot{padding-left:0}.ai-dock,.mu-bar{padding-left:12px !important}
-.pane-wrap{padding-bottom:24px !important}.snav{padding-bottom:12px !important}
-#decoyBtn{bottom:calc(var(--gb) + 8px)}
+/* menu button: nothing moves sideways, each screen's bottom bar makes room for it */
+:root{--fz:calc(62px + env(safe-area-inset-bottom,0px))}
+#fabBar{display:none;position:fixed;left:0;right:0;bottom:0;height:var(--fz);z-index:58;background:#050507;border-top:1px solid var(--line)}
+body:is([data-sec=games],[data-sec=apps],[data-sec=browse],[data-sec=yt],[data-sec=set]) #fabBar{display:block}
+html body:is([data-sec=games],[data-sec=apps]) .shell{padding-bottom:var(--fz)}
+html body :is(#vWeb,#vYt,#vTt,#vPlay),html body[data-sec=set] .modal{bottom:var(--fz)}
+.snav,.pane-wrap{padding-bottom:12px !important}
+html body .ai .ai-list{margin-bottom:var(--fz)}
+html body .mu .mu-bar{padding-left:62px !important}
+.hv-me{min-height:var(--fz);padding-left:66px}
+.dr-tools{margin-bottom:var(--fz)}
+@media (max-width:760px){html body .ai .ai-dock{padding-left:66px !important}.hv-comp{padding-left:66px}.hv-body{padding-bottom:var(--fz)}.dr-tools{margin-bottom:0}html body .dr{padding-bottom:var(--fz)}}
+#decoyBtn{bottom:12px}
+body:is([data-sec=games],[data-sec=apps],[data-sec=browse],[data-sec=yt],[data-sec=set]) #decoyBtn{bottom:calc(var(--fz) + 8px)}
 /* games and apps: no blur */
 html body:not(.wp-none) :is(#vGames,#vApps,#vGames .chip,#vGames .gm-bar,#vApps .app){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html body:not(.wp-none) :is(#vGames,#vApps){background:none !important}
@@ -1447,6 +1451,26 @@ html body:not(.wp-none) :is(#vGames,#vApps){background:none !important}
 .ai-word{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--a1)}
 .ai-brand .mini{display:none}
 html body .ai .ai-comp{border-radius:24px;border-color:rgba(var(--a1-rgb),.45)}
+.ai-head{display:flex;align-items:center;gap:0;padding:0 0 10px 4px;border-bottom:1px solid var(--line)}
+.ai-head .ai-word{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-size:1.15rem;line-height:1.5}
+.ai-hb{flex:none;width:30px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--ink-2)}
+.ai-hb:hover{background:rgba(var(--fg-rgb),.08)}
+.ai-hb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .ai .ai-item .x{opacity:1}
+html body .hv{background:#050507}
+html body #toast{bottom:calc(var(--fz) + 12px)}
+@media (max-width:760px){html body .ai .ai-side{background:#0b0b0e}html body .dr-top{height:auto;flex-wrap:wrap}html body .dr-acts{flex-wrap:wrap;min-width:0;max-width:100%}}
+#aiMic.on{background:var(--a1);color:#000}
+.ai-pop{position:absolute;inset:0;z-index:8;display:flex;justify-content:center;align-items:flex-start;padding:max(14px,6vh) 14px var(--fz);background:rgba(0,0,0,.7)}
+.ai-pop[hidden]{display:none}
+.ai-pop-c{width:min(460px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:18px;border:1px solid var(--line);background:#101014}
+.ai-pop-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ai-pop-b{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.ai-pop-b textarea{resize:vertical}
+.ai-two{display:flex;align-items:center;justify-content:space-between;gap:8px}.ai-two .field{flex:1;min-width:0}
+.ai-rows{display:flex;flex-direction:column;gap:4px}.ai-rows button{text-align:left;padding:9px 10px;border-radius:8px}.ai-rows button:hover{background:rgba(var(--fg-rgb),.08)}
+.ai-card{flex:none;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;border:1px solid rgba(var(--a1-rgb),.45);text-align:center}
+.ai-card small{color:var(--ink-3)}
 /* browse */
 html body #vWeb{padding:0;gap:0;background:rgba(0,0,0,.35)}
 #vWeb[hidden]{display:none}
@@ -1478,6 +1502,7 @@ html body .bw-page{border:0;border-radius:0;background:transparent}
 <div id="wall" aria-hidden="true"></div><video id="wallv" muted loop playsinline aria-hidden="true" hidden></video><div id="wallo" aria-hidden="true"></div><canvas id="fx" aria-hidden="true" hidden></canvas>
 
 <button type="button" id="fab" aria-label="Menu" aria-expanded="false" aria-controls="side"></button>
+<div id="fabBar" aria-hidden="true"></div>
 <header class="side" id="side" aria-label="Main"><span class="sb-logo" id="miniLogo"></span><button class="sb-x" id="sbWideBtn" type="button" aria-label="Expand sidebar" title="Expand sidebar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><div class="sb-sc" id="sbShortcuts" hidden></div><nav class="sb-nav" id="sbNav"><button title="Home" class="sb-i" type="button" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><i class="nv-sep"></i><button title="Play" class="sb-i" type="button" data-nav="games"><svg viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-3a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg><span>Play</span></button><button title="Apps" class="sb-i" type="button" data-nav="apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>Apps</span></button><button title="Chat" class="sb-i" type="button" data-nav="hv"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg><span>Chat</span></button><button title="AI" class="sb-i" type="button" data-nav="ai" id="tileAI"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.3h5"/></svg><span>AI</span></button><button title="Listen" class="sb-i" type="button" data-nav="mu" id="tileMu"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Listen</span></button><button title="Watch" class="sb-i" type="button" data-nav="yt"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Watch</span></button><button title="Browse" class="sb-i" type="button" data-nav="browse"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Browse</span></button><div class="sb-mini"><button title="Stealth window" class="sb-i" type="button" data-nav="cover" id="nvCover"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span>Stealth window</span></button><button title="Panic" class="sb-i" type="button" data-nav="panic" id="nvPanic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><span>Panic</span></button><button title="Settings" class="sb-i" type="button" data-nav="set" id="tileSettings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button><button title="Full screen" class="sb-i" type="button" id="fsBtn" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button></div></nav></header><button class="rail-t" id="railT" type="button" aria-label="Hide sidebar" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 
 <div class="shell" id="shell">
@@ -1541,15 +1566,11 @@ html body .bw-page{border:0;border-radius:0;background:transparent}
 
 <div class="ai" id="ai" role="dialog" aria-modal="true" aria-label="Zynthra AI" aria-hidden="true">
   <aside class="ai-side" id="aiSide" aria-label="Chats">
-    <div class="ai-brand"><span class="mini" id="aiMini"></span><span class="ai-word">zynthra ai</span></div>
-    <button class="ai-new" id="aiNew" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
+    <div class="ai-head"><span class="mini" id="aiMini" hidden></span><span class="ai-word">zynthra ai</span><button type="button" class="ai-hb" id="aiCards" aria-label="Flashcards" title="Flashcards"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg></button><button type="button" class="ai-hb" id="aiInstr" aria-label="Custom instructions" title="Custom instructions"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button type="button" class="ai-hb" id="aiFind" aria-label="Search chats" title="Search chats"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button><button type="button" class="ai-hb" id="aiNew" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <div class="ai-list" id="aiList"></div>
-    <div class="ai-foot">
-      <button class="ai-acct" id="aiAcct" type="button"></button>
-      <button class="icon-btn sm" id="aiSettings" type="button" aria-label="Open settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
-    </div>
   </aside>
   <div class="ai-shade" id="aiShade"></div>
+  <div class="ai-pop" id="aiPop" hidden><div class="ai-pop-c" role="dialog" aria-labelledby="aiPopT"><div class="ai-pop-h"><b id="aiPopT"></b><button type="button" class="ai-hb" id="aiPopX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ai-pop-b" id="aiPopB"></div></div></div>
   <section class="ai-main">
     <header class="ai-top">
       <button class="icon-btn sm ai-burger" id="aiBurger" type="button" aria-label="Show chats"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
@@ -1565,6 +1586,7 @@ html body .bw-page{border:0;border-radius:0;background:transparent}
           <button class="icon-btn sm" id="aiAttach" type="button" aria-label="Attach an image" title="Attach an image"><svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.7 17.2a1.7 1.7 0 01-2.4-2.4L15 7"/></svg></button>
           <button class="icon-btn sm" id="aiShare" type="button" aria-label="Share your screen" title="Share your screen"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg></button>
           <input type="file" id="aiFile" accept="image/*" multiple hidden>
+          <button class="icon-btn sm" id="aiMic" type="button" aria-label="Speak" title="Speak" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
           <div id="ddModel"></div><span class="sp"></span>
           <button class="go" id="aiSend" type="submit" aria-label="Send"></button>
         </div>
@@ -2537,11 +2559,15 @@ function loadCatalog(){
   })();
   return catP;
 }
-const sysPrompt=m=>{
+const basePrompt=m=>{
   const who=m.via
     ?`The chat service reports that you are ${m.name}, made by ${m.prov} (service id "${m.via}"). If the user asks which model you are, say you are ${m.name} from ${m.prov}.`
     :`The user picked "${m.name}" (made by ${m.prov}) in the app's model picker. If asked which model you are, answer honestly with what you actually know, and mention the picker label.`;
   return `You are being used through a chat app called Zynthra AI. That is only the app's name, not yours, so never say you are "Zynthra AI". ${who} Earlier replies in this conversation may have been written by other models the user tried, and the app may label them like "[reply from NAME]". Never copy that label and ignore any model name those earlier replies claim. You are ${m.name} for this reply, and if asked which model you are, answer for ${m.name} only. Be clear and concise.${account?` The user's name is ${account.name}. Use it now and then, not in every message.`:''}`};
+
+const INSTR_KEY='zynthra.instr',DECK_KEY='zynthra.decks';
+const getInstr=()=>{try{return (localStorage.getItem(INSTR_KEY)||'').slice(0,2000)}catch(e){return ''}};
+const sysPrompt=m=>{const i=getInstr().trim();return basePrompt(m)+(i?'\n\nThe user set these custom instructions, follow them:\n'+i:'')};
 
 /* --- rendering --- */
 const thinkHtml=mid=>{const m=MODELS.find(x=>x.id===mid)||curModel();
@@ -2570,11 +2596,12 @@ function renderThread(){
 function renderList(){
   const L=$('#aiList');
   if(!chats.length){L.innerHTML='<div class="ai-none">Your chats will show up here.</div>';return}
-  const sorted=[...chats].sort((a,b)=>b.ts-a.ts);
-  L.innerHTML='<div class="ai-lab">Chats</div>'+sorted.map(c=>`<div class="ai-item${c.id===curId?' on':''}" data-id="${esc(c.id)}"><button class="t" type="button">${esc(c.title)}</button><button class="x" type="button" aria-label="Delete chat"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button></div>`).join('');
+  const day=new Date().setHours(0,0,0,0);let lab='';
+  L.innerHTML=[...chats].sort((a,b)=>b.ts-a.ts).map(c=>{const g=c.ts>=day?'Today':'Earlier',h=g!==lab?`<div class="ai-lab">${lab=g}</div>`:'';
+    return h+`<div class="ai-item${c.id===curId?' on':''}" data-id="${esc(c.id)}"><button class="t" type="button">${esc(c.title)}</button><button class="x" type="button" aria-label="Chat options">⋯</button></div>`}).join('');
 }
 function renderAcct(){
-  const b=$('#aiAcct');
+  const b=$('#aiAcct');if(!b)return;
   b.innerHTML=account
     ?`${pfp(account.av,account.name,34)}<span class="nm"><b>${esc(account.name)}</b><small>Your account</small></span>`
     :`<span class="pfp" style="--s:34px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.5-5.5 7-5.5s6.4 1.9 7 5.5"/></svg></span><span class="nm"><b>Create account</b><small>Name and picture</small></span>`;
@@ -2677,18 +2704,85 @@ $('#aiNew').addEventListener('click',newChat);
 $('#aiList').addEventListener('click',e=>{
   const it=e.target.closest('.ai-item');if(!it)return;
   const id=it.dataset.id;
-  if(e.target.closest('.x')){
-    const x=e.target.closest('.x');
-    if(!x.classList.contains('arm')){x.classList.add('arm');x.textContent='Delete?';setTimeout(()=>{if(x.isConnected){x.classList.remove('arm');x.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'}},2600);return}
-    if(busy&&curId===id){if(ctl)ctl.abort()}
-    chats=chats.filter(c=>c.id!==id);if(curId===id)curId=null;saveChats();renderAll();return;
-  }
+  if(e.target.closest('.x')){chatMenu(id);return}
   if(busy)return;
   curId=id;renderAll();closeSide();
 });
-const openSide=()=>ai.classList.add('side'),closeSide=()=>ai.classList.remove('side');
+const openSide=()=>ai.classList.add('drawer'),closeSide=()=>ai.classList.remove('drawer');
 $('#aiBurger').addEventListener('click',openSide);
 $('#aiShade').addEventListener('click',closeSide);
+
+/* --- popups: instructions, search, flashcards, chat menu --- */
+const pop=$('#aiPop'),popB=$('#aiPopB');
+function openPop(title,html){$('#aiPopT').textContent=title;popB.innerHTML=html;pop.hidden=false}
+const closePop=()=>{pop.hidden=true;popB.innerHTML=''};
+$('#aiPopX').addEventListener('click',closePop);
+pop.addEventListener('click',e=>{if(e.target===pop)closePop()});
+pop.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closePop()}});
+$('#aiInstr').addEventListener('click',()=>{
+  openPop('Custom instructions','<textarea class="field" id="inT" rows="5" maxlength="2000" placeholder="e.g. Explain simply and use examples."></textarea><button type="button" class="btn" id="inS">Save</button>');
+  $('#inT').value=getInstr();
+  $('#inS').onclick=()=>{try{localStorage.setItem(INSTR_KEY,$('#inT').value)}catch(e){toast('Could not save that here.');return}closePop();toast('Instructions saved')};
+});
+$('#aiFind').addEventListener('click',()=>{
+  openPop('Search chats','<input class="field" id="fdQ" placeholder="Search chats" autocomplete="off"><div id="fdL" class="ai-rows"></div>');
+  const draw=()=>{const q=$('#fdQ').value.trim().toLowerCase();
+    const hit=[...chats].sort((a,b)=>b.ts-a.ts).filter(c=>!q||c.title.toLowerCase().includes(q)||c.msgs.some(m=>(m.t||'').toLowerCase().includes(q)));
+    $('#fdL').innerHTML=hit.map(c=>`<button type="button" data-id="${esc(c.id)}">${esc(c.title)}</button>`).join('')||'<p class="ai-none">No chats found.</p>'};
+  $('#fdQ').oninput=draw;draw();
+  $('#fdL').onclick=e=>{const b=e.target.closest('[data-id]');if(!b||busy)return;curId=b.dataset.id;closePop();renderAll();closeSide()};
+});
+function chatMenu(id){
+  const c=chats.find(x=>x.id===id);if(!c)return;
+  openPop('Chat','<input class="field" id="cmN" maxlength="48" aria-label="Chat name"><div class="ai-two"><button type="button" class="btn" id="cmS">Rename</button><button type="button" class="btn ghost" id="cmD">Delete</button></div>');
+  $('#cmN').value=c.title;
+  $('#cmS').onclick=()=>{c.title=$('#cmN').value.trim()||c.title;saveChats();closePop();renderAll(true)};
+  $('#cmD').onclick=()=>{if(busy&&curId===id&&ctl)ctl.abort();chats=chats.filter(x=>x!==c);if(curId===id)curId=null;saveChats();closePop();renderAll()};
+}
+const loadDecks=()=>{try{const d=JSON.parse(localStorage.getItem(DECK_KEY)||'[]');return Array.isArray(d)?d.filter(x=>x&&Array.isArray(x.c)&&x.c.length):[]}catch(e){return []}};
+const saveDecks=d=>{try{localStorage.setItem(DECK_KEY,JSON.stringify(d.slice(0,30)))}catch(e){toast('Could not save that here.')}};
+async function makeCards(topic,signal){
+  const ask=[{role:'system',content:'Reply with only a JSON array of 8 flashcards, each {"q":"question","a":"short answer"}. No other text.'},{role:'user',content:topic}];
+  let last;
+  for(const id of ['haiku','gemma','mistral','dsflash']){
+    try{let t='';for await(const x of streamRemote(MODELS.find(m=>m.id===id),ask,signal))t+=x;
+      const a=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1)).filter(c=>c&&c.q&&c.a).map(c=>({q:String(c.q),a:String(c.a)}));
+      if(a.length)return a;last=new Error('No cards came back. Try a different topic.')}
+    catch(e){if(e&&e.name==='AbortError')throw e;last=e instanceof SyntaxError?new Error('The reply was not readable. Try again.'):e}
+  }
+  throw last;
+}
+function showDecks(){
+  const d=loadDecks();
+  openPop('Flashcards','<form id="dkF" class="ai-two"><input class="field" id="dkQ" placeholder="Topic, like cell biology" maxlength="200" autocomplete="off" required><button class="btn" type="submit">Make</button></form><p class="ai-none" id="dkS" role="status"></p><div class="ai-rows">'+(d.map((x,i)=>`<button type="button" data-d="${i}">${esc(x.n)} · ${x.c.length} cards</button>`).join('')||'<p class="ai-none">No saved decks yet.</p>')+'</div>');
+  $('#dkF').onsubmit=async e=>{e.preventDefault();const q=$('#dkQ'),n=q.value.trim(),go=$('#dkF button'),st=$('#dkS');if(!n||go.disabled)return;
+    go.disabled=true;st.textContent='Making cards…';
+    try{const c=await makeCards(n,AbortSignal.timeout?AbortSignal.timeout(60000):undefined);const all=loadDecks();all.unshift({n:n.slice(0,48),c});saveDecks(all);if(st.isConnected)showCard(0,0)}
+    catch(err){st.textContent=(err&&err.message)||'Something went wrong.';go.disabled=false}};
+  popB.querySelector('.ai-rows').onclick=e=>{const b=e.target.closest('[data-d]');if(b)showCard(+b.dataset.d,0)};
+}
+function showCard(k,i){
+  const all=loadDecks(),d=all[k];if(!d){showDecks();return}
+  openPop(d.n,`<button type="button" class="ai-card" id="cdF"></button><div class="ai-two"><button type="button" class="btn ghost" id="cdP">Back</button><span>${i+1} / ${d.c.length}</span><button type="button" class="btn" id="cdN">Next</button></div><div class="ai-two"><button type="button" class="btn ghost" id="cdL">All decks</button><button type="button" class="btn ghost" id="cdD">Delete deck</button></div>`);
+  let back=false;const f=$('#cdF'),paint=()=>{f.innerHTML=`<small>${back?'Answer':'Question · tap to flip'}</small>${esc(back?d.c[i].a:d.c[i].q)}`};paint();
+  f.onclick=()=>{back=!back;paint()};
+  $('#cdP').onclick=()=>showCard(k,(i-1+d.c.length)%d.c.length);$('#cdN').onclick=()=>showCard(k,(i+1)%d.c.length);
+  $('#cdL').onclick=showDecks;$('#cdD').onclick=()=>{all.splice(k,1);saveDecks(all);showDecks()};
+}
+$('#aiCards').addEventListener('click',showDecks);
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Speech){
+  const mic=$('#aiMic');let rec=null;mic.hidden=false;
+  mic.addEventListener('click',()=>{
+    if(rec){rec.stop();return}
+    rec=new Speech();rec.interimResults=true;rec.lang=navigator.language||'en-US';
+    const start=aiIn.value;
+    rec.onresult=e=>{aiIn.value=(start?start+' ':'')+[...e.results].map(r=>r[0].transcript).join('');sizeIn()};
+    rec.onerror=e=>{if(e.error!=='aborted'&&e.error!=='no-speech')toast('The microphone is not available here.')};
+    rec.onend=()=>{rec=null;mic.classList.remove('on')};
+    try{rec.start();mic.classList.add('on')}catch(e){rec=null}
+  });
+}
 
 /* --- account setup wizard (name + picture, nothing else) --- */
 const dlg=$('#aiDlgScrim'),nameIn=$('#aiName');
@@ -2725,7 +2819,6 @@ function openWiz(edit){
   dlg.classList.add('open');setTimeout(()=>nameIn.focus(),60);
 }
 const openAcct=()=>openWiz(!!account);
-$('#aiAcct').addEventListener('click',openAcct);
 function closeAcct(){
   dlg.classList.remove('open');
   if(!account&&!WS.edit){try{localStorage.setItem(SKIP_KEY,'1')}catch(e){}}
@@ -3107,12 +3200,11 @@ function closeAI(){
 }
 $('#tileAI').addEventListener('click',e=>openAI(e.currentTarget));
 $('#aiClose').addEventListener('click',closeAI);
-$('#aiSettings').addEventListener('click',()=>{closeOverlays();openM($('#tileSettings'))});
 addEventListener('keydown',e=>{
   if(e.key!=='Escape'||e.defaultPrevented||!ai.classList.contains('open')||modal.classList.contains('open'))return;
   if(openDD){closeDD(true);return}
   if(dlg.classList.contains('open')){closeAcct();return}
-  if(ai.classList.contains('side')){closeSide();return}
+  if(ai.classList.contains('drawer')){closeSide();return}
   closeAI();
 });
 function aiRefreshMascots(){
@@ -4094,6 +4186,7 @@ function syncNav(){
   let on=document.body.dataset.view||'home';
   if(modal.classList.contains('open'))on='set';else for(const k in OV)if(OV[k][0].classList.contains('open'))on=k;
   if(on==='tt')on='apps';if(on==='web')on='browse';if(on==='play')on='games';
+  document.body.dataset.sec=on;
   document.body.classList.toggle('mu-on',on==='mu');
   document.body.classList.toggle('set-on',on==='set');
   $$('.sb-i[data-nav]',side).forEach(b=>b.classList.toggle('on',b.dataset.nav===on));
