@@ -10,6 +10,8 @@ import urllib.request
 
 ALLOWED = ("https://cdn.jsdelivr.net/gh/bestsabplayerox/html@",
            "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/",
+           "https://cdn.jsdelivr.net/gh/gmshelf/seraph@main/",
+           "https://cdn.jsdelivr.net/gh/gmshelf/truffled@main/",
            "https://raw.githubusercontent.com/gn-math/html/main/",
            "https://brainworxedu.github.io/games/")
 LIMIT = 30 * 1024 * 1024

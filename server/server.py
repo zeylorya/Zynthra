@@ -28,6 +28,7 @@ import chat
 import crazygames
 import games
 import music
+import tglsc
 import tiktok
 
 UPSTREAMS = {
@@ -138,6 +139,13 @@ class Handler(BaseHTTPRequestHandler):
             if too_many("crazygames:" + self._ip()):
                 return self._send(429, b'{"error":"too many requests"}', "application/json")
             found = crazygames.games()
+            return self._send(200 if found else 502, json.dumps({"games": found}).encode(), "application/json")
+        if path == "/tglsc":
+            if not self._origin_ok():
+                return self._send(403, b"origin not allowed")
+            if too_many("tglsc:" + self._ip()):
+                return self._send(429, b'{"error":"too many requests"}', "application/json")
+            found = tglsc.games()
             return self._send(200 if found else 502, json.dumps({"games": found}).encode(), "application/json")
         # an <img> sends no origin; only games on the CrazyGames list are looked up
         if path == "/cgcover":
