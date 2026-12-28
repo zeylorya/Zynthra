@@ -25,7 +25,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 import chat
-import crazygames
+import sites
 import games
 import music
 import tglsc
@@ -133,12 +133,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(429, b'{"error":"too many requests"}', "application/json")
             status, data = music.serve(self.path.partition("?")[2])
             return self._send(status, json.dumps(data).encode(), "application/json")
-        if path == "/crazygames":
+        if path in ("/poki", "/playgama"):
             if not self._origin_ok():
                 return self._send(403, b"origin not allowed")
-            if too_many("crazygames:" + self._ip()):
+            name = path[1:]
+            if too_many(name + ":" + self._ip()):
                 return self._send(429, b'{"error":"too many requests"}', "application/json")
-            found = crazygames.games()
+            found = sites.games(name)
             return self._send(200 if found else 502, json.dumps({"games": found}).encode(), "application/json")
         if path == "/tglsc":
             if not self._origin_ok():
@@ -147,9 +148,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(429, b'{"error":"too many requests"}', "application/json")
             found = tglsc.games()
             return self._send(200 if found else 502, json.dumps({"games": found}).encode(), "application/json")
-        # an <img> sends no origin; only games on the CrazyGames list are looked up
-        if path == "/cgcover":
-            url = crazygames.cover(self.path.partition("?")[2].split("&")[0].removeprefix("s="))
+        # an <img> sends no origin; only games on the Poki list are looked up
+        if path == "/pkcover":
+            url = sites.cover(self.path.partition("?")[2].split("&")[0].removeprefix("s="))
             if not url:
                 return self._send(404, b"no cover")
             self.send_response(302)
