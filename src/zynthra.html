@@ -5335,8 +5335,8 @@ function navMove(on){
   navAnim?.cancel();navAnim=null;
   if(prefs.calm||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(on)isShape();
-  const el=$('#side'),x=Math.max(0,(el.offsetWidth-fab.offsetWidth)/2),y=Math.max(0,el.offsetHeight-fab.offsetHeight);
-  const tab={clipPath:`inset(0px ${x}px ${y}px ${x}px round 0px 0px 18px 18px)`},all={clipPath:'inset(0px 0px 0px 0px round 0px 0px 24px 24px)'};
+  /* the same curved outline at both ends, so the curves are there the whole way */
+  const el=$('#side'),tab={clipPath:`path('${navPath(true)}')`},all={clipPath:`path('${navPath(false)}')`};
   navAnim=el.animate(on?[tab,all]:[all,tab],{duration:on?300:220,delay:on?0:60,easing:'cubic-bezier(.25,.8,.25,1)',fill:on?'none':'both'});
 }
 fab.addEventListener('click',()=>setNav(!document.body.classList.contains('nav-open')));
@@ -5400,12 +5400,18 @@ fab.addEventListener('click',isPaint);
 /* open: the tab stays as it is and the panel is cut out as one shape with it */
 side.insertAdjacentHTML('beforeend','<svg class="is-line" aria-hidden="true"><path/></svg>');
 const isLine=$('.is-line path',side);
+/* the open menu's outline; folded, the same points are drawn in to the tab's own outline */
+function navPath(folded){
+  const W=side.offsetWidth,H=side.offsetHeight,h=$('.is-h',side).offsetHeight,s=(W-fab.offsetWidth)/2+TAB_C,e=W-s,f=TAB_C,a=.5;
+  const th=fab.offsetHeight,r=18,y=th-r;
+  if(folded)return `M${s-f},0H${e+f}A${f},${f} 0 0 0 ${e},${f}V${y}A0,0 0 0 0 ${e},${y}H${e}A0,0 0 0 1 ${e},${y}V${y}A${r},${r} 0 0 1 ${e-r},${th}H${s+r}A${r},${r} 0 0 1 ${s},${y}V${y}A0,0 0 0 1 ${s},${y}H${s}A0,0 0 0 0 ${s},${y}V${f}A${f},${f} 0 0 0 ${s-f},0Z`;
+  const c=16,R=24;
+  return `M${s-f},0H${e+f}A${f},${f} 0 0 0 ${e},${f}V${h-c}A${c},${c} 0 0 0 ${e+c},${h}H${W-R}A${R-a},${R} 0 0 1 ${W-a},${h+R}V${H-R}A${R-a},${R-a} 0 0 1 ${W-R},${H-a}H${R}A${R-a},${R-a} 0 0 1 ${a},${H-R}V${h+R}A${R-a},${R} 0 0 1 ${R},${h}H${s-c}A${c},${c} 0 0 0 ${s},${h-c}V${f}A${f},${f} 0 0 0 ${s-f},0Z`;
+}
 function isShape(){
-  const top=getComputedStyle(fab).top;side.style.top=top;
-  const W=side.offsetWidth,H=side.offsetHeight;if(!W||!H)return;
-  const h=$('.is-h',side).offsetHeight,s=(W-fab.offsetWidth)/2+TAB_C,e=W-s,c=16,R=24,a=.5;
-  const f=TAB_C;
-  const d=`M${s-f},0H${e+f}${f?`A${f},${f} 0 0 0 ${e},${f}`:''}V${h-c}A${c},${c} 0 0 0 ${e+c},${h}H${W-R}A${R-a},${R} 0 0 1 ${W-a},${h+R}V${H-R}A${R-a},${R-a} 0 0 1 ${W-R},${H-a}H${R}A${R-a},${R-a} 0 0 1 ${a},${H-R}V${h+R}A${R-a},${R} 0 0 1 ${R},${h}H${s-c}A${c},${c} 0 0 0 ${s},${h-c}V${f}${f?`A${f},${f} 0 0 0 ${s-f},0`:''}Z`;
+  side.style.top=getComputedStyle(fab).top;
+  if(!side.offsetWidth||!side.offsetHeight)return;
+  const d=navPath(false);
   side.style.clipPath=`path('${d}')`;isLine.setAttribute('d',d);
 }
 new ResizeObserver(isShape).observe(side);
