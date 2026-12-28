@@ -4642,9 +4642,12 @@ addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true},
 ['pointercancel','blur'].forEach(n=>addEventListener(n,()=>{ptr.on=false}));
 addEventListener('pointerup',e=>{if(e.pointerType==='touch')ptr.on=false},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{ptr.on=false});
-function stir(d,w){
-  const dx=d.x-ptr.x,dy=d.y-ptr.y,q=dx*dx+dy*dy,R2=140;
-  if(q<R2*R2){const r=Math.sqrt(q)||1,f=(1-r/R2)*1.4;d.vx+=dx/r*f;d.vy+=dy/r*f}
+/* a pushed flake is only offset from its own path, so it eases straight back once the cursor moves on (under half a second) */
+function stir(d,px,on){
+  let tx=0,ty=0;const R2=140;
+  if(on){const dx=px-ptr.x,dy=d.y-ptr.y,q=dx*dx+dy*dy;
+    if(q<R2*R2){const r=Math.sqrt(q)||1,f=(1-r/R2)*90;tx=dx/r*f;ty=dy/r*f}}
+  d.ox+=(tx-d.ox)*.17;d.oy+=(ty-d.oy)*.17;
 }
 function paint(k,x,w,h,t,p){
   x.clearRect(0,0,w,h);
@@ -4652,11 +4655,13 @@ function paint(k,x,w,h,t,p){
     const ARM=[[[0,0]],[[0,0],[1,0],[-1,0],[0,1],[0,-1]],[[0,0],[1,1],[-1,1],[1,-1],[-1,-1]],[[0,0],[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2],[1.4,1.4],[-1.4,1.4],[1.4,-1.4],[-1.4,-1.4]]];
     const live=x===fxX&&prefs.fxMouse,steer=live&&ptr.on;
     if(x===fxX)wind+=((steer?(ptr.x/w-.5)*2.4:0)-wind)*.04;
-    for(const d of p){d.vx=d.vx||0;d.vy=d.vy||0;if(steer)stir(d,w);
-      d.x+=d.vx+(live?wind*(.35+d.v*2):0);d.y+=d.v+d.vy;d.vx*=.92;d.vy*=.92;
-      if(d.y>h+8){d.y=-8;d.x=R(0,w)}else if(d.y<-12)d.y=h+6;
-      if(d.x>w+12)d.x-=w+20;else if(d.x<-12)d.x+=w+20;const px=d.x+Math.sin(t*.5+d.p)*6;x.fillStyle=`rgba(255,255,255,${d.a})`;x.shadowColor='rgba(255,255,255,.7)';x.shadowBlur=d.t?6:0;
-      for(const[i,j]of ARM[d.t])x.fillRect(px+i*d.u,d.y+j*d.u,d.u,d.u)}
+    for(const d of p){d.ox=d.ox||0;d.oy=d.oy||0;
+      d.x+=live?wind*(.35+d.v*2):0;d.y+=d.v;
+      if(d.y>h+8){d.y=-8;d.x=R(0,w)}
+      if(d.x>w+12)d.x-=w+20;else if(d.x<-12)d.x+=w+20;
+      stir(d,d.x,steer);
+      const px=d.x+Math.sin(t*.5+d.p)*6;x.fillStyle=`rgba(255,255,255,${d.a})`;x.shadowColor='rgba(255,255,255,.7)';x.shadowBlur=d.t?6:0;
+      for(const[i,j]of ARM[d.t])x.fillRect(px+d.ox+i*d.u,d.y+d.oy+j*d.u,d.u,d.u)}
     x.shadowBlur=0;return;
   }
   if(k==='flow')for(const d of p){d.x=(d.x+Math.cos((d.y+t*20)/140)*d.s*.6+w)%w;d.y=(d.y+Math.sin((d.x+t*12)/170)*d.s*.6+h)%h;x.fillStyle=`rgba(255,255,255,${d.a})`;x.fillRect(d.x,d.y,1.8,1.8)}
