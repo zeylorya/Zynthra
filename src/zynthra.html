@@ -1485,8 +1485,16 @@ html.frost body:not(.wp-none):is([data-sec=home],:not([data-sec])) #fab{top:8px}
 body:not(.wp-none) #vHome{text-shadow:0 1px 6px rgba(0,0,0,.9)}
 html.frost body:not(.wp-none) .modal{background:rgba(8,8,10,.3);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
 html.frost body:not(.wp-none) #side.side{background:rgba(8,8,10,.6);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
-html body #fx{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:24px}
-body[data-sec]:not([data-sec=home]) :is(#frame,#fx){display:none}
+html body:is([data-sec=home],:not([data-sec])) #fx{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:24px}
+body[data-sec]:not([data-sec=home]) #frame{display:none}
+/* other sections: the effect sits behind the page, not over its text */
+body[data-sec]:not([data-sec=home]):has(#fx:not([hidden])){background:transparent}
+body[data-sec]:not([data-sec=home]) #fx{z-index:-1;background:#000}
+body[data-sec=hv]:has(#fx:not([hidden])) #hv{background:transparent}
+body[data-sec=hv] .view{visibility:hidden}
+/* Browse full screen keeps the whole page, so the wallpaper stays behind it */
+body.bw-max #vWeb{position:fixed;inset:0;margin:0;max-width:none;width:auto;height:auto;z-index:60}
+body.bw-max #fab{display:none}
 html body #vHome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;padding:6px 14px;position:relative;z-index:1}
 html body #vHome[hidden]{display:none}
 .hm-title{display:flex;align-items:center;justify-content:center;gap:.22em;font-size:clamp(3.4rem,13vw,6.4rem)}
@@ -4216,7 +4224,12 @@ $('#bwReload').addEventListener('click',()=>{if(cur&&cur.url)cur.ready?bwSend({t
 $('#bwHome').addEventListener('click',()=>{cur.url='';showCur()});
 $('#bwNew').addEventListener('click',newTab);
 $('#bwTabs').addEventListener('click',e=>{const d=e.target.dataset;if(d.shut!==undefined)shutTab(+d.shut);else if(d.tab!==undefined){cur=tabs[+d.tab];showCur()}});
-$('#bwFull').addEventListener('click',()=>{const v=$('#vWeb');document.fullscreenElement?document.exitFullscreen():v.requestFullscreen&&v.requestFullscreen()});
+$('#bwFull').addEventListener('click',()=>{
+  const on=document.body.classList.toggle('bw-max'),d=document.documentElement;
+  if(!on){if(document.fullscreenElement)document.exitFullscreen()}
+  else if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});
+});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('bw-max')});
 $('.nt-row').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openSite(b.dataset.go)});
 $('#bwTab').addEventListener('click',()=>open(PROXY+(prefs.transport==='epoxy'?'/?epoxy':'/')+'#go='+encodeURIComponent(cur.url)+'&engine='+prefs.engine,'_blank','noopener'));
 newTab();
