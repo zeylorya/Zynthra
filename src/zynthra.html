@@ -1588,6 +1588,12 @@ html body .bw-page{border:0;border-radius:0;background:transparent}
 .np.drag{cursor:grabbing}
 /* a page or game underneath would swallow the drag */
 body.np-held iframe{pointer-events:none}
+/* the chosen chip keeps readable text when the logo colour tints the page */
+html body.tint :is(#vGames,#vApps,#vHome) .chip[aria-pressed=true]{color:var(--on-a)}
+/* no outline on the search bar, tab or menu */
+html body .hm-box .hm-line,html body #fab svg.tb-line,html body #side svg.is-line{display:none}
+/* over the background effects they are frosted too; a slightly lighter tint keeps their shape visible */
+html.frost body.wp-none :is(.hm-box,#fab),html.frost body.wp-none #side.side{background:rgba(30,30,36,.5);-webkit-backdrop-filter:blur(var(--wb));backdrop-filter:blur(var(--wb))}
 </style>
 
 <div id="wall" aria-hidden="true"></div><video id="wallv" muted loop playsinline aria-hidden="true" hidden></video><div id="wallo" aria-hidden="true"></div><canvas id="fx" aria-hidden="true" hidden></canvas>
