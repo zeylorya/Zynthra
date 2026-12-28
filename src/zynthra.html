@@ -4803,7 +4803,10 @@ const GM=(()=>{
     mark();if(source==='saved')draw();
   });
   $('#gmBack').addEventListener('click',()=>showView('games'));
+  /* Poki and Playgama put their own page around a game: while full screen, the proxy shows the game alone */
+  const fill=on=>$('iframe',stage)?.contentWindow.postMessage({zyn:1,type:'fill',on},PROXY);
   $('#gmFull').addEventListener('click',()=>stage.requestFullscreen?.().catch(()=>toast('Full screen is not available here')));
+  document.addEventListener('fullscreenchange',()=>fill(document.fullscreenElement===stage&&/^https:\/\/(poki|playgama)\.com\//.test(playing)));
   return{view(v){
     if(v==='games'&&!count){draw();loadBig('9');loadBig('10');loadTG()}
     if(v!=='play')close();
