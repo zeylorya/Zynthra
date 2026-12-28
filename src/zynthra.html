@@ -1658,11 +1658,7 @@ body:not(.nav-open) #side>:not(.is-h,svg){opacity:0;transition:opacity .08s}
             <canvas id="ring" width="480" height="480" aria-hidden="true"></canvas>
             <div class="sv" id="sv"><i id="svK" tabindex="0" role="slider" aria-label="Saturation and brightness. Use the arrow keys."></i></div>
             <i id="hueK" tabindex="0" role="slider" aria-label="Hue. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="360"></i>
-          </div></div></div></details><details class="fold"><summary><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M4 18l5-6 4 4 3-3 4 5"/></svg><span><b>Wallpaper</b><small>Still or animated</small></span><output id="vWall"></output><i></i></summary><div class="fold-b"><p class="sub">PNG, JPG or MP4. Picking one turns the effects off. Find more on <a href="https://wallhaven.cc" target="_blank" rel="noopener noreferrer">Wallhaven</a> (images) or <a href="https://moewalls.com" target="_blank" rel="noopener noreferrer">MoeWalls</a> (videos), or <a href="https://steamcommunity.com/app/431960/workshop/" target="_blank" rel="noopener noreferrer">Wallpaper Engine</a> (animated and still).</p><input id="wpFind" type="search" placeholder="Search wallpapers" aria-label="Search wallpapers"><div class="tiles" id="wpGrid"></div><div class="row" style="margin-top:12px"><button class="btn" id="wpUp" type="button">Add wallpapers…</button><button class="btn" id="wpDl" type="button">Download this one</button><button class="btn ghost" id="wpRm" type="button" hidden>Remove this one</button></div><input type="file" id="wpFile" accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4" multiple hidden></div></details><details class="fold"><summary><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg><span><b>Effects and logo</b><small>Moving background, logo and halo colours</small></span><i></i></summary><div class="fold-b"><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div><div class="crow"><span class="who" id="whoSeg"><button type="button" data-who="logo" aria-pressed="true">Logo color</button><button type="button" data-who="halo" aria-pressed="false">Halo color</button></span><span class="hexprev" id="hexPrevL" title="Open the color wheel" role="button" tabindex="0"></span><input class="hexin" id="hexInL" type="text" spellcheck="false" autocomplete="off" aria-label="Logo hex color"><button type="button" class="btn ghost" id="logoReset">Reset</button></div><div id="wheelBoxL" hidden><div class="wheel" id="wheelL">
-            <canvas id="ringL" width="480" height="480" aria-hidden="true"></canvas>
-            <div class="sv" id="svL"><i id="svKL" tabindex="0" role="slider" aria-label="Saturation and brightness. Use the arrow keys."></i></div>
-            <i id="hueKL" tabindex="0" role="slider" aria-label="Hue. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="360"></i>
-          </div></div><div class="line" style="margin-top:12px"><div><b>Color icons and text too</b></div><button type="button" class="tg" role="switch" data-t="tint" aria-label="Color icons and text too"></button></div></div></details></div><h4>Text</h4><div class="card"><details class="fold"><summary><svg viewBox="0 0 24 24"><path d="M4 7V5h11v2M9.500 5v14M14 12v-1h7v1M17.500 11v8"/></svg><span><b>Font</b><small>Used for all text</small></span><output id="vFont"></output><i></i></summary><div class="fold-b"><div id="ddFont"></div><form class="sb-add" id="gfAdd" autocomplete="off"><input id="gfName" type="text" list="gfList" placeholder="Any Google Font, like Poppins" aria-label="Google Font name"><button type="submit" class="chip">Use</button></form><datalist id="gfList"></datalist><p class="hint">More names at <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">fonts.google.com</a>. Without internet, Google Fonts fall back to your device font.</p>
+          </div></div></div></details><details class="fold"><summary><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M4 18l5-6 4 4 3-3 4 5"/></svg><span><b>Wallpaper</b><small>Still or animated</small></span><output id="vWall"></output><i></i></summary><div class="fold-b"><p class="sub">PNG, JPG or MP4. Picking one turns the effects off. Find more on <a href="https://wallhaven.cc" target="_blank" rel="noopener noreferrer">Wallhaven</a> (images) or <a href="https://moewalls.com" target="_blank" rel="noopener noreferrer">MoeWalls</a> (videos), or <a href="https://steamcommunity.com/app/431960/workshop/" target="_blank" rel="noopener noreferrer">Wallpaper Engine</a> (animated and still).</p><input id="wpFind" type="search" placeholder="Search wallpapers" aria-label="Search wallpapers"><div class="tiles" id="wpGrid"></div><div class="row" style="margin-top:12px"><button class="btn" id="wpUp" type="button">Add wallpapers…</button><button class="btn" id="wpDl" type="button">Download this one</button><button class="btn ghost" id="wpRm" type="button" hidden>Remove this one</button></div><input type="file" id="wpFile" accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4" multiple hidden></div></details><details class="fold"><summary><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg><span><b>Effects and logo</b><small>Moving background and logo outline</small></span><i></i></summary><div class="fold-b"><p class="sub" id="fxNote">Pick None to save battery.</p><div class="tiles" id="fxGrid"></div><div class="line" style="margin-top:12px"><div><b>Logo outline</b></div><button type="button" class="tg" role="switch" data-t="logoOutline" aria-label="Logo outline"></button></div></div></details></div><h4>Text</h4><div class="card"><details class="fold"><summary><svg viewBox="0 0 24 24"><path d="M4 7V5h11v2M9.500 5v14M14 12v-1h7v1M17.500 11v8"/></svg><span><b>Font</b><small>Used for all text</small></span><output id="vFont"></output><i></i></summary><div class="fold-b"><div id="ddFont"></div><form class="sb-add" id="gfAdd" autocomplete="off"><input id="gfName" type="text" list="gfList" placeholder="Any Google Font, like Poppins" aria-label="Google Font name"><button type="submit" class="chip">Use</button></form><datalist id="gfList"></datalist><p class="hint">More names at <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">fonts.google.com</a>. Without internet, Google Fonts fall back to your device font.</p>
           <div class="row" style="margin-top:12px">
             <button class="btn ghost" id="fontClear" hidden>Remove my font</button>
           </div>
@@ -2367,10 +2363,7 @@ function makeWheel(x,get,set,fallback){
 }
 const accWheel=makeWheel('',()=>prefs.acc,v=>{prefs.acc=v;save();applyColors()},DEF.acc);
 let who='logo';/* which of the two the second wheel is editing */
-const logoWheel=makeWheel('L',()=>who==='halo'?haloColor():/^#[0-9a-f]{6}$/i.test(prefs.logo)?prefs.logo:'#ffffff',
-  v=>{prefs[who]=v;save();paintOutline();if(who==='halo')applyCloak()},()=>DEF[who]);
-$('#whoSeg').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;who=b.dataset.who;$$('#whoSeg button').forEach(n=>n.setAttribute('aria-pressed',n===b));logoWheel.sync()});
-const paintRing=()=>{accWheel.ring();logoWheel.ring()};
+const paintRing=()=>accWheel.ring();
 $('#accReset').addEventListener('click',()=>accWheel.reset());
 
 /* ================= settings sync + events ================= */
@@ -2403,7 +2396,7 @@ function syncUI(){
   $('#customTitle').hidden=prefs.cloak!=='custom';
   const F=fontDef(prefs.font==='custom'&&!customFont?'default':prefs.font);
   $('.sample').style.fontFamily=F.b;$('.sample .s1').style.fontFamily=F.d;$('.sample code').style.fontFamily=F.m;
-  accWheel.sync();logoWheel.sync();
+  accWheel.sync();
 }
 $('#wpGrid').addEventListener('click',e=>{const b=e.target.closest('.tile-w');if(!b)return;prefs.wp=b.dataset.id;save();applyWall();syncUI()});
 $('#wpUp').addEventListener('click',()=>$('#wpFile').click());
@@ -4590,12 +4583,13 @@ $('#np').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(b
 syncNav();
 
 /* ================= Zynthra: views, effects, settings, hats ================= */
-const haloColor=()=>/^#[0-9a-f]{6}$/i.test(prefs.halo)?prefs.halo:'#ffd86b';
-function tabHalo(){return`<ellipse cx="12" cy="4.3" rx="6.6" ry="2.1" fill="none" stroke="${haloColor()}" stroke-width="1.7"/>`}
+const HALO_STOPS='<stop offset="0" stop-color="#c93fd0"/><stop offset=".35" stop-color="#ee82e0"/><stop offset=".65" stop-color="#3fd3d3"/><stop offset="1" stop-color="#1490e0"/>';
+function tabHalo(){return`<linearGradient id="h" x1="0" y1="0" x2="0" y2="1">${HALO_STOPS}</linearGradient><ellipse cx="12" cy="4.3" rx="6.6" ry="2.1" fill="none" stroke="url(#h)" stroke-width="1.7"/>`}
 const SV=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 
-/* the halo over the z; its colour comes from --halo */
-const haloSvg='<svg class="halo" viewBox="0 0 100 40" aria-hidden="true"><ellipse cx="50" cy="20" rx="42" ry="13" fill="none" stroke="var(--halo,#ffd86b)" stroke-width="11"/></svg>';
+/* the halo over the z; one shared gradient, kept outside any hidden view so every copy can use it */
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="llHalo" x1="0" y1="0" x2="0" y2="1">${HALO_STOPS}</linearGradient></svg>`);
+const haloSvg='<svg class="halo" viewBox="0 0 100 40" aria-hidden="true"><ellipse cx="50" cy="20" rx="42" ry="13" fill="none" stroke="url(#llHalo)" stroke-width="11"/></svg>';
 const zMark=()=>`<span class="z1">z${haloSvg}</span>`;
 function drawBrand(){$('#wm').innerHTML=`<span class="l" style="--i:0"><span class="z1">z${haloSvg}</span></span>`+[...'ynthra'].map((c,i)=>`<span class="l" style="--i:${i+1}">${c}</span>`).join('');$('#wm').setAttribute('aria-label','zynthra')}
 
@@ -4614,8 +4608,7 @@ function behindLum(){
 }
 const ring=(r,c)=>Array.from({length:32},(_,i)=>`${(Math.cos(i*Math.PI/16)*r).toFixed(2)}px ${(Math.sin(i*Math.PI/16)*r).toFixed(2)}px 0 ${c}`).join();
 function paintOutline(){
-  const m=$('#wm'),root=document.documentElement.style;root.setProperty('--halo',haloColor());root.setProperty('--logo',/^#[0-9a-f]{6}$/i.test(prefs.logo)?prefs.logo:'#ffffff');paintTint(/^#[0-9a-f]{6}$/i.test(prefs.logo)?prefs.logo:'#ffffff');
-  document.body.classList.toggle('tint',!!prefs.tint);
+  const m=$('#wm'),root=document.documentElement.style;
   if(!prefs.logoOutline){m.style.textShadow='';root.removeProperty('--hat-ol');return}
   let l=null;try{l=behindLum()}catch(e){l=0}if(l===null)return;
   const bright=l>.42,c=bright?'#000':'#fff';
@@ -4705,7 +4698,6 @@ $('#cloakChips').addEventListener('click',e=>{const b=e.target.closest('[data-cl
 $('#fxGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;prefs.fx=b.dataset.fx;prefs.wp='none';save();applyWall();syncUI()});
 $$('.tg[data-t]').forEach(b=>b.addEventListener('click',()=>{prefs[b.dataset.t]=!prefs[b.dataset.t];save();syncSettings();paintOutline();drawRail()}));
 
-$('#logoReset').addEventListener('click',()=>logoWheel.reset());
 $('#fsBtn').addEventListener('click',()=>{
   const no=()=>toast('Full screen is blocked here. Press F11 instead.');
   try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(no)}catch(e){no()}
@@ -4870,13 +4862,6 @@ const GM=(()=>{
   }};
 })();
 window.__zynGM=GM;
-
-/* "Color icons and text too": an SVG filter redraws any site's icon in shades of the chosen colour */
-function paintTint(c){
-  let m=$('#zynTint feColorMatrix');
-  if(!m){document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="zynTint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter></svg>');m=$('#zynTint feColorMatrix')}
-  m.setAttribute('values',hex(c).map(v=>[.2126,.7152,.0722].map(l=>(v/255*.55*l).toFixed(4)).join(' ')+' 0 '+(v/255*.45).toFixed(4)).join(' ')+' 0 0 0 1 0');
-}
 
 /* sidebar: expand or minimize, and the shortcut tiles at the top */
 const scHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
