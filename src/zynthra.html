@@ -1602,6 +1602,8 @@ html body .hm-title .mascot{filter:drop-shadow(0 0 10px rgba(214,90,255,.45)) dr
 .hm-glow:has(+.hm-box:is(:hover,:focus-within)){opacity:1}
 html body .hm-box:is(:hover,:focus-within) .hm-line{display:block}
 html body .hm-box:is(:hover,:focus-within) .hm-line path{stroke:rgba(255,255,255,.55)}
+/* the lit edge of the box already shows focus, so the text field draws no second ring */
+html body #hmBox input:is(:focus,:focus-visible){outline:none}
 /* start-up */
 .hm-title .wm .l{display:inline-block}
 body.intro .hm-title .wm .l{animation:ltIn .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(.25s + var(--i)*.17s)}
