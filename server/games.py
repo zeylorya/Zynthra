@@ -55,6 +55,29 @@ def without_loader(page):
     return re.sub(rb"<script\b([^>]*)>(.*?)</script>", keep, page, flags=re.S | re.I)
 
 
+# Many games have a fixed size and sit in the corner of a white page. This stretches such a game to the
+# window, keeping its shape. A game that already fills most of the window is left alone.
+FIT = b"""<script>(()=>{
+let el,ratio,tries=0;
+const put=()=>{if(!el||!el.isConnected)return;
+  const w=Math.min(innerWidth,innerHeight*ratio),h=w/ratio;
+  const set=(k,v)=>el.style.setProperty(k,v,'important');
+  for(let p=el.parentElement;p;p=p.parentElement){p.style.setProperty('transform','none','important')}
+  set('position','fixed');set('left',(innerWidth-w)/2+'px');set('top',(innerHeight-h)/2+'px');
+  set('width',w+'px');set('height',h+'px');set('max-width','none');set('max-height','none');
+  set('margin','0');set('padding','0');set('border','0');set('z-index','1000');
+  document.documentElement.style.background=document.body.style.background='#000';};
+const find=()=>{
+  const all=[...document.querySelectorAll('canvas,ruffle-player,ruffle-embed,embed,object')];
+  const best=all.map(e=>[e,e.getBoundingClientRect()]).filter(x=>x[1].width>=300&&x[1].height>=200)
+    .sort((a,b)=>b[1].width*b[1].height-a[1].width*a[1].height)[0];
+  if(best){const r=best[1];if(r.width<innerWidth*.9&&r.height<innerHeight*.9){el=best[0];ratio=r.width/r.height;put()}}
+  if(!el&&++tries<120)setTimeout(find,1000);};
+addEventListener('resize',()=>{el?put():find()});
+setTimeout(find,1500);
+})()</script>"""
+
+
 def sources(url):
     """The address, then the same GitHub file through the other host, for when one refuses or is down."""
     m = re.match(r"https://cdn\.jsdelivr\.net/gh/([^/]+)/([^/@]+)(?:@([^/]+))?/(.+)", url)
@@ -94,4 +117,4 @@ def serve(query):
     if len(page) > LIMIT:
         return 502, b"that game is too big", "text/plain"
     page = without_loader(page) if "/gn-math/" in url or "//brainworxedu." in url else without_ads(page)
-    return 200, with_base(page, url), "text/html; charset=utf-8"
+    return 200, with_base(page, url) + FIT, "text/html; charset=utf-8"
