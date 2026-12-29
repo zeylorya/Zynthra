@@ -1651,6 +1651,38 @@ html.frost body:not(.wp-none) #vMovies{background:rgba(8,8,10,.4);-webkit-backdr
   .mv-find{margin-left:0;width:100%}
   .mv-row{grid-auto-columns:120px}
 }
+#vMovies .zyn-movies-wrap{max-width:1400px}
+#vMovies .zyn-movies-top{align-items:center}
+#vMovies .zyn-movie-status{padding:12px 2px;color:var(--ink-2);min-height:28px}
+#vMovies .zyn-movie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px}
+#vMovies .zyn-movie-card{min-width:0;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+#vMovies .zyn-movie-card img,#vMovies .zyn-movie-poster-fallback{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:#1b1b22}
+#vMovies .zyn-movie-card b{display:block;margin:8px 2px 2px;font-size:.94rem;line-height:1.25}
+#vMovies .zyn-movie-card small{display:block;margin:0 2px;color:var(--ink-2)}
+#vMovies .zyn-movie-card:hover img{transform:translateY(-3px);transition:transform .18s}
+#vMovies .zyn-movie-empty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--ink-2)}
+#vMovies .zyn-movie-hero{display:flex;align-items:flex-end;gap:22px;min-height:270px;padding:26px;border-radius:18px;background-position:center;background-size:cover;overflow:hidden}
+#vMovies .zyn-movie-hero[hidden]{display:none}
+#vMovies .zyn-movie-hero h3{font-size:clamp(1.6rem,4vw,2.8rem);margin:8px 0;color:white}
+#vMovies .zyn-movie-hero p{max-width:55ch;color:#eee}
+#vMovies .zyn-movie-hero button{border:0;border-radius:999px;padding:11px 20px;cursor:pointer;font-weight:700}
+#vMovies .zyn-movie-hero .zyn-hero-play{background:white;color:#111}
+.zyn-movie-player[hidden]{display:none!important}
+.zyn-movie-player{position:fixed;inset:0;z-index:100000;background:rgba(4,5,8,.97);display:grid;place-items:center;padding:clamp(0px,2vw,24px)}
+.zyn-movie-player-shell{width:min(1500px,100%);height:min(900px,100%);display:flex;flex-direction:column;min-height:0;background:#08090d;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;box-shadow:0 28px 100px #000b}
+.zyn-movie-player-bar{height:62px;flex:0 0 62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;color:#f7f7fa;background:#11131a;border-bottom:1px solid #ffffff18}
+.zyn-movie-player-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.zyn-movie-player-heading>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.zyn-movie-player-heading strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zyn-movie-player-heading small{font-size:11px;color:#a4a8b5}
+.zyn-movie-player-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#8b5cf6;color:white;font-weight:900}
+.zyn-movie-player-actions{display:flex;gap:8px}
+.zyn-movie-player-actions button{width:38px;height:38px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff0b;color:white;font-size:22px;cursor:pointer}
+.zyn-movie-player-screen{position:relative;flex:1;min-height:0;background:#000}
+.zyn-movie-player-screen iframe{display:block;width:100%;height:100%;border:0;background:#000}
+.zyn-movie-player-loading{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f5f5f7;background:#050609;text-align:center;padding:24px}
+.zyn-movie-player-loading small{color:#9296a4;font-size:12px}
+@media(max-width:640px){#vMovies .zyn-movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.zyn-movie-player{padding:0}.zyn-movie-player-shell{width:100%;height:100%;border:0;border-radius:0}.zyn-movie-player-bar{height:56px;flex-basis:56px;padding:0 12px}}
 </style>
 
 <div id="wall" aria-hidden="true"></div><video id="wallv" muted loop playsinline aria-hidden="true" hidden></video><div id="wallo" aria-hidden="true"></div><canvas id="fx" aria-hidden="true" hidden></canvas>
@@ -3264,97 +3296,7 @@ async function openMini(force){
   }
   if(!win&&(!force||force==='popup')){
     try{const w=window.open('','raccoonMini','popup=yes,width=400,height=620,left='+Math.max(0,screen.availWidth-440)+',top=80');
-      if(w&&w.document){w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style id="zyn-movies-player-style">
-#vMovies .zyn-movies-wrap{max-width:1400px}
-#vMovies .zyn-movies-top{align-items:center}
-#vMovies .zyn-movie-status{padding:12px 2px;color:var(--ink-2);min-height:28px}
-#vMovies .zyn-movie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px}
-#vMovies .zyn-movie-card{min-width:0;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
-#vMovies .zyn-movie-card img,#vMovies .zyn-movie-poster-fallback{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:#1b1b22}
-#vMovies .zyn-movie-card b{display:block;margin:8px 2px 2px;font-size:.94rem;line-height:1.25}
-#vMovies .zyn-movie-card small{display:block;margin:0 2px;color:var(--ink-2)}
-#vMovies .zyn-movie-card:hover img{transform:translateY(-3px);transition:transform .18s}
-#vMovies .zyn-movie-empty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--ink-2)}
-#vMovies .zyn-movie-hero{display:flex;align-items:flex-end;gap:22px;min-height:270px;padding:26px;border-radius:18px;background-position:center;background-size:cover;overflow:hidden}
-#vMovies .zyn-movie-hero[hidden]{display:none}
-#vMovies .zyn-movie-hero h3{font-size:clamp(1.6rem,4vw,2.8rem);margin:8px 0;color:white}
-#vMovies .zyn-movie-hero p{max-width:55ch;color:#eee}
-#vMovies .zyn-movie-hero button{border:0;border-radius:999px;padding:11px 20px;cursor:pointer;font-weight:700}
-#vMovies .zyn-movie-hero .zyn-hero-play{background:white;color:#111}
-.zyn-movie-player[hidden]{display:none!important}
-.zyn-movie-player{position:fixed;inset:0;z-index:100000;background:rgba(4,5,8,.97);display:grid;place-items:center;padding:clamp(0px,2vw,24px)}
-.zyn-movie-player-shell{width:min(1500px,100%);height:min(900px,100%);display:flex;flex-direction:column;min-height:0;background:#08090d;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;box-shadow:0 28px 100px #000b}
-.zyn-movie-player-bar{height:62px;flex:0 0 62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;color:#f7f7fa;background:#11131a;border-bottom:1px solid #ffffff18}
-.zyn-movie-player-heading{display:flex;align-items:center;gap:12px;min-width:0}
-.zyn-movie-player-heading>div{display:flex;flex-direction:column;gap:3px;min-width:0}
-.zyn-movie-player-heading strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zyn-movie-player-heading small{font-size:11px;color:#a4a8b5}
-.zyn-movie-player-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#8b5cf6;color:white;font-weight:900}
-.zyn-movie-player-actions{display:flex;gap:8px}
-.zyn-movie-player-actions button{width:38px;height:38px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff0b;color:white;font-size:22px;cursor:pointer}
-.zyn-movie-player-screen{position:relative;flex:1;min-height:0;background:#000}
-.zyn-movie-player-screen iframe{display:block;width:100%;height:100%;border:0;background:#000}
-.zyn-movie-player-loading{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f5f5f7;background:#050609;text-align:center;padding:24px}
-.zyn-movie-player-loading small{color:#9296a4;font-size:12px}
-@media(max-width:640px){#vMovies .zyn-movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.zyn-movie-player{padding:0}.zyn-movie-player-shell{width:100%;height:100%;border:0;border-radius:0}.zyn-movie-player-bar{height:56px;flex-basis:56px;padding:0 12px}}
-</style></head><body><script id="zyn-movies-player-script">
-(()=>{
- const KEY="a14a42b240fa4e093e38db24c023fb24",API='https://api.themoviedb.org/3',IMG='https://image.tmdb.org/t/p/';
- const $=s=>document.querySelector(s),grid=$('#zynMovieGrid'),status=$('#zynMovieStatus'),heading=$('#zynMovieHeading'),search=$('#zynMovieSearch'),hero=$('#zynMovieHero');
- const player=$('#zynMoviePlayer'),screen=$('#zynMoviePlayerScreen'),loading=$('#zynMoviePlayerLoading'),playerTitle=$('#zynMoviePlayerTitle'),playerStatus=$('#zynMoviePlayerStatus');
- if(!grid||!player)return;
- let tab='trending',timer=0,serial=0,frame=null,ready=false,playUrl='',wakeTimer=0;
- const STORE='zynthra.movies.saved.v1';
- const saved=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}};
- const store=a=>{try{localStorage.setItem(STORE,JSON.stringify(a))}catch(e){}};
- const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const name=m=>m.title||m.name||'Untitled',type=m=>m.media_type||(m.first_air_date?'tv':'movie'),year=m=>(m.release_date||m.first_air_date||'').slice(0,4);
- const poster=m=>m.poster_path?IMG+'w342'+m.poster_path:'';
- async function api(path,params={}){const u=new URL(API+path);u.searchParams.set('api_key',KEY);u.searchParams.set('language','en-US');Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);if(!r.ok)throw new Error('TMDB returned HTTP '+r.status);return r.json()}
- function draw(items){
-  if(!items.length){grid.innerHTML='<div class="zyn-movie-empty">No titles found.</div>';return}
-  grid.innerHTML=items.map(m=>{const t=type(m),id=Number(m.id),p=poster(m),isSaved=saved().some(x=>x.id===id&&x.type===t);return '<button type="button" class="zyn-movie-card" data-id="'+id+'" data-type="'+t+'">'+(p?'<img loading="lazy" src="'+esc(p)+'" alt="'+esc(name(m))+' poster">':'<span class="zyn-movie-poster-fallback"></span>')+'<b>'+esc(name(m))+'</b><small>'+esc(year(m))+(t==='tv'?' · TV':' · Movie')+(isSaved?' · ♥':'')+'</small></button>'}).join('');
-  grid.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{const m=items.find(x=>Number(x.id)===Number(b.dataset.id)&&type(x)===b.dataset.type);if(m)play(m)}));
- }
- async function load(which=tab,q=''){
-  tab=which;const n=++serial;status.textContent='Loading…';grid.innerHTML='';
-  heading.textContent=q?'Search results':which==='trending'?'Trending this week':which==='popular'?'Popular movies':which==='tv'?'Popular TV shows':'My list';
-  try{
-   let data;
-   if(q.trim())data=await api('/search/multi',{query:q.trim(),include_adult:'false',page:1});
-   else if(which==='trending')data=await api('/trending/all/week',{page:1});
-   else if(which==='popular')data=await api('/movie/popular',{page:1});
-   else if(which==='tv')data=await api('/tv/popular',{page:1});
-   else{const list=saved();const results=await Promise.all(list.slice(0,40).map(async x=>{try{return {...await api('/'+x.type+'/'+x.id),media_type:x.type}}catch(e){return null}}));data={results:results.filter(Boolean)}}
-   if(n!==serial)return;const items=(data.results||[]).filter(x=>x.media_type!=='person');status.textContent=items.length?items.length+' titles':'No titles found';draw(items);
-  }catch(e){if(n!==serial)return;status.textContent='Could not load movies: '+e.message;grid.innerHTML='<div class="zyn-movie-empty">TMDB could not load the catalog. Check the API key and network connection.</div>'}
- }
- function closePlayer(){
-  clearTimeout(wakeTimer);ready=false;playUrl='';
-  if(frame){frame.src='about:blank';frame.remove();frame=null}
-  player.hidden=true;player.setAttribute('aria-hidden','true');loading.hidden=false;loading.innerHTML='Connecting to Zynthra playback…<small>The proxy may take about a minute to wake up.</small>';document.body.style.overflow='';
- }
- function openPlayer(url,title){
-  closePlayer();playUrl=url;playerTitle.textContent=title;playerStatus.textContent='Starting playback proxy…';player.hidden=false;player.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-  frame=document.createElement('iframe');frame.title='Zynthra movie player';frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';frame.allowFullscreen=true;screen.appendChild(frame);frame.src=proxySrc();
-  wakeTimer=setTimeout(()=>{if(!ready&&frame){playerStatus.textContent='Proxy is taking longer than expected';loading.innerHTML='Still waiting for the proxy…<small>Render free services can take about a minute to start.</small>'}},60000);
- }
- function play(m){const t=type(m),url=t==='tv'?'https://vidsrc.mov/embed/tv/'+m.id+'/1/1':'https://vidsrc.mov/embed/movie/'+m.id;openPlayer(url,name(m))}
- addEventListener('message',e=>{
-  const m=e.data;if(!frame||e.source!==frame.contentWindow||e.origin!==PROXY||!m||m.zyn!==1)return;
-  if(m.type==='ready'){ready=true;clearTimeout(wakeTimer);playerStatus.textContent='Loading title…';loading.textContent='Loading title…';frame.contentWindow.postMessage({zyn:1,type:'go',url:playUrl,engine:prefs.engine},PROXY)}
-  else if(m.type==='error'){playerStatus.textContent='Playback error';loading.hidden=false;loading.textContent='The proxy reported an error: '+String(m.message||'Unknown error').slice(0,180)}
-  else if(m.type==='state'){playerStatus.textContent='Playing through Zynthra proxy';loading.hidden=true}
- });
- $('#zynMoviePlayerClose').addEventListener('click',closePlayer);
- $('#zynMovieFullscreen').addEventListener('click',()=>{if(frame)frame.requestFullscreen?.().catch(()=>{})});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&!player.hidden)closePlayer()});
- $('#zynMovieTabs').addEventListener('click',e=>{const b=e.target.closest('[data-mtab]');if(!b)return;$('#zynMovieTabs').querySelectorAll('[data-mtab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));search.value='';load(b.dataset.mtab)});
- search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>load(tab,search.value),350)});
- load('trending');
- window.__zynMovies={reload:()=>load(tab,search.value),close:closePlayer};
-})();
-</script></body></html>');w.document.close();useWin(w,'popup')}}catch(e){win=null}
+      if(w&&w.document){w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>');w.document.close();useWin(w,'popup')}}catch(e){win=null}
   }
   if(!win){
     float=document.createElement('div');float.id='mcFloat';document.body.appendChild(float);
@@ -4769,14 +4711,69 @@ function paintOutline(){
 setInterval(()=>{if(!document.hidden&&prefs.logoOutline&&curWall().blob&&!$('#vHome').hidden)paintOutline()},1000);
 addEventListener('resize',()=>paintOutline());
 
-/* movies: the look only for now, nothing plays yet */
+/* movies: TMDB catalog, played through the proxy */
 $('#tileMv').addEventListener('click',()=>{closeOverlays();showView('movies')});
-$('#vMovies').addEventListener('click',e=>{if(e.target.closest('[data-soon]'))toast('Movies are coming soon.')});
+(()=>{
+ const KEY="a14a42b240fa4e093e38db24c023fb24",API='https://api.themoviedb.org/3',IMG='https://image.tmdb.org/t/p/';
+ const $=s=>document.querySelector(s),grid=$('#zynMovieGrid'),status=$('#zynMovieStatus'),heading=$('#zynMovieHeading'),search=$('#zynMovieSearch'),hero=$('#zynMovieHero');
+ const player=$('#zynMoviePlayer'),screen=$('#zynMoviePlayerScreen'),loading=$('#zynMoviePlayerLoading'),playerTitle=$('#zynMoviePlayerTitle'),playerStatus=$('#zynMoviePlayerStatus');
+ if(!grid||!player)return;
+ let tab='trending',timer=0,serial=0,frame=null,ready=false,playUrl='',wakeTimer=0;
+ const STORE='zynthra.movies.saved.v1';
+ const saved=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}};
+ const store=a=>{try{localStorage.setItem(STORE,JSON.stringify(a))}catch(e){}};
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const name=m=>m.title||m.name||'Untitled',type=m=>m.media_type||(m.first_air_date?'tv':'movie'),year=m=>(m.release_date||m.first_air_date||'').slice(0,4);
+ const poster=m=>m.poster_path?IMG+'w342'+m.poster_path:'';
+ async function api(path,params={}){const u=new URL(API+path);u.searchParams.set('api_key',KEY);u.searchParams.set('language','en-US');Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);if(!r.ok)throw new Error('TMDB returned HTTP '+r.status);return r.json()}
+ function draw(items){
+  if(!items.length){grid.innerHTML='<div class="zyn-movie-empty">No titles found.</div>';return}
+  grid.innerHTML=items.map(m=>{const t=type(m),id=Number(m.id),p=poster(m),isSaved=saved().some(x=>x.id===id&&x.type===t);return '<button type="button" class="zyn-movie-card" data-id="'+id+'" data-type="'+t+'">'+(p?'<img loading="lazy" src="'+esc(p)+'" alt="'+esc(name(m))+' poster">':'<span class="zyn-movie-poster-fallback"></span>')+'<b>'+esc(name(m))+'</b><small>'+esc(year(m))+(t==='tv'?' · TV':' · Movie')+(isSaved?' · ♥':'')+'</small></button>'}).join('');
+  grid.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{const m=items.find(x=>Number(x.id)===Number(b.dataset.id)&&type(x)===b.dataset.type);if(m)play(m)}));
+ }
+ async function load(which=tab,q=''){
+  tab=which;const n=++serial;status.textContent='Loading…';grid.innerHTML='';
+  heading.textContent=q?'Search results':which==='trending'?'Trending this week':which==='popular'?'Popular movies':which==='tv'?'Popular TV shows':'My list';
+  try{
+   let data;
+   if(q.trim())data=await api('/search/multi',{query:q.trim(),include_adult:'false',page:1});
+   else if(which==='trending')data=await api('/trending/all/week',{page:1});
+   else if(which==='popular')data=await api('/movie/popular',{page:1});
+   else if(which==='tv')data=await api('/tv/popular',{page:1});
+   else{const list=saved();const results=await Promise.all(list.slice(0,40).map(async x=>{try{return {...await api('/'+x.type+'/'+x.id),media_type:x.type}}catch(e){return null}}));data={results:results.filter(Boolean)}}
+   if(n!==serial)return;const items=(data.results||[]).filter(x=>x.media_type!=='person');status.textContent=items.length?items.length+' titles':'No titles found';draw(items);
+  }catch(e){if(n!==serial)return;status.textContent='Could not load movies: '+e.message;grid.innerHTML='<div class="zyn-movie-empty">TMDB could not load the catalog. Check the API key and network connection.</div>'}
+ }
+ function closePlayer(){
+  clearTimeout(wakeTimer);ready=false;playUrl='';
+  if(frame){frame.src='about:blank';frame.remove();frame=null}
+  player.hidden=true;player.setAttribute('aria-hidden','true');loading.hidden=false;loading.innerHTML='Connecting to Zynthra playback…<small>The proxy may take about a minute to wake up.</small>';document.body.style.overflow='';
+ }
+ function openPlayer(url,title){
+  closePlayer();playUrl=url;playerTitle.textContent=title;playerStatus.textContent='Starting playback proxy…';player.hidden=false;player.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  frame=document.createElement('iframe');frame.title='Zynthra movie player';frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';frame.allowFullscreen=true;screen.appendChild(frame);frame.src=proxySrc();
+  wakeTimer=setTimeout(()=>{if(!ready&&frame){playerStatus.textContent='Proxy is taking longer than expected';loading.innerHTML='Still waiting for the proxy…<small>Render free services can take about a minute to start.</small>'}},60000);
+ }
+ function play(m){const t=type(m),url=t==='tv'?'https://vidsrc.mov/embed/tv/'+m.id+'/1/1':'https://vidsrc.mov/embed/movie/'+m.id;openPlayer(url,name(m))}
+ addEventListener('message',e=>{
+  const m=e.data;if(!frame||e.source!==frame.contentWindow||e.origin!==PROXY||!m||m.zyn!==1)return;
+  if(m.type==='ready'){ready=true;clearTimeout(wakeTimer);playerStatus.textContent='Loading title…';loading.textContent='Loading title…';frame.contentWindow.postMessage({zyn:1,type:'go',url:playUrl,engine:prefs.engine},PROXY)}
+  else if(m.type==='error'){playerStatus.textContent='Playback error';loading.hidden=false;loading.textContent='The proxy reported an error: '+String(m.message||'Unknown error').slice(0,180)}
+  else if(m.type==='state'){playerStatus.textContent='Playing through Zynthra proxy';loading.hidden=true}
+ });
+ $('#zynMoviePlayerClose').addEventListener('click',closePlayer);
+ $('#zynMovieFullscreen').addEventListener('click',()=>{if(frame)frame.requestFullscreen?.().catch(()=>{})});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!player.hidden)closePlayer()});
+ $('#zynMovieTabs').addEventListener('click',e=>{const b=e.target.closest('[data-mtab]');if(!b)return;$('#zynMovieTabs').querySelectorAll('[data-mtab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));search.value='';load(b.dataset.mtab)});
+ search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>load(tab,search.value),350)});
+ let started=false;
+ window.__zynMovies={view:v=>{if(v==='movies'&&!started){started=true;load('trending')}},reload:()=>load(tab,search.value),close:closePlayer};
+})();
 
 /* views */
 function showView(v){
   ['Home','Games','Web','Apps','Movies','Yt','Tt','Play'].forEach(n=>$('#v'+n).hidden=n.toLowerCase()!==v);
-  document.body.dataset.view=v;window.__zynYT?.view(v);window.__zynTT?.view(v);window.__zynGM?.view(v);syncNav();paintOutline();
+  document.body.dataset.view=v;window.__zynYT?.view(v);window.__zynTT?.view(v);window.__zynGM?.view(v);window.__zynMovies?.view(v);syncNav();paintOutline();
 }
 
 /* background effects: one small canvas, about 30 frames a second */

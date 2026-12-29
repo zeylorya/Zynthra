@@ -1,0 +1,137 @@
+name: Build Zynthra site
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/zynthra.html"
+      - "src/build.mjs"
+      - "src/walls.py"
+      - "src/check.mjs"
+      - "walls/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/build-zynthra.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/zynthra.html"
+      - "src/build.mjs"
+      - "src/walls.py"
+      - "src/check.mjs"
+      - "walls/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/build-zynthra.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Pull requests only build and check, so broken code shows up before it is merged.
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: npm ci
+      - run: node src/check.mjs
+      - run: node src/build.mjs src/zynthra.html src/zynthra.min.html
+      - run: python3 src/walls.py
+      - run: node src/check.mjs --built
+
+  publish:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # commit the built files
+      pages: write # ask GitHub Pages to redeploy
+    concurrency:
+      group: zynthra-site-build-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: npm ci
+
+      - name: Build, check and commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # If the branch moves while building, start over from the new commit.
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            node src/check.mjs
+            node src/build.mjs src/zynthra.html src/zynthra.min.html
+            python3 src/walls.py
+            node src/check.mjs --built
+            # src/zynthra.min.html is gitignored, so it is deliberately not added.
+            git add index.html zynthra.html
+            if git diff --cached --quiet; then
+              echo "Built files are already up to date."
+              exit 0
+            fi
+            git commit -m "Build Zynthra website and standalone HTML"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+          done
+          echo "::error::Could not push the built files. Check branch protection and the log above."
+          exit 1
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: zynthra-build
+          path: |
+            index.html
+            zynthra.html
+            src/zynthra.min.html
+          if-no-files-found: error
+
+      # A push made by a workflow does not start a Pages build, so ask for one.
+      - name: Redeploy GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Confirm the live site matches the build
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          url=${url%/}
+          for attempt in $(seq 1 40); do
+            ok=1
+            for file in index.html zynthra.html; do
+              curl -fsSL --max-time 60 "$url/$file?run=$GITHUB_RUN_ID-$attempt" -o /tmp/live || { ok=0; break; }
+              cmp -s /tmp/live "$file" || { ok=0; break; }
+            done
+            if [ "$ok" = 1 ]; then
+              echo "Live site at $url matches the new build."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::$url still does not match the new build. Check the pages-build-deployment run."
+          exit 1
