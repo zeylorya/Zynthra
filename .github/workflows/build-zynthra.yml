@@ -1,0 +1,62 @@
+name: Build Zynthra site
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/zynthra.html"
+      - "src/build.mjs"
+      - "src/walls.py"
+      - "walls/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/build-zynthra.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zynthra-site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install build dependency
+        run: npm install
+
+      - name: Regenerate website and standalone HTML
+        run: |
+          node src/build.mjs src/zynthra.html src/zynthra.min.html
+          python3 src/walls.py
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html zynthra.html src/zynthra.min.html
+          if git diff --cached --quiet; then
+            echo "Generated files are already up to date."
+          else
+            git commit -m "Build Zynthra website and standalone HTML"
+            git push origin main
+          fi
