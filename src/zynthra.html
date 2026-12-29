@@ -3267,7 +3267,7 @@ async function openMini(force){
     try{const w=window.open('','raccoonMini','popup=yes,width=400,height=620,left='+Math.max(0,screen.availWidth-440)+',top=80');
       if(w&&w.document){w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style id="zyn-movie-player-style">
 .zyn-movie-player{position:fixed;inset:0;z-index:100000;background:rgba(4,5,8,.96);display:grid;place-items:center;padding:clamp(0px,2vw,24px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
-.zyn-movie-player.open{opacity:1;visibility:visible;pointer-events:auto}
+.zyn-movie-player[hidden]{display:none}.zyn-movie-player.open{opacity:1;visibility:visible;pointer-events:auto}
 .zyn-movie-player-shell{width:min(1500px,100%);height:min(900px,100%);display:flex;flex-direction:column;min-height:0;background:#08090d;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;box-shadow:0 28px 100px #000b}
 .zyn-movie-player-bar{height:62px;flex:0 0 62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;color:#f7f7fa;background:#11131a;border-bottom:1px solid #ffffff18}
 .zyn-movie-player-heading{display:flex;align-items:center;gap:12px;min-width:0}
@@ -3326,7 +3326,7 @@ async function openMini(force){
   hero.hidden=true;
   if(!items.length){grid.innerHTML='<div class="zyn-movie-empty">No results found. Try another search.</div>';return}
   grid.innerHTML=items.map(m=>{const type=kind(m),id=Number(m.id),isSaved=saved().some(x=>x.id===id&&x.type===type);return '<button type="button" class="zyn-movie-card" data-mid="'+id+'" data-mtype="'+type+'">'+(poster(m)?'<img loading="lazy" src="'+esc(poster(m))+'" alt="'+esc(title(m))+' poster">':'<div class="zyn-movie-empty" style="aspect-ratio:2/3">No poster</div>')+'<b>'+esc(title(m))+'</b><small>'+(year(m)||'')+(type==='tv'?' · TV':' · Movie')+(isSaved?' · ♥':'')+'</small></button>'}).join('');
-  grid.querySelectorAll('[data-mid]').forEach(b=>b.addEventListener('click',()=>play(Number(b.dataset.mid),b.dataset.mtype)));
+  grid.querySelectorAll('[data-mid]').forEach(b=>b.addEventListener('click',()=>play(Number(b.dataset.mid),b.dataset.mtype,b.querySelector('b')?.textContent||'Now playing')));
  }
  async function load(which=tab,q=''){
   tab=which;const n=++request;status.textContent='Loading…';grid.innerHTML='';
@@ -3383,9 +3383,9 @@ async function openMini(force){
  $('#zynMoviePlayerClose').addEventListener('click',closeMoviePlayer);
  $('#zynMovieFullscreen').addEventListener('click',()=>{if(playerFrame?.requestFullscreen)playerFrame.requestFullscreen().catch(()=>{});else playerScreen.requestFullscreen?.().catch(()=>{})});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!player.hidden)closeMoviePlayer()});
- function play(id,type){
+ function play(id,type,name){
   const path=type==='tv'?'/embed/tv/'+id+'/1/1':'/embed/movie/'+id;
-  openMoviePlayer('https://vidsrc.mov'+path,title({id,type})==='Untitled'?'Now playing':document.querySelector('[data-mid="'+id+'"][data-mtype="'+type+'"] b')?.textContent||'Now playing');
+  openMoviePlayer('https://vidsrc.mov'+path,name||'Now playing');
  }
  document.querySelectorAll('#zynMovieTabs [data-mtab]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#zynMovieTabs [data-mtab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
