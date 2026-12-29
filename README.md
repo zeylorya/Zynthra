@@ -17,6 +17,8 @@ Edit `src/zynthra.html`, then:
 
 That rewrites `index.html` and `zynthra.html`.
 
+You do not need to run these yourself: when a change to the source is merged into `main`, the **Build Zynthra site** workflow (`.github/workflows/build-zynthra.yml`) builds, checks, commits and redeploys it. To rebuild by hand, open **Actions > Build Zynthra site > Run workflow**.
+
 ## Chat server (Zynthra Haven and the AI relay)
 The server is in `server/` and needs only Python. On Render: **New > Blueprint**, pick this repo, and it reads `render.yaml`. `KEY_CRAX` and `KEY_HMS` are only for AI; chat works with them empty.
 
