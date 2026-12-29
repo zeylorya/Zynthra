@@ -1617,6 +1617,14 @@ body.nav-open #side>:not(.is-h,svg){animation:isIn .2s .12s both}
 html body:not(.nav-open) #side.side{transition:opacity 0s .28s,visibility 0s .28s}
 body:not(.nav-open) #side>:not(.is-h,svg){opacity:0;transition:opacity .08s}
 
+/* game loading screen */
+.gm-load{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b0b0e;color:#eee;text-align:center;padding:20px}
+.gm-load>*{opacity:0;animation:gmShow .3s .8s forwards}
+.gm-load i{width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--a1);animation:gmShow .3s .8s forwards,gmSpin .9s linear infinite}
+.gm-load span{color:#999;font-size:.9rem}
+@keyframes gmShow{to{opacity:1}}
+@keyframes gmSpin{to{transform:rotate(360deg)}}
+
 /* movies */
 #vMovies{position:fixed;top:0;right:0;bottom:0;left:var(--sbw);width:auto;max-width:none;margin:0;z-index:2;overflow-y:auto;overscroll-behavior:contain;padding:52px 18px 40px}
 body.rail-off #vMovies{left:0}
@@ -4913,13 +4921,15 @@ const GM=(()=>{
     /* Playgama takes over the whole screen by itself, so its frame is not allowed to; "Full screen" above still fills the tab */
     /* no allow-popups and no allow-top-navigation: a game cannot open tabs or send the site somewhere else */
     stage.innerHTML=`<iframe sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-modals allow-orientation-lock" src="${proxySrc()}" title="${esc(g.t)}" ${/^https:\/\/playgama\.com\//.test(g.u)?`allow="fullscreen 'none'; autoplay; gamepad; pointer-lock"`:'allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen'}></iframe>`;
-    timer=setTimeout(()=>{note.textContent='The proxy has not answered. It may still be waking up.'},60000);
+    timer=setTimeout(()=>{note.textContent='The proxy has not answered. It may still be waking up.';const t=$('.gm-load span',stage);if(t)t.textContent='Still loading. The server may still be waking up.'},60000);
+    /* covers the host's wake-up page until the proxy answers; the words only show if that takes a while */
+    stage.style.position='relative';stage.insertAdjacentHTML('beforeend',`<div class="gm-load" role="status"><i></i><b>${esc(g.t)}</b><span>Loading…</span></div>`);
     showView('play');dispatchEvent(new Event('zyn-video'));
   }
   addEventListener('message',e=>{
     const f=$('iframe',stage),m=e.data;if(!f||e.origin!==PROXY||e.source!==f.contentWindow||!m||m.zyn!==1)return;
-    if(m.type==='ready'){clearTimeout(timer);note.textContent='';f.contentWindow.postMessage({zyn:1,type:'go',url:playing,engine:prefs.engine},PROXY)}
-    else if(m.type==='error')note.textContent='The proxy could not run here.';
+    if(m.type==='ready'){clearTimeout(timer);note.textContent='';$('.gm-load',stage)?.remove();f.contentWindow.postMessage({zyn:1,type:'go',url:playing,engine:prefs.engine},PROXY)}
+    else if(m.type==='error'){note.textContent='The proxy could not run here.';$('.gm-load',stage)?.remove()}
   });
   grid.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)play(shown[+b.dataset.n])});
   $('#gmChips').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;source=b.dataset.src;$$('#gmChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw();if(BIG[source])loadBig(source);if(source==='8')loadTG()});
