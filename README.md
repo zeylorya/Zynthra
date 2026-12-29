@@ -1,26 +1,15 @@
 # Zynthra
 
-## Download (one file, works offline)
-Open [`zynthra.html`](zynthra.html) and press **Download raw file**. The still wallpapers are inside it (about 10 MB). Animated wallpapers are on the website only.
+The whole site is one file: [`index.html`](index.html). Edit it directly; there is no build step.
 
-On the website, **Settings > Data > Download Zynthra** builds the same file.
+To use it offline, open `index.html` on GitHub and press **Download raw file**. To host it: repo **Settings > Pages > Deploy from a branch > main, / (root)**.
 
-## Website
-`index.html` plus the `walls/` folder. To host it with GitHub Pages: repo **Settings > Pages > Deploy from a branch > main, / (root)**.
-
-## Changing it
-Edit `src/zynthra.html`, then:
-
-    npm install
-    node src/build.mjs src/zynthra.html src/zynthra.min.html
-    python3 src/walls.py
-
-That rewrites `index.html` and `zynthra.html`.
+No wallpapers are built in. Add your own under **Settings > Appearance > Wallpaper**.
 
 ## Chat server (Zynthra Haven and the AI relay)
 The server is in `server/` and needs only Python. On Render: **New > Blueprint**, pick this repo, and it reads `render.yaml`. `KEY_CRAX` and `KEY_HMS` are only for AI; chat works with them empty.
 
-Set `CHAT_DEFAULT` and `RELAY_DEFAULT` in `src/zynthra.html` to the service address, then open Chat and pick a name. An open Zynthra pings the server every 5 minutes so it stays awake.
+Set `CHAT_DEFAULT` and `RELAY_DEFAULT` in `index.html` to the service address, then open Chat and pick a name. An open Zynthra pings the server every 5 minutes so it stays awake.
 
 - Anyone who has the server address can join Haven and read it.
 - Direct messages pass through the server and are not end-to-end encrypted.
