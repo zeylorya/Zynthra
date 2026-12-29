@@ -5576,7 +5576,8 @@ window.__raccoon={openMini,closeMini,mini:()=>mw,prefs:()=>prefs,applyWall,parse
  const $=s=>document.querySelector(s),grid=$('#zynMovieGrid'),status=$('#zynMovieStatus'),heading=$('#zynMovieHeading'),search=$('#zynMovieSearch'),hero=$('#zynMovieHero');
  const player=$('#zynMoviePlayer'),screen=$('#zynMoviePlayerScreen'),loading=$('#zynMoviePlayerLoading'),playerTitle=$('#zynMoviePlayerTitle'),playerStatus=$('#zynMoviePlayerStatus');
  if(!grid||!player)return;
- let tab='trending',timer=0,serial=0,detail=0;
+ let tab='trending',timer=0,serial=0,detail=0,page=1,shown=[];
+ const more=document.createElement('button');more.type='button';more.className='chip';more.textContent='Load more';more.hidden=true;more.style.cssText='display:block;margin:22px auto';grid.after(more);
  const STORE='zynthra.movies.saved.v1';
  const saved=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}};
  const store=a=>{try{localStorage.setItem(STORE,JSON.stringify(a))}catch(e){}};
@@ -5589,18 +5590,21 @@ window.__raccoon={openMini,closeMini,mini:()=>mw,prefs:()=>prefs,applyWall,parse
   grid.innerHTML=items.map(m=>{const t=type(m),id=Number(m.id),p=poster(m),isSaved=saved().some(x=>x.id===id&&x.type===t);return '<button type="button" class="zyn-movie-card" data-id="'+id+'" data-type="'+t+'">'+(p?'<img loading="lazy" src="'+esc(p)+'" alt="'+esc(name(m))+' poster">':'<span class="zyn-movie-poster-fallback"></span>')+'<b>'+esc(name(m))+'</b><small>'+esc(year(m))+(t==='tv'?' · TV':' · Movie')+(isSaved?' · ♥':'')+'</small></button>'}).join('');
   grid.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{const m=items.find(x=>Number(x.id)===Number(b.dataset.id)&&type(x)===b.dataset.type);if(m)play(m)}));
  }
- async function load(which=tab,q=''){
-  tab=which;const n=++serial;status.textContent='Loading…';grid.innerHTML='';
+ async function load(which=tab,q='',next=false){
+  tab=which;const n=++serial;status.textContent='Loading…';if(!next){grid.innerHTML='';page=1;shown=[]}
+  const at=next?page+1:1;more.hidden=true;more.disabled=false;
   heading.textContent=q?'Search results':which==='trending'?'Trending this week':which==='popular'?'Popular movies':which==='tv'?'Popular TV shows':'My list';
   try{
    let data;
-   if(q.trim())data=await api('/search/multi',{query:q.trim(),include_adult:'false',page:1});
-   else if(which==='trending')data=await api('/trending/all/week',{page:1});
-   else if(which==='popular')data=await api('/movie/popular',{page:1});
-   else if(which==='tv')data=await api('/tv/popular',{page:1});
+   if(q.trim())data=await api('/search/multi',{query:q.trim(),include_adult:'false',page:at});
+   else if(which==='trending')data=await api('/trending/all/week',{page:at});
+   else if(which==='popular')data=await api('/movie/popular',{page:at});
+   else if(which==='tv')data=await api('/tv/popular',{page:at});
    else{const list=saved();const results=await Promise.all(list.slice(0,40).map(async x=>{try{return {...await api('/'+x.type+'/'+x.id),media_type:x.type}}catch(e){return null}}));data={results:results.filter(Boolean)}}
-   if(n!==serial)return;const items=(data.results||[]).filter(x=>x.media_type!=='person');status.textContent=items.length?items.length+' titles':'No titles found';draw(items);
-  }catch(e){if(n!==serial)return;status.textContent='Could not load movies: '+e.message;grid.innerHTML='<div class="zyn-movie-empty">TMDB could not load the catalog. Check the API key and network connection.</div>'}
+   if(n!==serial)return;page=at;const kind=q.trim()?'':which==='popular'?'movie':which==='tv'?'tv':'';
+   const fresh=(data.results||[]).filter(x=>x.media_type!=='person').map(x=>kind?{...x,media_type:kind}:x).filter(x=>!shown.some(y=>y.id===x.id&&type(y)===type(x)));
+   shown=shown.concat(fresh);status.textContent=shown.length?shown.length+' titles':'No titles found';draw(shown);more.hidden=at>=Math.min(data.total_pages||1,500);
+  }catch(e){if(n!==serial)return;if(next){status.textContent='Could not load more: '+e.message;more.hidden=false;return}status.textContent='Could not load movies: '+e.message;grid.innerHTML='<div class="zyn-movie-empty">TMDB could not load the catalog. Check the API key and network connection.</div>'}
  }
  function closePlayer(){
   detail++;screen.querySelector('.zyn-movie-detail')?.remove();
@@ -5631,6 +5635,7 @@ window.__raccoon={openMini,closeMini,mini:()=>mw,prefs:()=>prefs,applyWall,parse
  $('#zynMoviePlayerClose').addEventListener('click',closePlayer);
  $('#zynMovieFullscreen').addEventListener('click',()=>{screen.requestFullscreen?.().catch(()=>{})});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!player.hidden)closePlayer()});
+ more.addEventListener('click',()=>{more.disabled=true;load(tab,search.value,true)});
  $('#zynMovieTabs').addEventListener('click',e=>{const b=e.target.closest('[data-mtab]');if(!b)return;$('#zynMovieTabs').querySelectorAll('[data-mtab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));search.value='';load(b.dataset.mtab)});
  search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>load(tab,search.value),350)});
  load('trending');
