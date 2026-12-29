@@ -45,6 +45,9 @@ RATE = int(os.environ.get("RATE_PER_MIN", "40"))
 ROUTE = re.compile(r"^/p/(crax|hms)(/v1/(?:chat/completions|models))$")
 LRC = re.compile(r"^/lrc(/api/(?:get|search))$")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+MOVIE_FEED = re.compile(r"^/movies/feed/(new|add)(?:/([1-9][0-9]{0,2}))?$")
+MOVIE_CACHE = {}
+MOVIE_CACHE_LOCK = threading.Lock()
 
 _hits = defaultdict(deque)
 _lock = threading.Lock()
@@ -112,6 +115,41 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        movie = MOVIE_FEED.match(path)
+        if movie:
+            if not self._origin_ok():
+                return self._send(403, b"origin not allowed")
+            if too_many("movies:" + self._ip()):
+                return self._send(429, b'{"error":"too many movie requests"}', "application/json")
+            kind, page = movie.group(1), movie.group(2)
+            key = (kind, page or "")
+            now = time.time()
+            with MOVIE_CACHE_LOCK:
+                cached = MOVIE_CACHE.get(key)
+            if cached and now - cached[0] < 300:
+                return self._send(200, cached[1], "application/json; charset=utf-8")
+            upstream = "https://vidsrc.mov/vapi/movie/" + kind + ("/" + page if page else "")
+            request = urllib.request.Request(upstream, headers={"User-Agent": UA, "Accept": "application/json"})
+            try:
+                with urllib.request.urlopen(request, timeout=25) as response:
+                    body = response.read(4 * 1024 * 1024 + 1)
+                    status = response.status
+            except urllib.error.HTTPError as error:
+                return self._send(error.code, error.read(1024 * 1024), "application/json")
+            except Exception as error:
+                print("Movie feed error:", type(error).__name__)
+                return self._send(502, b'{"error":"movie catalog upstream is unavailable"}', "application/json")
+            if len(body) > 4 * 1024 * 1024:
+                return self._send(502, b'{"error":"movie catalog response was too large"}', "application/json")
+            try:
+                payload = json.loads(body)
+                if not isinstance(payload, dict) or not isinstance(payload.get("result"), list):
+                    raise ValueError("unexpected response shape")
+            except Exception:
+                return self._send(502, b'{"error":"movie catalog returned an unexpected response"}', "application/json")
+            with MOVIE_CACHE_LOCK:
+                MOVIE_CACHE[key] = (now, body)
+            return self._send(status, body, "application/json; charset=utf-8")
         if path == "/healthz":
             return self._send(200, b"ok")
         if path == "/":
