@@ -1956,6 +1956,7 @@ const svgUrl=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
 /* ================= brand mark ================= */
 const MOON_D='M5 4h14v3.4L10.6 16.6H19V20H5v-3.4l8.4-9.2H5z';
 const moon=()=>`<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="${MOON_D}"/></svg>`;
+let buddyIcon='';
 const moonIcon=c=>svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0d0d14"/><path transform="translate(3.6 3.6) scale(.7)" d="${MOON_D}" fill="${c}"/>${tabHalo()}</svg>`);
 
 /* ================= preferences ================= */
@@ -2290,7 +2291,7 @@ function currentCloak(){
   return c?{kind:'site',c,title:c.title}:{kind:'none',title:'Zynthra'};
 }
 function applyCloak(){
-  const k=prefs.cloakAway&&!document.hidden&&document.hasFocus()?{kind:'none',title:'Zynthra'}:currentCloak(),rIcon=moonIcon(prefs.acc);
+  const k=prefs.cloakAway&&!document.hidden&&document.hasFocus()?{kind:'none',title:'Zynthra'}:currentCloak(),rIcon=buddyIcon||moonIcon(prefs.acc);
   document.title=k.title;
   const tok=++cloakTok;
   if(k.kind==='site')cacheFav(k.c);
@@ -5444,6 +5445,10 @@ function drawBuddy(){
   m.style.setProperty('--mg1',b.c[1]);m.style.setProperty('--mg2',b.c[2]);
   $('#bdGrid').innerHTML=BUDDIES.map(x=>`<button type="button" class="bd" data-bd="${x.i}" aria-pressed="${x===b}"><img alt="" src="${x.s}"><span>${x.n}</span></button>`).join('');
   $('#vBuddy').textContent=b.n;
+  /* the tab icon is the chosen mascot, centred on a square so it is not stretched */
+  const im=new Image();im.onload=()=>{if(prefs.buddy!==b.i&&BUDDIES.some(x=>x.i===prefs.buddy))return;
+    const c=document.createElement('canvas');c.width=c.height=64;const k=64/Math.max(im.width,im.height),w=im.width*k,h=im.height*k;
+    c.getContext('2d').drawImage(im,(64-w)/2,(64-h)/2,w,h);buddyIcon=c.toDataURL('image/png');applyCloak()};im.src=b.s;
 }
 $('#bdGrid').addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(b){prefs.buddy=b.dataset.bd;save();drawBuddy()}});
 drawBuddy();
