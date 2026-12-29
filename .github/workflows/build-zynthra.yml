@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - movies-player-overlay # TEMPORARY: test run before merging
     paths:
       - "src/zynthra.html"
       - "src/build.mjs"
@@ -99,7 +98,7 @@ jobs:
           echo "::error::Could not push the built files. Check branch protection and the log above."
           exit 1
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: zynthra-build
           path: |
